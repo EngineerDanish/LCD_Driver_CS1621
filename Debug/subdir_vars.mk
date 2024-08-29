@@ -12,26 +12,32 @@ LIB_SRCS += \
 C:/ti/TivaWare_C_Series-2.2.0.295/driverlib/ccs/Debug/driverlib.lib 
 
 C_SRCS += \
+../GPIO.c \
 ../main.c \
 ../tm4c123gh6pm_startup_ccs.c 
 
 C_DEPS += \
+./GPIO.d \
 ./main.d \
 ./tm4c123gh6pm_startup_ccs.d 
 
 OBJS += \
+./GPIO.obj \
 ./main.obj \
 ./tm4c123gh6pm_startup_ccs.obj 
 
 OBJS__QUOTED += \
+"GPIO.obj" \
 "main.obj" \
 "tm4c123gh6pm_startup_ccs.obj" 
 
 C_DEPS__QUOTED += \
+"GPIO.d" \
 "main.d" \
 "tm4c123gh6pm_startup_ccs.d" 
 
 C_SRCS__QUOTED += \
+"../GPIO.c" \
 "../main.c" \
 "../tm4c123gh6pm_startup_ccs.c" 
 
