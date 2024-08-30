@@ -13,6 +13,8 @@ ORDERED_OBJS += \
 "./GPIO.obj" \
 "./main.obj" \
 "./tm4c123gh6pm_startup_ccs.obj" \
+"./CustomConfig/Config.obj" \
+"./VendorsFiles/B00236A-A0.obj" \
 "C:/ti/TivaWare_C_Series-2.2.0.295/driverlib/ccs/Debug/driverlib.lib" \
 "../tm4c123gh6pm.cmd" \
 $(GEN_CMDS__FLAG) \
@@ -26,7 +28,11 @@ RMDIR := RMDIR /S/Q
 # All of the sources participating in the build are defined here
 -include sources.mk
 -include subdir_vars.mk
+-include CustomConfig/subdir_vars.mk
+-include VendorsFiles/subdir_vars.mk
 -include subdir_rules.mk
+-include CustomConfig/subdir_rules.mk
+-include VendorsFiles/subdir_rules.mk
 -include objects.mk
 
 ifneq ($(MAKECMDGOALS),clean)
@@ -144,8 +150,8 @@ CS1621_LcdDriver.out: $(OBJS) $(CMD_SRCS) $(LIB_SRCS) $(GEN_CMDS)
 # Other Targets
 clean:
 	-$(RM) $(EXE_OUTPUTS__QUOTED)
-	-$(RM) "GPIO.obj" "main.obj" "tm4c123gh6pm_startup_ccs.obj" 
-	-$(RM) "GPIO.d" "main.d" "tm4c123gh6pm_startup_ccs.d" 
+	-$(RM) "GPIO.obj" "main.obj" "tm4c123gh6pm_startup_ccs.obj" "CustomConfig\Config.obj" "VendorsFiles\B00236A-A0.obj" 
+	-$(RM) "GPIO.d" "main.d" "tm4c123gh6pm_startup_ccs.d" "CustomConfig\Config.d" "VendorsFiles\B00236A-A0.d" 
 	-@echo 'Finished clean'
 	-@echo ' '
 

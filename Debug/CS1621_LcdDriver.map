@@ -1,31 +1,31 @@
 ******************************************************************************
                   TI ARM Linker PC v20.2.7                     
 ******************************************************************************
->> Linked Thu Aug 29 17:11:55 2024
+>> Linked Fri Aug 30 17:06:21 2024
 
 OUTPUT FILE NAME:   <CS1621_LcdDriver.out>
-ENTRY POINT SYMBOL: "_c_int00_noargs"  address: 00001051
+ENTRY POINT SYMBOL: "_c_int00_noargs"  address: 0000189d
 
 
 MEMORY CONFIGURATION
 
          name            origin    length      used     unused   attr    fill
 ----------------------  --------  ---------  --------  --------  ----  --------
-  FLASH                 00000000   00040000  000010e6  0003ef1a  R  X
-  SRAM                  20000000   00008000  00000254  00007dac  RW X
+  FLASH                 00000000   00040000  000019a2  0003e65e  R  X
+  SRAM                  20000000   00008000  00000440  00007bc0  RW X
 
 
 SEGMENT ALLOCATION MAP
 
 run origin  load origin   length   init length attrs members
 ----------  ----------- ---------- ----------- ----- -------
-00000000    00000000    000010e8   000010e8    r-x
+00000000    00000000    000019a8   000019a8    r-x
   00000000    00000000    0000026c   0000026c    r-- .intvecs
-  0000026c    0000026c    00000e3a   00000e3a    r-x .text
-  000010a8    000010a8    00000040   00000040    r-- .cinit
-20000000    20000000    00000254   00000000    rw-
-  20000000    20000000    00000200   00000000    rw- .stack
-  20000200    20000200    00000054   00000000    rw- .data
+  0000026c    0000026c    00001686   00001686    r-x .text
+  000018f8    000018f8    000000b0   000000b0    r-- .cinit
+20000000    20000000    00000440   00000000    rw-
+  20000000    20000000    00000240   00000000    rw- .data
+  20000240    20000240    00000200   00000000    rw- .stack
 
 
 SECTION ALLOCATION MAP
@@ -36,35 +36,50 @@ section   page    origin      length       input sections
 .intvecs   0    00000000    0000026c     
                   00000000    0000026c     tm4c123gh6pm_startup_ccs.obj (.intvecs)
 
-.text      0    0000026c    00000e3a     
-                  0000026c    00000844     main.obj (.text)
-                  00000ab0    00000458     GPIO.obj (.text)
-                  00000f08    0000009c     rtsv7M4_T_le_v4SPD16_eabi.lib : memcpy_t2.asm.obj (.text)
-                  00000fa4    00000068                                   : copy_decompress_lzss.c.obj (.text:decompress:lzss:__TI_decompress_lzss)
-                  0000100c    00000044                                   : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit:__TI_auto_init_nobinit_nopinit)
-                  00001050    00000034                                   : boot_cortex_m.c.obj (.text:_c_int00_noargs:_c_int00_noargs)
-                  00001084    0000000e                                   : copy_decompress_none.c.obj (.text:decompress:none:__TI_decompress_none)
-                  00001092    0000000c     tm4c123gh6pm_startup_ccs.obj (.text)
-                  0000109e    00000004     rtsv7M4_T_le_v4SPD16_eabi.lib : pre_init.c.obj (.text:_system_pre_init)
-                  000010a2    00000004                                   : exit.c.obj (.text:abort:abort)
+.text      0    0000026c    00001686     
+                  0000026c    00000efc     B00236A-A0.obj (.text)
+                  00001168    00000458     GPIO.obj (.text)
+                  000015c0    00000194     main.obj (.text)
+                  00001754    0000009c     rtsv7M4_T_le_v4SPD16_eabi.lib : memcpy_t2.asm.obj (.text)
+                  000017f0    00000068                                   : copy_decompress_lzss.c.obj (.text:decompress:lzss:__TI_decompress_lzss)
+                  00001858    00000044                                   : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit:__TI_auto_init_nobinit_nopinit)
+                  0000189c    00000034                                   : boot_cortex_m.c.obj (.text:_c_int00_noargs:_c_int00_noargs)
+                  000018d0    0000000e                                   : copy_decompress_none.c.obj (.text:decompress:none:__TI_decompress_none)
+                  000018de    0000000c     tm4c123gh6pm_startup_ccs.obj (.text)
+                  000018ea    00000004     rtsv7M4_T_le_v4SPD16_eabi.lib : pre_init.c.obj (.text:_system_pre_init)
+                  000018ee    00000004                                   : exit.c.obj (.text:abort:abort)
 
-.cinit     0    000010a8    00000040     
-                  000010a8    0000002d     (.cinit..data.load) [load image, compression = lzss]
-                  000010d5    00000003     --HOLE-- [fill = 0]
-                  000010d8    00000008     (__TI_handler_table)
-                  000010e0    00000008     (__TI_cinit_table)
+.cinit     0    000018f8    000000b0     
+                  000018f8    000000a0     (.cinit..data.load) [load image, compression = lzss]
+                  00001998    00000008     (__TI_handler_table)
+                  000019a0    00000008     (__TI_cinit_table)
 
 .init_array 
 *          0    00000000    00000000     UNINITIALIZED
 
-.data      0    20000200    00000054     UNINITIALIZED
-                  20000200    00000025     main.obj (.data:Data3)
-                  20000225    00000023     main.obj (.data:Data2)
-                  20000248    0000000c     main.obj (.data:Data1)
+.data      0    20000000    00000240     UNINITIALIZED
+                  20000000    00000020     main.obj (.data:tab0)
+                  20000020    00000020     main.obj (.data:tab0_2)
+                  20000040    00000020     main.obj (.data:tab0_3)
+                  20000060    00000020     main.obj (.data:tab1)
+                  20000080    00000020     main.obj (.data:tab1_2)
+                  200000a0    00000020     main.obj (.data:tab1_3)
+                  200000c0    00000020     main.obj (.data:tab2)
+                  200000e0    00000020     main.obj (.data:tab2_2)
+                  20000100    00000020     main.obj (.data:tab2_3)
+                  20000120    00000020     main.obj (.data:tab5)
+                  20000140    00000020     main.obj (.data:tab5_2)
+                  20000160    00000020     main.obj (.data:tab5_3)
+                  20000180    00000020     main.obj (.data:tab8)
+                  200001a0    00000020     main.obj (.data:tab8_2)
+                  200001c0    00000020     main.obj (.data:tab8_3)
+                  200001e0    00000020     main.obj (.data:tab9)
+                  20000200    00000020     main.obj (.data:tab9_2)
+                  20000220    00000020     main.obj (.data:tab9_3)
 
-.stack     0    20000000    00000200     UNINITIALIZED
-                  20000000    00000004     rtsv7M4_T_le_v4SPD16_eabi.lib : boot_cortex_m.c.obj (.stack)
-                  20000004    000001fc     --HOLE--
+.stack     0    20000240    00000200     UNINITIALIZED
+                  20000240    00000004     rtsv7M4_T_le_v4SPD16_eabi.lib : boot_cortex_m.c.obj (.stack)
+                  20000244    000001fc     --HOLE--
 
 __llvm_prf_cnts 
 *          0    20000000    00000000     UNINITIALIZED
@@ -74,11 +89,16 @@ MODULE SUMMARY
        Module                         code   ro data   rw data
        ------                         ----   -------   -------
     .\
-       main.obj                       2116   0         84     
        GPIO.obj                       1112   0         0      
+       main.obj                       404    0         576    
        tm4c123gh6pm_startup_ccs.obj   12     620       0      
     +--+------------------------------+------+---------+---------+
-       Total:                         3240   620       84     
+       Total:                         1528   620       576    
+                                                              
+    .\VendorsFiles\
+       B00236A-A0.obj                 3836   0         0      
+    +--+------------------------------+------+---------+---------+
+       Total:                         3836   0         0      
                                                               
     C:\ti\ccs1271\ccs\tools\compiler\ti-cgt-arm_20.2.7.LTS\lib\rtsv7M4_T_le_v4SPD16_eabi.lib
        memcpy_t2.asm.obj              156    0         0      
@@ -92,20 +112,20 @@ MODULE SUMMARY
        Total:                         402    0         0      
                                                               
        Stack:                         0      0         512    
-       Linker Generated:              0      61        0      
+       Linker Generated:              0      176       0      
     +--+------------------------------+------+---------+---------+
-       Grand Total:                   3642   681       596    
+       Grand Total:                   5766   796       1088   
 
 
 LINKER GENERATED COPY TABLES
 
-__TI_cinit_table @ 000010e0 records: 1, size/record: 8, table size: 8
-	.data: load addr=000010a8, load size=0000002d bytes, run addr=20000200, run size=00000054 bytes, compression=lzss
+__TI_cinit_table @ 000019a0 records: 1, size/record: 8, table size: 8
+	.data: load addr=000018f8, load size=000000a0 bytes, run addr=20000000, run size=00000240 bytes, compression=lzss
 
 
 LINKER GENERATED HANDLER TABLE
 
-__TI_handler_table @ 000010d8 records: 2, size/record: 4, table size: 8
+__TI_handler_table @ 00001998 records: 2, size/record: 4, table size: 8
 	index: 0, handler: __TI_decompress_lzss
 	index: 1, handler: __TI_decompress_none
 
@@ -114,60 +134,87 @@ GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name
 
 address   name                          
 -------   ----                          
-000010a3  C$$EXIT                       
-00000707  CS1_DataPattern_4bit          
-00000773  CS2_DataPattern_4bit          
-000007df  CS3_DataPattern_4bit          
-00000543  CheckingPattern               
-20000248  Data1                         
-20000225  Data2                         
-20000200  Data3                         
-00000ab1  EnableDigitalGPIO             
-00000d3d  GPIO_Write                    
-000004c3  HT1621_all_off                
-00000503  HT1621_all_on                 
-000003fb  LCDSendData                   
-0000038d  LCD_Initialize                
-00001093  ResetISR                      
-000002a7  SendBitToHT1621               
-000003a9  Update_LCD                    
-00000455  Write_1621                    
-00000313  Write_Command                 
-20000200  __STACK_END                   
+000002a9  BLC_Reset                     
+0000029d  BLC_Set                       
+000018ef  C$$EXIT                       
+000002c1  CS1_Reset                     
+000002b5  CS1_Set                       
+000002d9  CS2_Reset                     
+000002cd  CS2_Set                       
+000002f1  CS3_Reset                     
+000002e5  CS3_Set                       
+00000279  DATA_Reset                    
+0000026d  DATA_Set                      
+000002fd  Delay                         
+00000313  Delayms                       
+00001169  EnableDigitalGPIO             
+000013f5  GPIO_Write                    
+00001105  HT1621initial                 
+000018df  ResetISR                      
+00000291  WR_Reset                      
+00000285  WR_Set                        
+0000043f  Write_Byte                    
+0000055d  Write_Byte2                   
+00000667  Write_Byte3                   
+00000369  Write_Command                 
+00000e67  Write_Common                  
+00000771  Write_Cont_Byte               
+0000089f  Write_Cont_Byte2              
+000009cd  Write_Cont_Byte3              
+00000afb  Write_Icon                    
+00000be7  Write_Icon2                   
+00000d03  Write_Icon3                   
+20000440  __STACK_END                   
 00000200  __STACK_SIZE                  
-20000200  __STACK_TOP                   
-000010e0  __TI_CINIT_Base               
-000010e8  __TI_CINIT_Limit              
-000010d8  __TI_Handler_Table_Base       
-000010e0  __TI_Handler_Table_Limit      
-0000100d  __TI_auto_init_nobinit_nopinit
-00000fa5  __TI_decompress_lzss          
-00001085  __TI_decompress_none          
+20000440  __STACK_TOP                   
+000019a0  __TI_CINIT_Base               
+000019a8  __TI_CINIT_Limit              
+00001998  __TI_Handler_Table_Base       
+000019a0  __TI_Handler_Table_Limit      
+00001859  __TI_auto_init_nobinit_nopinit
+000017f1  __TI_decompress_lzss          
+000018d1  __TI_decompress_none          
 ffffffff  __TI_pprof_out_hndl           
 ffffffff  __TI_prof_data_size           
 ffffffff  __TI_prof_data_start          
 00000000  __TI_static_base__            
-00000f09  __aeabi_memcpy                
-00000f09  __aeabi_memcpy4               
-00000f09  __aeabi_memcpy8               
+00001755  __aeabi_memcpy                
+00001755  __aeabi_memcpy4               
+00001755  __aeabi_memcpy8               
 ffffffff  __binit__                     
 ffffffff  __c_args__                    
 UNDEFED   __mpu_init                    
-20000000  __stack                       
+20000240  __stack                       
 20000000  __start___llvm_prf_cnts       
 20000000  __stop___llvm_prf_cnts        
-00001051  _c_int00_noargs               
+0000189d  _c_int00_noargs               
 UNDEFED   _system_post_cinit            
-0000109f  _system_pre_init              
-000010a3  abort                         
+000018eb  _system_pre_init              
+000018ef  abort                         
 ffffffff  binit                         
-0000026d  delay                         
+00001167  check                         
 00000000  g_pfnVectors                  
-00000851  main                          
-00000f09  memcpy                        
-000005c3  twobit_Transmit_CS1           
-0000062f  twobit_Transmit_CS2           
-0000069b  twobit_Transmit_CS3           
+00001121  logic_test                    
+000015c1  main                          
+00001755  memcpy                        
+20000000  tab0                          
+20000020  tab0_2                        
+20000040  tab0_3                        
+20000060  tab1                          
+20000080  tab1_2                        
+200000a0  tab1_3                        
+200000c0  tab2                          
+200000e0  tab2_2                        
+20000100  tab2_3                        
+20000120  tab5                          
+20000140  tab5_2                        
+20000160  tab5_3                        
+20000180  tab8                          
+200001a0  tab8_2                        
+200001c0  tab8_3                        
+200001e0  tab9                          
+20000200  tab9_2                        
+20000220  tab9_3                        
 
 
 GLOBAL SYMBOLS: SORTED BY Symbol Address 
@@ -177,49 +224,76 @@ address   name
 00000000  __TI_static_base__            
 00000000  g_pfnVectors                  
 00000200  __STACK_SIZE                  
-0000026d  delay                         
-000002a7  SendBitToHT1621               
-00000313  Write_Command                 
-0000038d  LCD_Initialize                
-000003a9  Update_LCD                    
-000003fb  LCDSendData                   
-00000455  Write_1621                    
-000004c3  HT1621_all_off                
-00000503  HT1621_all_on                 
-00000543  CheckingPattern               
-000005c3  twobit_Transmit_CS1           
-0000062f  twobit_Transmit_CS2           
-0000069b  twobit_Transmit_CS3           
-00000707  CS1_DataPattern_4bit          
-00000773  CS2_DataPattern_4bit          
-000007df  CS3_DataPattern_4bit          
-00000851  main                          
-00000ab1  EnableDigitalGPIO             
-00000d3d  GPIO_Write                    
-00000f09  __aeabi_memcpy                
-00000f09  __aeabi_memcpy4               
-00000f09  __aeabi_memcpy8               
-00000f09  memcpy                        
-00000fa5  __TI_decompress_lzss          
-0000100d  __TI_auto_init_nobinit_nopinit
-00001051  _c_int00_noargs               
-00001085  __TI_decompress_none          
-00001093  ResetISR                      
-0000109f  _system_pre_init              
-000010a3  C$$EXIT                       
-000010a3  abort                         
-000010d8  __TI_Handler_Table_Base       
-000010e0  __TI_CINIT_Base               
-000010e0  __TI_Handler_Table_Limit      
-000010e8  __TI_CINIT_Limit              
-20000000  __stack                       
+0000026d  DATA_Set                      
+00000279  DATA_Reset                    
+00000285  WR_Set                        
+00000291  WR_Reset                      
+0000029d  BLC_Set                       
+000002a9  BLC_Reset                     
+000002b5  CS1_Set                       
+000002c1  CS1_Reset                     
+000002cd  CS2_Set                       
+000002d9  CS2_Reset                     
+000002e5  CS3_Set                       
+000002f1  CS3_Reset                     
+000002fd  Delay                         
+00000313  Delayms                       
+00000369  Write_Command                 
+0000043f  Write_Byte                    
+0000055d  Write_Byte2                   
+00000667  Write_Byte3                   
+00000771  Write_Cont_Byte               
+0000089f  Write_Cont_Byte2              
+000009cd  Write_Cont_Byte3              
+00000afb  Write_Icon                    
+00000be7  Write_Icon2                   
+00000d03  Write_Icon3                   
+00000e67  Write_Common                  
+00001105  HT1621initial                 
+00001121  logic_test                    
+00001167  check                         
+00001169  EnableDigitalGPIO             
+000013f5  GPIO_Write                    
+000015c1  main                          
+00001755  __aeabi_memcpy                
+00001755  __aeabi_memcpy4               
+00001755  __aeabi_memcpy8               
+00001755  memcpy                        
+000017f1  __TI_decompress_lzss          
+00001859  __TI_auto_init_nobinit_nopinit
+0000189d  _c_int00_noargs               
+000018d1  __TI_decompress_none          
+000018df  ResetISR                      
+000018eb  _system_pre_init              
+000018ef  C$$EXIT                       
+000018ef  abort                         
+00001998  __TI_Handler_Table_Base       
+000019a0  __TI_CINIT_Base               
+000019a0  __TI_Handler_Table_Limit      
+000019a8  __TI_CINIT_Limit              
 20000000  __start___llvm_prf_cnts       
 20000000  __stop___llvm_prf_cnts        
-20000200  Data3                         
-20000200  __STACK_END                   
-20000200  __STACK_TOP                   
-20000225  Data2                         
-20000248  Data1                         
+20000000  tab0                          
+20000020  tab0_2                        
+20000040  tab0_3                        
+20000060  tab1                          
+20000080  tab1_2                        
+200000a0  tab1_3                        
+200000c0  tab2                          
+200000e0  tab2_2                        
+20000100  tab2_3                        
+20000120  tab5                          
+20000140  tab5_2                        
+20000160  tab5_3                        
+20000180  tab8                          
+200001a0  tab8_2                        
+200001c0  tab8_3                        
+200001e0  tab9                          
+20000200  tab9_2                        
+20000220  tab9_3                        
+20000240  __stack                       
+20000440  __STACK_END                   
+20000440  __STACK_TOP                   
 ffffffff  __TI_pprof_out_hndl           
 ffffffff  __TI_prof_data_size           
 ffffffff  __TI_prof_data_start          
@@ -229,4 +303,4 @@ ffffffff  binit
 UNDEFED   __mpu_init                    
 UNDEFED   _system_post_cinit            
 
-[54 symbols]
+[81 symbols]
