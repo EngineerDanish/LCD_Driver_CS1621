@@ -1,31 +1,31 @@
 ******************************************************************************
                   TI ARM Linker PC v20.2.7                     
 ******************************************************************************
->> Linked Fri Aug 30 17:06:21 2024
+>> Linked Sat Sep  7 17:30:23 2024
 
 OUTPUT FILE NAME:   <CS1621_LcdDriver.out>
-ENTRY POINT SYMBOL: "_c_int00_noargs"  address: 0000189d
+ENTRY POINT SYMBOL: "_c_int00_noargs"  address: 0000608d
 
 
 MEMORY CONFIGURATION
 
          name            origin    length      used     unused   attr    fill
 ----------------------  --------  ---------  --------  --------  ----  --------
-  FLASH                 00000000   00040000  000019a2  0003e65e  R  X
-  SRAM                  20000000   00008000  00000440  00007bc0  RW X
+  FLASH                 00000000   00040000  000060fe  00039f02  R  X
+  SRAM                  20000000   00008000  000002c6  00007d3a  RW X
 
 
 SEGMENT ALLOCATION MAP
 
 run origin  load origin   length   init length attrs members
 ----------  ----------- ---------- ----------- ----- -------
-00000000    00000000    000019a8   000019a8    r-x
+00000000    00000000    00006104   00006104    r-x
   00000000    00000000    0000026c   0000026c    r-- .intvecs
-  0000026c    0000026c    00001686   00001686    r-x .text
-  000018f8    000018f8    000000b0   000000b0    r-- .cinit
-20000000    20000000    00000440   00000000    rw-
-  20000000    20000000    00000240   00000000    rw- .data
-  20000240    20000240    00000200   00000000    rw- .stack
+  0000026c    0000026c    00005e76   00005e76    r-x .text
+  000060e8    000060e8    0000001c   0000001c    r-- .cinit
+20000000    20000000    000002c6   00000000    rw-
+  20000000    20000000    00000200   00000000    rw- .stack
+  20000200    20000200    000000c6   00000000    rw- .data
 
 
 SECTION ALLOCATION MAP
@@ -36,96 +36,89 @@ section   page    origin      length       input sections
 .intvecs   0    00000000    0000026c     
                   00000000    0000026c     tm4c123gh6pm_startup_ccs.obj (.intvecs)
 
-.text      0    0000026c    00001686     
-                  0000026c    00000efc     B00236A-A0.obj (.text)
-                  00001168    00000458     GPIO.obj (.text)
-                  000015c0    00000194     main.obj (.text)
-                  00001754    0000009c     rtsv7M4_T_le_v4SPD16_eabi.lib : memcpy_t2.asm.obj (.text)
-                  000017f0    00000068                                   : copy_decompress_lzss.c.obj (.text:decompress:lzss:__TI_decompress_lzss)
-                  00001858    00000044                                   : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit:__TI_auto_init_nobinit_nopinit)
-                  0000189c    00000034                                   : boot_cortex_m.c.obj (.text:_c_int00_noargs:_c_int00_noargs)
-                  000018d0    0000000e                                   : copy_decompress_none.c.obj (.text:decompress:none:__TI_decompress_none)
-                  000018de    0000000c     tm4c123gh6pm_startup_ccs.obj (.text)
-                  000018ea    00000004     rtsv7M4_T_le_v4SPD16_eabi.lib : pre_init.c.obj (.text:_system_pre_init)
-                  000018ee    00000004                                   : exit.c.obj (.text:abort:abort)
+.text      0    0000026c    00005e76     
+                  0000026c    00004578     LCD_Driver.obj (.text)
+                  000047e4    00000ff2     B00236A-A0.obj (.text)
+                  000057d6    00000002     --HOLE-- [fill = 0]
+                  000057d8    00000458     GPIO.obj (.text)
+                  00005c30    00000314     main.obj (.text)
+                  00005f44    0000009c     rtsv7M4_T_le_v4SPD16_eabi.lib : memcpy_t2.asm.obj (.text)
+                  00005fe0    00000068                                   : copy_decompress_lzss.c.obj (.text:decompress:lzss:__TI_decompress_lzss)
+                  00006048    00000044                                   : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit:__TI_auto_init_nobinit_nopinit)
+                  0000608c    00000034                                   : boot_cortex_m.c.obj (.text:_c_int00_noargs:_c_int00_noargs)
+                  000060c0    0000000e                                   : copy_decompress_none.c.obj (.text:decompress:none:__TI_decompress_none)
+                  000060ce    0000000c     tm4c123gh6pm_startup_ccs.obj (.text)
+                  000060da    00000004     rtsv7M4_T_le_v4SPD16_eabi.lib : pre_init.c.obj (.text:_system_pre_init)
+                  000060de    00000004                                   : exit.c.obj (.text:abort:abort)
 
-.cinit     0    000018f8    000000b0     
-                  000018f8    000000a0     (.cinit..data.load) [load image, compression = lzss]
-                  00001998    00000008     (__TI_handler_table)
-                  000019a0    00000008     (__TI_cinit_table)
+.cinit     0    000060e8    0000001c     
+                  000060e8    0000000c     (.cinit..data.load) [load image, compression = lzss]
+                  000060f4    00000008     (__TI_handler_table)
+                  000060fc    00000008     (__TI_cinit_table)
 
 .init_array 
 *          0    00000000    00000000     UNINITIALIZED
 
-.data      0    20000000    00000240     UNINITIALIZED
-                  20000000    00000020     main.obj (.data:tab0)
-                  20000020    00000020     main.obj (.data:tab0_2)
-                  20000040    00000020     main.obj (.data:tab0_3)
-                  20000060    00000020     main.obj (.data:tab1)
-                  20000080    00000020     main.obj (.data:tab1_2)
-                  200000a0    00000020     main.obj (.data:tab1_3)
-                  200000c0    00000020     main.obj (.data:tab2)
-                  200000e0    00000020     main.obj (.data:tab2_2)
-                  20000100    00000020     main.obj (.data:tab2_3)
-                  20000120    00000020     main.obj (.data:tab5)
-                  20000140    00000020     main.obj (.data:tab5_2)
-                  20000160    00000020     main.obj (.data:tab5_3)
-                  20000180    00000020     main.obj (.data:tab8)
-                  200001a0    00000020     main.obj (.data:tab8_2)
-                  200001c0    00000020     main.obj (.data:tab8_3)
-                  200001e0    00000020     main.obj (.data:tab9)
-                  20000200    00000020     main.obj (.data:tab9_2)
-                  20000220    00000020     main.obj (.data:tab9_3)
+.data      0    20000200    000000c6     UNINITIALIZED
+                  20000200    00000066     LCD_Driver.obj (.data)
+                  20000266    00000020     main.obj (.data:tab0)
+                  20000286    00000020     main.obj (.data:tab0_2)
+                  200002a6    00000020     main.obj (.data:tab0_3)
 
-.stack     0    20000240    00000200     UNINITIALIZED
-                  20000240    00000004     rtsv7M4_T_le_v4SPD16_eabi.lib : boot_cortex_m.c.obj (.stack)
-                  20000244    000001fc     --HOLE--
+.stack     0    20000000    00000200     UNINITIALIZED
+                  20000000    00000004     rtsv7M4_T_le_v4SPD16_eabi.lib : boot_cortex_m.c.obj (.stack)
+                  20000004    000001fc     --HOLE--
 
 __llvm_prf_cnts 
 *          0    20000000    00000000     UNINITIALIZED
 
 MODULE SUMMARY
 
-       Module                         code   ro data   rw data
-       ------                         ----   -------   -------
+       Module                         code    ro data   rw data
+       ------                         ----    -------   -------
     .\
-       GPIO.obj                       1112   0         0      
-       main.obj                       404    0         576    
-       tm4c123gh6pm_startup_ccs.obj   12     620       0      
-    +--+------------------------------+------+---------+---------+
-       Total:                         1528   620       576    
-                                                              
+       GPIO.obj                       1112    0         0      
+       main.obj                       788     0         96     
+       tm4c123gh6pm_startup_ccs.obj   12      620       0      
+    +--+------------------------------+-------+---------+---------+
+       Total:                         1912    620       96     
+                                                               
+    .\LCDDriver\
+       LCD_Driver.obj                 17784   0         102    
+    +--+------------------------------+-------+---------+---------+
+       Total:                         17784   0         102    
+                                                               
     .\VendorsFiles\
-       B00236A-A0.obj                 3836   0         0      
-    +--+------------------------------+------+---------+---------+
-       Total:                         3836   0         0      
-                                                              
+       B00236A-A0.obj                 4082    0         0      
+    +--+------------------------------+-------+---------+---------+
+       Total:                         4082    0         0      
+                                                               
     C:\ti\ccs1271\ccs\tools\compiler\ti-cgt-arm_20.2.7.LTS\lib\rtsv7M4_T_le_v4SPD16_eabi.lib
-       memcpy_t2.asm.obj              156    0         0      
-       copy_decompress_lzss.c.obj     104    0         0      
-       autoinit.c.obj                 68     0         0      
-       boot_cortex_m.c.obj            52     0         0      
-       copy_decompress_none.c.obj     14     0         0      
-       exit.c.obj                     4      0         0      
-       pre_init.c.obj                 4      0         0      
-    +--+------------------------------+------+---------+---------+
-       Total:                         402    0         0      
-                                                              
-       Stack:                         0      0         512    
-       Linker Generated:              0      176       0      
-    +--+------------------------------+------+---------+---------+
-       Grand Total:                   5766   796       1088   
+       memcpy_t2.asm.obj              156     0         0      
+       copy_decompress_lzss.c.obj     104     0         0      
+       autoinit.c.obj                 68      0         0      
+       boot_cortex_m.c.obj            52      0         0      
+       copy_decompress_none.c.obj     14      0         0      
+       exit.c.obj                     4       0         0      
+       pre_init.c.obj                 4       0         0      
+    +--+------------------------------+-------+---------+---------+
+       Total:                         402     0         0      
+                                                               
+       Stack:                         0       0         512    
+       Linker Generated:              0       28        0      
+    +--+------------------------------+-------+---------+---------+
+       Grand Total:                   24180   648       710    
 
 
 LINKER GENERATED COPY TABLES
 
-__TI_cinit_table @ 000019a0 records: 1, size/record: 8, table size: 8
-	.data: load addr=000018f8, load size=000000a0 bytes, run addr=20000000, run size=00000240 bytes, compression=lzss
+__TI_cinit_table @ 000060fc records: 1, size/record: 8, table size: 8
+	.data: load addr=000060e8, load size=0000000c bytes, run addr=20000200, run size=000000c6 bytes, compression=lzss
 
 
 LINKER GENERATED HANDLER TABLE
 
-__TI_handler_table @ 00001998 records: 2, size/record: 4, table size: 8
+__TI_handler_table @ 000060f4 records: 2, size/record: 4, table size: 8
 	index: 0, handler: __TI_decompress_lzss
 	index: 1, handler: __TI_decompress_none
 
@@ -134,87 +127,197 @@ GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name
 
 address   name                          
 -------   ----                          
-000002a9  BLC_Reset                     
-0000029d  BLC_Set                       
-000018ef  C$$EXIT                       
-000002c1  CS1_Reset                     
-000002b5  CS1_Set                       
-000002d9  CS2_Reset                     
-000002cd  CS2_Set                       
-000002f1  CS3_Reset                     
-000002e5  CS3_Set                       
-00000279  DATA_Reset                    
-0000026d  DATA_Set                      
-000002fd  Delay                         
-00000313  Delayms                       
-00001169  EnableDigitalGPIO             
-000013f5  GPIO_Write                    
-00001105  HT1621initial                 
-000018df  ResetISR                      
-00000291  WR_Reset                      
-00000285  WR_Set                        
-0000043f  Write_Byte                    
-0000055d  Write_Byte2                   
-00000667  Write_Byte3                   
-00000369  Write_Command                 
-00000e67  Write_Common                  
-00000771  Write_Cont_Byte               
-0000089f  Write_Cont_Byte2              
-000009cd  Write_Cont_Byte3              
-00000afb  Write_Icon                    
-00000be7  Write_Icon2                   
-00000d03  Write_Icon3                   
-20000440  __STACK_END                   
+00003f29  ACIFreqDisp                   
+2000025d  ACIV_Disp                     
+00003d8d  ACIVoltageDisp                
+20000261  ACIfHz_Disp                   
+20000260  ACIfdp1_Disp                  
+00004129  ACOFreqDisp                   
+20000259  ACOVdp1_Disp                  
+2000025a  ACOVdp2_Disp                  
+00003b25  ACOVoltageDisp                
+2000025c  ACOfHz_Disp                   
+2000025b  ACOfdp1_Disp                  
+20000249  ACOutputGrid1                 
+2000024a  ACOutputGrid2                 
+20000226  ACOutputL1                    
+20000225  ACOutputL2                    
+20000224  ACOutputL3                    
+20000227  ACOutputOutline               
+2000025e  APL_Disp                      
+00004821  BLC_Reset                     
+00004815  BLC_Set                       
+2000022a  Battery100                    
+2000022d  Battery25                     
+2000022c  Battery50                     
+2000022b  Battery75                     
+000060df  C$$EXIT                       
+00004839  CS1_Reset                     
+0000482d  CS1_Set                       
+00004851  CS2_Reset                     
+00004845  CS2_Set                       
+00004869  CS3_Reset                     
+0000485d  CS3_Set                       
+20000234  Col1                          
+20000237  Col2                          
+2000023a  Col3                          
+2000023d  Col4                          
+20000240  Col5                          
+20000243  Col6                          
+000047f1  DATA_Reset                    
+000047e5  DATA_Set                      
+20000250  DCAdp1_Disp                   
+00003781  DCAmpereDisp                  
+20000251  DCMV_Disp                     
+00003351  DCMainVoltageDisp             
+2000024d  DCVMdp1_Disp                  
+2000024e  DCVMdp2_Disp                  
+20000252  DCV_Disp                      
+2000024f  DCVdp1_Disp                   
+0000357d  DCVoltageDisp                 
+20000233  Dash1                         
+20000236  Dash2                         
+20000239  Dash3                         
+2000023c  Dash4                         
+2000023f  Dash5                         
+20000242  Dash6                         
+20000264  Day_Disp                      
+00004875  Delay                         
+0000488b  Delayms                       
+00003239  DispCount                     
+0000026d  DispIcons                     
+20000232  Dot1                          
+20000235  Dot2                          
+20000238  Dot3                          
+2000023b  Dot4                          
+2000023e  Dot5                          
+20000241  Dot6                          
+000057d9  EnableDigitalGPIO             
+20000263  FaultBorder_Disp              
+20000262  Fault_Disp                    
+00005a65  GPIO_Write                    
+2000024b  GridtoACOutput1               
+2000024c  GridtoACOutput2               
+00005773  HT1621initial                 
+20000223  Load100                       
+20000220  Load25                        
+20000221  Load50                        
+20000222  Load75                        
+20000246  Month                         
+000060cf  ResetISR                      
+20000245  Setting                       
+20000244  SettingSign                   
+20000257  SolarAIcon_Disp               
+20000256  SolarAdp1_Disp                
+00004331  SolarAmpereDisp               
+20000254  SolarP1_Disp                  
+20000255  SolarP2_Disp                  
+00004539  SolarPowerDisp                
+20000258  SolarPowerW_Disp              
+20000253  SolarV_Disp                   
+00003985  SolarVoltageDisp              
+2000021f  SolartoACO_Disp               
+20000247  SolartoACOutput1              
+20000248  SolartoACOutput2              
+20000229  SolartoUtilityArrow           
+2000025f  UPS_Disp                      
+20000231  UtilityConected               
+2000022e  UtilityInputL1                
+2000022f  UtilityInputL2                
+20000230  UtilityInputL3                
+20000228  UtilitytoOutputArrow          
+00004809  WR_Reset                      
+000047fd  WR_Set                        
+00000609  Write0                        
+00000a79  Write1                        
+00000ee9  Write2                        
+00001359  Write3                        
+000017c9  Write4                        
+00001c39  Write5                        
+000020a9  Write6                        
+00002519  Write7                        
+00002989  Write8                        
+00002df9  Write9                        
+000049b7  Write_Byte                    
+00004acd  Write_Byte2                   
+00004cdb  Write_Byte3                   
+00004bd1  Write_Byte3_MSB               
+000048e1  Write_Command                 
+000054d5  Write_Common                  
+00004ddf  Write_Cont_Byte               
+00004f0d  Write_Cont_Byte2              
+0000503b  Write_Cont_Byte3              
+00005169  Write_Icon                    
+00005255  Write_Icon2                   
+00005371  Write_Icon3                   
+20000265  Year_Disp                     
+20000200  __STACK_END                   
 00000200  __STACK_SIZE                  
-20000440  __STACK_TOP                   
-000019a0  __TI_CINIT_Base               
-000019a8  __TI_CINIT_Limit              
-00001998  __TI_Handler_Table_Base       
-000019a0  __TI_Handler_Table_Limit      
-00001859  __TI_auto_init_nobinit_nopinit
-000017f1  __TI_decompress_lzss          
-000018d1  __TI_decompress_none          
+20000200  __STACK_TOP                   
+000060fc  __TI_CINIT_Base               
+00006104  __TI_CINIT_Limit              
+000060f4  __TI_Handler_Table_Base       
+000060fc  __TI_Handler_Table_Limit      
+00006049  __TI_auto_init_nobinit_nopinit
+00005fe1  __TI_decompress_lzss          
+000060c1  __TI_decompress_none          
 ffffffff  __TI_pprof_out_hndl           
 ffffffff  __TI_prof_data_size           
 ffffffff  __TI_prof_data_start          
 00000000  __TI_static_base__            
-00001755  __aeabi_memcpy                
-00001755  __aeabi_memcpy4               
-00001755  __aeabi_memcpy8               
+00005f45  __aeabi_memcpy                
+00005f45  __aeabi_memcpy4               
+00005f45  __aeabi_memcpy8               
 ffffffff  __binit__                     
 ffffffff  __c_args__                    
 UNDEFED   __mpu_init                    
-20000240  __stack                       
+20000000  __stack                       
 20000000  __start___llvm_prf_cnts       
 20000000  __stop___llvm_prf_cnts        
-0000189d  _c_int00_noargs               
+0000608d  _c_int00_noargs               
 UNDEFED   _system_post_cinit            
-000018eb  _system_pre_init              
-000018ef  abort                         
+000060db  _system_pre_init              
+000060df  abort                         
 ffffffff  binit                         
-00001167  check                         
+000057d5  check                         
 00000000  g_pfnVectors                  
-00001121  logic_test                    
-000015c1  main                          
-00001755  memcpy                        
-20000000  tab0                          
-20000020  tab0_2                        
-20000040  tab0_3                        
-20000060  tab1                          
-20000080  tab1_2                        
-200000a0  tab1_3                        
-200000c0  tab2                          
-200000e0  tab2_2                        
-20000100  tab2_3                        
-20000120  tab5                          
-20000140  tab5_2                        
-20000160  tab5_3                        
-20000180  tab8                          
-200001a0  tab8_2                        
-200001c0  tab8_3                        
-200001e0  tab9                          
-20000200  tab9_2                        
-20000220  tab9_3                        
+2000021d  isBattOutlineEnabled          
+20000206  isBattTypeAGMEnabled          
+20000207  isBattTypeFLDEnabled          
+20000209  isBattTypeLIONEnabled         
+20000208  isBattTypeUSEREnabled         
+20000205  isBatteryIconEnabled          
+20000216  isBluetoothEnabled            
+20000204  isCharPriSolarEnabled         
+20000203  isCharPriUtilityEnabled       
+20000213  isChargingEnabled             
+2000020a  isConsCurrModeEnabled         
+2000020b  isConsVolModeEnabled          
+20000211  isCurrDrawACEnabled           
+20000210  isCurrDrawMaxEnabled          
+20000214  isDCAEnabled                  
+2000021c  isDCtoACOEnabled              
+20000212  isDischargingEnabled          
+2000020c  isFloatModeEnabled            
+2000021b  isLoadOutlineEnabled          
+20000202  isMainToBattEnabled           
+20000215  isMuteEnabled                 
+20000201  isOnlySolarEnabled            
+2000021a  isOverLoadIconEnabled         
+20000200  isParallelOpsEnabled          
+2000021e  isSolarBorderLineEnabled      
+20000219  isSolarToBatteryEnabled       
+2000020d  isThVolConsCurrModeEnabled    
+2000020f  isThVolEndModeEnabled         
+2000020e  isThVolFloatModeEnabled       
+20000218  isUSBEnabled                  
+20000217  isWifiEnabled                 
+0000578f  logic_test                    
+00005c31  main                          
+00005f45  memcpy                        
+20000266  tab0                          
+20000286  tab0_2                        
+200002a6  tab0_3                        
 
 
 GLOBAL SYMBOLS: SORTED BY Symbol Address 
@@ -224,76 +327,186 @@ address   name
 00000000  __TI_static_base__            
 00000000  g_pfnVectors                  
 00000200  __STACK_SIZE                  
-0000026d  DATA_Set                      
-00000279  DATA_Reset                    
-00000285  WR_Set                        
-00000291  WR_Reset                      
-0000029d  BLC_Set                       
-000002a9  BLC_Reset                     
-000002b5  CS1_Set                       
-000002c1  CS1_Reset                     
-000002cd  CS2_Set                       
-000002d9  CS2_Reset                     
-000002e5  CS3_Set                       
-000002f1  CS3_Reset                     
-000002fd  Delay                         
-00000313  Delayms                       
-00000369  Write_Command                 
-0000043f  Write_Byte                    
-0000055d  Write_Byte2                   
-00000667  Write_Byte3                   
-00000771  Write_Cont_Byte               
-0000089f  Write_Cont_Byte2              
-000009cd  Write_Cont_Byte3              
-00000afb  Write_Icon                    
-00000be7  Write_Icon2                   
-00000d03  Write_Icon3                   
-00000e67  Write_Common                  
-00001105  HT1621initial                 
-00001121  logic_test                    
-00001167  check                         
-00001169  EnableDigitalGPIO             
-000013f5  GPIO_Write                    
-000015c1  main                          
-00001755  __aeabi_memcpy                
-00001755  __aeabi_memcpy4               
-00001755  __aeabi_memcpy8               
-00001755  memcpy                        
-000017f1  __TI_decompress_lzss          
-00001859  __TI_auto_init_nobinit_nopinit
-0000189d  _c_int00_noargs               
-000018d1  __TI_decompress_none          
-000018df  ResetISR                      
-000018eb  _system_pre_init              
-000018ef  C$$EXIT                       
-000018ef  abort                         
-00001998  __TI_Handler_Table_Base       
-000019a0  __TI_CINIT_Base               
-000019a0  __TI_Handler_Table_Limit      
-000019a8  __TI_CINIT_Limit              
+0000026d  DispIcons                     
+00000609  Write0                        
+00000a79  Write1                        
+00000ee9  Write2                        
+00001359  Write3                        
+000017c9  Write4                        
+00001c39  Write5                        
+000020a9  Write6                        
+00002519  Write7                        
+00002989  Write8                        
+00002df9  Write9                        
+00003239  DispCount                     
+00003351  DCMainVoltageDisp             
+0000357d  DCVoltageDisp                 
+00003781  DCAmpereDisp                  
+00003985  SolarVoltageDisp              
+00003b25  ACOVoltageDisp                
+00003d8d  ACIVoltageDisp                
+00003f29  ACIFreqDisp                   
+00004129  ACOFreqDisp                   
+00004331  SolarAmpereDisp               
+00004539  SolarPowerDisp                
+000047e5  DATA_Set                      
+000047f1  DATA_Reset                    
+000047fd  WR_Set                        
+00004809  WR_Reset                      
+00004815  BLC_Set                       
+00004821  BLC_Reset                     
+0000482d  CS1_Set                       
+00004839  CS1_Reset                     
+00004845  CS2_Set                       
+00004851  CS2_Reset                     
+0000485d  CS3_Set                       
+00004869  CS3_Reset                     
+00004875  Delay                         
+0000488b  Delayms                       
+000048e1  Write_Command                 
+000049b7  Write_Byte                    
+00004acd  Write_Byte2                   
+00004bd1  Write_Byte3_MSB               
+00004cdb  Write_Byte3                   
+00004ddf  Write_Cont_Byte               
+00004f0d  Write_Cont_Byte2              
+0000503b  Write_Cont_Byte3              
+00005169  Write_Icon                    
+00005255  Write_Icon2                   
+00005371  Write_Icon3                   
+000054d5  Write_Common                  
+00005773  HT1621initial                 
+0000578f  logic_test                    
+000057d5  check                         
+000057d9  EnableDigitalGPIO             
+00005a65  GPIO_Write                    
+00005c31  main                          
+00005f45  __aeabi_memcpy                
+00005f45  __aeabi_memcpy4               
+00005f45  __aeabi_memcpy8               
+00005f45  memcpy                        
+00005fe1  __TI_decompress_lzss          
+00006049  __TI_auto_init_nobinit_nopinit
+0000608d  _c_int00_noargs               
+000060c1  __TI_decompress_none          
+000060cf  ResetISR                      
+000060db  _system_pre_init              
+000060df  C$$EXIT                       
+000060df  abort                         
+000060f4  __TI_Handler_Table_Base       
+000060fc  __TI_CINIT_Base               
+000060fc  __TI_Handler_Table_Limit      
+00006104  __TI_CINIT_Limit              
+20000000  __stack                       
 20000000  __start___llvm_prf_cnts       
 20000000  __stop___llvm_prf_cnts        
-20000000  tab0                          
-20000020  tab0_2                        
-20000040  tab0_3                        
-20000060  tab1                          
-20000080  tab1_2                        
-200000a0  tab1_3                        
-200000c0  tab2                          
-200000e0  tab2_2                        
-20000100  tab2_3                        
-20000120  tab5                          
-20000140  tab5_2                        
-20000160  tab5_3                        
-20000180  tab8                          
-200001a0  tab8_2                        
-200001c0  tab8_3                        
-200001e0  tab9                          
-20000200  tab9_2                        
-20000220  tab9_3                        
-20000240  __stack                       
-20000440  __STACK_END                   
-20000440  __STACK_TOP                   
+20000200  __STACK_END                   
+20000200  __STACK_TOP                   
+20000200  isParallelOpsEnabled          
+20000201  isOnlySolarEnabled            
+20000202  isMainToBattEnabled           
+20000203  isCharPriUtilityEnabled       
+20000204  isCharPriSolarEnabled         
+20000205  isBatteryIconEnabled          
+20000206  isBattTypeAGMEnabled          
+20000207  isBattTypeFLDEnabled          
+20000208  isBattTypeUSEREnabled         
+20000209  isBattTypeLIONEnabled         
+2000020a  isConsCurrModeEnabled         
+2000020b  isConsVolModeEnabled          
+2000020c  isFloatModeEnabled            
+2000020d  isThVolConsCurrModeEnabled    
+2000020e  isThVolFloatModeEnabled       
+2000020f  isThVolEndModeEnabled         
+20000210  isCurrDrawMaxEnabled          
+20000211  isCurrDrawACEnabled           
+20000212  isDischargingEnabled          
+20000213  isChargingEnabled             
+20000214  isDCAEnabled                  
+20000215  isMuteEnabled                 
+20000216  isBluetoothEnabled            
+20000217  isWifiEnabled                 
+20000218  isUSBEnabled                  
+20000219  isSolarToBatteryEnabled       
+2000021a  isOverLoadIconEnabled         
+2000021b  isLoadOutlineEnabled          
+2000021c  isDCtoACOEnabled              
+2000021d  isBattOutlineEnabled          
+2000021e  isSolarBorderLineEnabled      
+2000021f  SolartoACO_Disp               
+20000220  Load25                        
+20000221  Load50                        
+20000222  Load75                        
+20000223  Load100                       
+20000224  ACOutputL3                    
+20000225  ACOutputL2                    
+20000226  ACOutputL1                    
+20000227  ACOutputOutline               
+20000228  UtilitytoOutputArrow          
+20000229  SolartoUtilityArrow           
+2000022a  Battery100                    
+2000022b  Battery75                     
+2000022c  Battery50                     
+2000022d  Battery25                     
+2000022e  UtilityInputL1                
+2000022f  UtilityInputL2                
+20000230  UtilityInputL3                
+20000231  UtilityConected               
+20000232  Dot1                          
+20000233  Dash1                         
+20000234  Col1                          
+20000235  Dot2                          
+20000236  Dash2                         
+20000237  Col2                          
+20000238  Dot3                          
+20000239  Dash3                         
+2000023a  Col3                          
+2000023b  Dot4                          
+2000023c  Dash4                         
+2000023d  Col4                          
+2000023e  Dot5                          
+2000023f  Dash5                         
+20000240  Col5                          
+20000241  Dot6                          
+20000242  Dash6                         
+20000243  Col6                          
+20000244  SettingSign                   
+20000245  Setting                       
+20000246  Month                         
+20000247  SolartoACOutput1              
+20000248  SolartoACOutput2              
+20000249  ACOutputGrid1                 
+2000024a  ACOutputGrid2                 
+2000024b  GridtoACOutput1               
+2000024c  GridtoACOutput2               
+2000024d  DCVMdp1_Disp                  
+2000024e  DCVMdp2_Disp                  
+2000024f  DCVdp1_Disp                   
+20000250  DCAdp1_Disp                   
+20000251  DCMV_Disp                     
+20000252  DCV_Disp                      
+20000253  SolarV_Disp                   
+20000254  SolarP1_Disp                  
+20000255  SolarP2_Disp                  
+20000256  SolarAdp1_Disp                
+20000257  SolarAIcon_Disp               
+20000258  SolarPowerW_Disp              
+20000259  ACOVdp1_Disp                  
+2000025a  ACOVdp2_Disp                  
+2000025b  ACOfdp1_Disp                  
+2000025c  ACOfHz_Disp                   
+2000025d  ACIV_Disp                     
+2000025e  APL_Disp                      
+2000025f  UPS_Disp                      
+20000260  ACIfdp1_Disp                  
+20000261  ACIfHz_Disp                   
+20000262  Fault_Disp                    
+20000263  FaultBorder_Disp              
+20000264  Day_Disp                      
+20000265  Year_Disp                     
+20000266  tab0                          
+20000286  tab0_2                        
+200002a6  tab0_3                        
 ffffffff  __TI_pprof_out_hndl           
 ffffffff  __TI_prof_data_size           
 ffffffff  __TI_prof_data_start          
@@ -303,4 +516,4 @@ ffffffff  binit
 UNDEFED   __mpu_init                    
 UNDEFED   _system_post_cinit            
 
-[81 symbols]
+[191 symbols]

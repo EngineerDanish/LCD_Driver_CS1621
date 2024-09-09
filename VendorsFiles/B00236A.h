@@ -45,5 +45,9 @@ void Write_Cont_Byte3(unsigned char address,unsigned char *p);
 void Write_Icon(void);
 void Write_Icon2(void);
 void Write_Icon3(void);
+
+void Write_Byte(unsigned char address,unsigned char data1);
+void Write_Byte2(unsigned char address,unsigned char data1);
+void Write_Byte3(unsigned char address,unsigned char data1);
 #endif
 

@@ -12,7 +12,7 @@
 #include "VendorsFiles/B00236A.h"
 #include "inc/tm4c123gh6pm.h"
 #include "stdint.h"
-
+#include "VendorsFiles/B00236A.h"
 
 #define DATA_PIN   7
 #define DATA_PORT  GPIO_PORTC_DATA_R
@@ -209,53 +209,53 @@ void Write_Command(unsigned char command)
 void Write_Byte(unsigned char address,unsigned char data1)
 {
 	unsigned char i;
-	CS1_Reset();
-	//CS2=0;
-	for(i=0;i<3;i++)
-	{
-        unsigned long bitValue = (address >> (2 - i)) & 0x01;
+    CS1_Reset();
+    for(i=0;i<3;i++)
+    {
+        unsigned long bitValue = (0x05 >> (2 - i)) & 0x01;
         if (bitValue) {
             DATA_Set();    // Set the pin high
         } else {
             DATA_Reset();  // Set the pin low
         }
+        WR_Reset();
+        Delay();
+        WR_Set();
+        Delay();
+    }
+    for(i=0;i<6;i++)
+    {
+        unsigned long bitValue = (address >> (5 - i)) & 0x01;
 
-		WR_Reset();
-		Delay();
-		WR_Set();
-		Delay();
-	}
-	for(i=0;i<6;i++)
-	{
-	    unsigned long bitValue = (address >> (5 - i)) & 0x01;
-	    if (bitValue) {
-	        DATA_Set();    // Set the pin high
-	    } else {
-	        DATA_Reset();  // Set the pin low
-	    }
-	    WR_Reset();
-		Delay();
-		WR_Set();
-		Delay();
-	}
-	for(i=0;i<4;i++)
-	{
-
-	    unsigned long bitValue = (data1 >> i) & 0x01;
-	    // Set or reset the pin based on the extracted bit value
-	    if (bitValue) {
-	        DATA_Set();    // Set the pin high
-	    } else {
-	        DATA_Reset();  // Set the pin low
-	    }
-	    WR_Reset();
-		Delay();
-		WR_Set();
-		Delay();
-	}
+        // Set or reset the pin based on the extracted bit value
+        if (bitValue) {
+            DATA_Set();    // Set the pin high
+        } else {
+            DATA_Reset();  // Set the pin low
+        }
+        WR_Reset();
+        Delay();
+        WR_Set();
+        Delay();
+    }
+    for(i=0;i<4;i++)
+    {
+        unsigned long bitValue = data1 >> i & 0x01;
+        // Set or reset the pin based on the extracted bit value
+        if (bitValue) {
+            DATA_Set();    // Set the pin high
+        } else {
+            DATA_Reset();  // Set the pin low
+        }
+        WR_Reset();
+        Delay();
+        WR_Set();
+        Delay();
+    }
+    //CS_   =1;
 	CS1_Set();
 	//CS2=1;
-    Delayms(150);//200
+//    Delayms(150);//200
 }
 /********************************************************/
 void Write_Byte2(unsigned char address,unsigned char data1)
@@ -307,7 +307,61 @@ void Write_Byte2(unsigned char address,unsigned char data1)
 	}
 	//CS_	=1;
     CS2_Set();
-    Delayms(150); //200
+//    Delayms(150); //200
+}
+void Write_Byte3_MSB(unsigned char address,unsigned char data1)
+{
+    unsigned char i;
+    CS3_Reset(); //
+    for(i=0;i<3;i++)
+    {
+        unsigned long bitValue = (0xA0 << (2 - i)) & 0x80;
+
+         // Set or reset the pin based on the extracted bit value
+         if (bitValue) {
+             DATA_Set();    // Set the pin high
+         } else {
+             DATA_Reset();  // Set the pin low
+         }
+        WR_Reset();
+        Delay();
+        WR_Set();
+        Delay();
+    }
+    for(i=0;i<6;i++)
+    {
+        // Extract the bit from 'address'
+        unsigned long bitValue = (address << (5 - i)) & 0x80;
+
+        // Set or reset the pin based on the extracted bit value
+        if (bitValue) {
+            DATA_Set();    // Set the pin high
+        } else {
+            DATA_Reset();  // Set the pin low
+        }
+        WR_Reset();
+        Delay();
+        WR_Set();
+        Delay();
+    }
+    for(i=0;i<4;i++)
+    {
+        // Extract the bit from 'data1'
+        unsigned long bitValue = (data1 << i) & 0x080;
+
+        // Set or reset the pin based on the extracted bit value
+        if (bitValue) {
+            DATA_Set();    // Set the pin high
+        } else {
+            DATA_Reset();  // Set the pin low
+        }
+        WR_Reset();
+        Delay();
+        WR_Set();
+        Delay();
+    }
+    CS3_Set();//
+    Delayms(150);//200
 }
 void Write_Byte3(unsigned char address,unsigned char data1)
 {
@@ -361,7 +415,7 @@ void Write_Byte3(unsigned char address,unsigned char data1)
 		Delay();
 	}
     CS3_Set();//
-    Delayms(150);//200
+//    Delayms(150);//200
 }
 /********************************************************/
 void Write_Cont_Byte(unsigned char address,unsigned char *p)
@@ -419,7 +473,7 @@ void Write_Cont_Byte(unsigned char address,unsigned char *p)
 			Delay();
 		}
 	}
-	CS1_Reset();
+	CS1_Set();
 }
 
 /********************************************************/
@@ -537,7 +591,7 @@ void Write_Cont_Byte2(unsigned char address,unsigned char *p)
 /********************************************************/
 void Write_Icon(void)
 {
-	Write_Byte(24,0x01);  //S71
+	Write_Byte(24,0x0F);  //S71
 	Write_Byte(23,0x01);  //S72
 	Write_Byte(26,0x01);  //S73
 	Write_Byte(27,0x01);  //S74

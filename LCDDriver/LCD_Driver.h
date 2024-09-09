@@ -1,0 +1,124 @@
+/*
+ * LCD_Driver.h
+ *
+ *  Created on: Sep 3, 2024
+ *      Author: lenovo
+ */
+
+#ifndef LCDDRIVER_LCD_DRIVER_H_
+#define LCDDRIVER_LCD_DRIVER_H_
+#include "stdbool.h"
+#include "stdint.h"
+
+enum state{
+    Disable = 0,
+    Enable
+};
+
+enum UnitType{
+ Nothing =0,
+ Voltage,
+ Ampere,
+ Watt,
+ KWatt
+};
+
+extern bool LoadOutline;
+extern bool SolartoBattery;
+extern bool Bluetooth;
+extern bool Wifi;
+extern bool USB;
+extern bool Mute;
+extern bool SolarBorderLine;
+extern bool LoadIcon;
+
+extern bool Battery100;
+extern bool Battery75;
+extern bool Battery50;
+extern bool Battery25;
+
+extern bool Load25;
+extern bool Load50;
+extern bool Load75;
+extern bool Load100;
+
+extern bool SolartoACOutput1;
+extern bool SolartoACOutput2;
+
+extern bool ACOutputGrid1;
+extern bool ACOutputGrid2;
+
+extern bool GridtoACOutput1;
+extern bool GridtoACOutput2;
+
+
+
+
+
+
+
+
+
+extern bool DCA_Disp;
+extern bool DCtoACO_Disp;
+extern bool DCVMdp1_Disp;
+extern bool DCVMdp2_Disp;
+extern bool DCVdp1_Disp;
+extern bool DCAdp1_Disp;
+extern bool DCMV_Disp;
+extern bool DCV_Disp;
+
+
+extern bool SolarV_Disp;
+extern bool SolarP1_Disp;
+extern bool SolarP2_Disp;
+extern bool SolarAdp1_Disp;
+extern bool SolarAIcon_Disp;
+extern bool SolarPowerW_Disp;
+
+
+extern bool ACOVdp1_Disp;
+extern bool ACOVdp2_Disp;
+extern bool ACOfdp1_Disp;
+extern bool ACOfHz_Disp;
+
+
+extern bool ACIV_Disp;
+extern bool APL_Disp;
+extern bool UPS_Disp;
+extern bool ACIfdp1_Disp;
+extern bool ACIfHz_Disp;
+
+
+extern bool Fault_Disp;
+extern bool FaultBorder_Disp;
+extern bool Day_Disp;
+extern bool Year_Disp;
+
+
+void Write0(uint8_t SegNo);
+void Write1(uint8_t SegNo);
+void Write2(uint8_t SegNo);
+void Write3(uint8_t SegNo);
+void Write4(uint8_t SegNo);
+void Write5(uint8_t SegNo);
+void Write6(uint8_t SegNo);
+void Write7(uint8_t SegNo);
+void Write8(uint8_t SegNo);
+void Write9(uint8_t SegNo);
+void DispCount(uint8_t cnt, uint8_t SegNo);
+
+
+void DispIcons(void);
+void DCMainVoltageDisp(float Val);
+void DCVoltageDisp(float Val);
+void DCAmpereDisp(float Val);
+void SolarVoltageDisp(float Val);
+void ACOVoltageDisp(float Val, uint8_t DType);
+void ACIVoltageDisp(float Val);
+void ACIFreqDisp(float Val);
+void ACOFreqDisp(float Val);
+void SolarAmpereDisp(float Val);
+void SolarPowerDisp(float Val);
+
+#endif /* LCDDRIVER_LCD_DRIVER_H_ */
