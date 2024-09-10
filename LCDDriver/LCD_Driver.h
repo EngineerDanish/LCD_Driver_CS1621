@@ -83,11 +83,11 @@ extern bool ACOfdp1_Disp;
 extern bool ACOfHz_Disp;
 
 
-extern bool ACIV_Disp;
+extern bool UtilityV_Disp;
 extern bool APL_Disp;
 extern bool UPS_Disp;
-extern bool ACIfdp1_Disp;
-extern bool ACIfHz_Disp;
+extern bool Utilityfdp1_Disp;
+extern bool UtilityfHz_Disp;
 
 
 extern bool Fault_Disp;
@@ -107,7 +107,7 @@ void Write7(uint8_t SegNo);
 void Write8(uint8_t SegNo);
 void Write9(uint8_t SegNo);
 void DispCount(uint8_t cnt, uint8_t SegNo);
-
+void displayString(const char* str);
 
 void DispIcons(void);
 void DCMainVoltageDisp(float Val);

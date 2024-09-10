@@ -49,21 +49,11 @@ bool isBattOutlineEnabled        = Enable;  // S36
 bool isSolarBorderLineEnabled    = Enable;  // S45
 
 
-
-
-
-
-
 bool SolartoACO_Disp        =   Enable;     //S51, S52
 bool Load25                 =   Enable;     //  S41
 bool Load50                 =   Enable;     //  S42
 bool Load75                 =   Enable;     //  S43
 bool Load100                =   Enable;     //  S44
-
-
-
-
-
 
 
 bool ACOutputL3             = Enable;     //S59
@@ -139,13 +129,7 @@ void DispIcons(void){
     Write_Byte(17, (Col5<<1)|(Dash5<<2)|(Dot5<<3));
 //    Write_Byte(14, 0xf);
 
-
 }
-
-
-
-
-
 
 
 
@@ -155,13 +139,6 @@ bool ACOutputGrid1      = Enable;
 bool ACOutputGrid2      = Enable;
 bool GridtoACOutput1    = Enable;
 bool GridtoACOutput2    = Enable;
-
-
-
-
-
-
-
 
 
 bool DCVMdp1_Disp        = Enable;
@@ -186,25 +163,17 @@ bool ACOfdp1_Disp        = Enable;
 bool ACOfHz_Disp         = Enable;
 
 
-bool ACIV_Disp           = Enable;
+bool UtilityV_Disp           = Enable;
 bool APL_Disp            = Enable;
 bool UPS_Disp            = Enable;
-bool ACIfdp1_Disp        = Enable;
-bool ACIfHz_Disp         = Enable;
+bool Utilityfdp1_Disp        = Enable;
+bool UtilityfHz_Disp         = Enable;
 
 
 bool Fault_Disp          = Enable;
 bool FaultBorder_Disp    = Enable;
 bool Day_Disp            = Enable;
 bool Year_Disp           = Enable;
-
-
-
-
-
-
-
-
 
 
 void Write0(uint8_t SegNo){
@@ -224,7 +193,7 @@ void Write0(uint8_t SegNo){
         break;
         case 4:
             Write_Byte3(18,0xF);
-            Write_Byte3(19,(isDCtoACOEnabled)|0xA);              //  4
+            Write_Byte3(19,(isDCtoACOEnabled)|0xA);          //  4
         break;
         case 5:
             Write_Byte3(20,0xF);
@@ -236,7 +205,7 @@ void Write0(uint8_t SegNo){
         break;
         case 7:
             Write_Byte3(11,0xF);
-            Write_Byte3(12,(isDCtoACOEnabled)|0xA);              //  7
+            Write_Byte3(12,(isDCtoACOEnabled)|0xA);          //  7
         break;
         case 8:
             Write_Byte3(13,0xF);
@@ -244,7 +213,7 @@ void Write0(uint8_t SegNo){
         break;
         case 9:
             Write_Byte3(15,0xF);
-            Write_Byte3(16,(isDCtoACOEnabled)|0xA);              //  9
+            Write_Byte3(16,(isDCtoACOEnabled)|0xA);          //  9
         break;
         case 10:
             Write_Byte3(27,0xF);
@@ -260,7 +229,7 @@ void Write0(uint8_t SegNo){
         break;
         case 13:
             Write_Byte2(10,0xF);
-            Write_Byte2(9,0xD);                         //  13
+            Write_Byte2(9,0xD);                              //  13
         break;
         case 14:
             Write_Byte2(12,0xF);
@@ -272,7 +241,7 @@ void Write0(uint8_t SegNo){
         break;
         case 16:
             Write_Byte2(25,0xF);
-            Write_Byte2(24,(ACIV_Disp)|0xA);                 //  16
+            Write_Byte2(24,(UtilityV_Disp)|0xA);                 //  16
         break;
         case 17:
             Write_Byte2(27,0xF);
@@ -284,19 +253,19 @@ void Write0(uint8_t SegNo){
         break;
         case 19:
             Write_Byte2(23,0xF);
-            Write_Byte2(22,0xD);                        //  19
+        Write_Byte2(22,0xD);                                 //  19
         break;
         case 20:
             Write_Byte2(21,0xF);
-            Write_Byte2(20,(ACIfdp1_Disp)|0xA);              //  20
+            Write_Byte2(20,(Utilityfdp1_Disp)|0xA);              //  20
         break;
         case 21:
             Write_Byte2(19,0xF);
-            Write_Byte2(18,(ACIfHz_Disp)|0xA);               //  21
+            Write_Byte2(18,(UtilityfHz_Disp)|0xA);               //  21
         break;
         case 22:
             Write_Byte2(7,0xF);
-            Write_Byte2(6,0xD);                         //  22
+            Write_Byte2(6,0xD);                              //  22
         break;
         case 23:
             Write_Byte2(5,0xF);
@@ -308,7 +277,7 @@ void Write0(uint8_t SegNo){
         break;
         case 25:
             Write_Byte(0,0xF);
-            Write_Byte(1,0xB);                          //  25
+            Write_Byte(1,0xB);                               //  25
         break;
         case 26:
             Write_Byte(2,0xF);
@@ -324,15 +293,15 @@ void Write0(uint8_t SegNo){
         break;
         case 29:
             Write_Byte(9,0xF);
-            Write_Byte(8,0xB);                          //  29
+            Write_Byte(8,0xB);                               //  29
         break;
         case 30:
             Write_Byte(11,0xF);
-            Write_Byte(10,0xB);                         //  30
+            Write_Byte(10,0xB);                              //  30
         break;
         case 31:
             Write_Byte(13,0xF);
-            Write_Byte(12,0xB);                         //  31
+            Write_Byte(12,0xB);                              //  31
         break;
         case 32:
             Write_Byte(16,0xF);
@@ -340,11 +309,11 @@ void Write0(uint8_t SegNo){
         break;
         case 33:
             Write_Byte(19,0xF);
-            Write_Byte(18,0xB);                         //  33
+            Write_Byte(18,0xB);                              //  33
         break;
         case 34:
             Write_Byte(22,0xF);
-            Write_Byte(21,0xB);                         //  34
+            Write_Byte(21,0xB);                              //  34
         break;
         case 35:
             Write_Byte(25,0xF);
@@ -372,36 +341,36 @@ void Write1(uint8_t SegNo){
         break;
         case 3:
             Write_Byte3(8,0x0);
-            Write_Byte3(9,(DCMV_Disp)|0xA);              //  3
+            Write_Byte3(9,(DCMV_Disp)|0xA);                 //  3
         break;
         case 4:
             Write_Byte3(18,0x0);
-            Write_Byte3(19,(isDCtoACOEnabled)|0xA);             //  4
+            Write_Byte3(19,(isDCtoACOEnabled)|0xA);         //  4
         break;
         case 5:
             Write_Byte3(20,0x0);
-            Write_Byte3(21,(DCVdp1_Disp)|0xA);             //  5
+            Write_Byte3(21,(DCVdp1_Disp)|0xA);              //  5
         break;
         case 6:
             Write_Byte3(22,0x0);
-            Write_Byte3(23,(DCV_Disp)|0xA);             //  6
+            Write_Byte3(23,(DCV_Disp)|0xA);                 //  6
         break;
         case 7:
             Write_Byte3(11,0x0);
-            Write_Byte3(12,(isDCtoACOEnabled)|0xA);             //  7
+            Write_Byte3(12,(isDCtoACOEnabled)|0xA);         //  7
 
         break;
         case 8:
             Write_Byte3(13,0x0);
-            Write_Byte3(14,(DCAdp1_Disp)|0xA);             //  8
+            Write_Byte3(14,(DCAdp1_Disp)|0xA);              //  8
         break;
         case 9:
             Write_Byte3(15,0x0);
-            Write_Byte3(16,(isDCtoACOEnabled)|0xA);             //  9
+            Write_Byte3(16,(isDCtoACOEnabled)|0xA);         //  9
         break;
         case 10:
             Write_Byte3(27,0x0);
-            Write_Byte3(26,(0x5)|(SolarV_Disp<<3));             //  10
+            Write_Byte3(26,(0x5)|(SolarV_Disp<<3));         //  10
         break;
         case 11:
             Write_Byte3(29,0x0);
@@ -413,7 +382,7 @@ void Write1(uint8_t SegNo){
         break;
         case 13:
             Write_Byte2(10,0x0);
-            Write_Byte2(9,0xD);           //  13
+            Write_Byte2(9,0xD);                             //  13
         break;
         case 14:
             Write_Byte2(12,0x0);
@@ -425,92 +394,92 @@ void Write1(uint8_t SegNo){
         break;
         case 16:
             Write_Byte2(25,0x0);
-            Write_Byte2(24,(ACIV_Disp)|0xA);             //  16
+            Write_Byte2(24,(UtilityV_Disp)|0xA);                //  16
         break;
         case 17:
             Write_Byte2(27,0x0);
-            Write_Byte2(26,0x5|(APL_Disp<<3));             //  17
+            Write_Byte2(26,0x5|(APL_Disp<<3));              //  17
         break;
         case 18:
             Write_Byte2(29,0x0);
-            Write_Byte2(28,0x5|(UPS_Disp<<3));             //  18
+            Write_Byte2(28,0x5|(UPS_Disp<<3));              //  18
         break;
         case 19:
             Write_Byte2(23,0x0);
-            Write_Byte2(22,0xD);             //  19
+            Write_Byte2(22,0xD);                            //  19
         break;
         case 20:
             Write_Byte2(21,0x0);
-            Write_Byte2(20,(ACIfdp1_Disp)|0xA);              //  20
+            Write_Byte2(20,(Utilityfdp1_Disp)|0xA);             //  20
 
         break;
         case 21:
             Write_Byte2(19,0x0);
-            Write_Byte2(18,(ACIfHz_Disp)|0xA);               //  21
+            Write_Byte2(18,(UtilityfHz_Disp)|0xA);              //  21
         break;
         case 22:
             Write_Byte2(7,0x0);
-            Write_Byte2(6,0xD);           //  22
+            Write_Byte2(6,0xD);                             //  22
         break;
         case 23:
             Write_Byte2(5,0x0);
-            Write_Byte2(4,(ACOfdp1_Disp)|0xA);               //  23
+            Write_Byte2(4,(ACOfdp1_Disp)|0xA);              //  23
         break;
         case 24:
             Write_Byte2(3,0x0);
-            Write_Byte2(2,(ACOfHz_Disp)|0xA);                //  24
+            Write_Byte2(2,(ACOfHz_Disp)|0xA);               //  24
         break;
         case 25:
             Write_Byte(0,0x0);
-            Write_Byte(1,0xB);            //  25
+            Write_Byte(1,0xB);                              //  25
         break;
         case 26:
             Write_Byte(2,0x0);
-            Write_Byte(3,(SolarAdp1_Disp)|0xA);              //  26
+            Write_Byte(3,(SolarAdp1_Disp)|0xA);             //  26
         break;
         case 27:
             Write_Byte(4,0x0);
-            Write_Byte(5,(SolarAIcon_Disp)|0xA);             //  27
+            Write_Byte(5,(SolarAIcon_Disp)|0xA);            //  27
         break;
         case 28:
             Write_Byte(7,0x0);
-            Write_Byte(6,(SolarPowerW_Disp<<3)|0x5);         //  28
+            Write_Byte(6,(SolarPowerW_Disp<<3)|0x5);        //  28
         break;
         case 29:
             Write_Byte(9,0x0);
-            Write_Byte(8,0xB);            //  29
+            Write_Byte(8,0xB);                              //  29
         break;
         case 30:
             Write_Byte(11,0x0);
-            Write_Byte(10,0xB);            //  30
+            Write_Byte(10,0xB);                             //  30
         break;
         case 31:
             Write_Byte(13,0x0);
-            Write_Byte(12,0xB);            //  31
+            Write_Byte(12,0xB);                             //  31
         break;
         case 32:
             Write_Byte(16,0x0);
-            Write_Byte(15,(0xA)|Fault_Disp);                 //  32
+            Write_Byte(15,(0xA)|Fault_Disp);                //  32
         break;
         case 33:
             Write_Byte(19,0x0);
-            Write_Byte(18,0xB);            //  33
+            Write_Byte(18,0xB);                             //  33
         break;
         case 34:
             Write_Byte(22,0x0);
-            Write_Byte(21,0xB);            //  34
+            Write_Byte(21,0xB);                             //  34
         break;
         case 35:
             Write_Byte(25,0x0);
-            Write_Byte(24,(0xA)|FaultBorder_Disp);           //  35
+            Write_Byte(24,(0xA)|FaultBorder_Disp);          //  35
         break;
         case 36:
             Write_Byte(28,0x0);
-            Write_Byte(27,(0xA)|Day_Disp);                   //  36
+            Write_Byte(27,(0xA)|Day_Disp);                  //  36
         break;
         case 37:
             Write_Byte(31,0x0);
-            Write_Byte(30,(0xA)|Year_Disp);                  //  37
+            Write_Byte(30,(0xA)|Year_Disp);                 //  37
         break;
     }
 }
@@ -518,151 +487,151 @@ void Write2(uint8_t SegNo){
     switch(SegNo){
         case 1:
             Write_Byte3(4,0xB);
-            Write_Byte3(5,(DCVMdp2_Disp)|0xC);               //  1
+            Write_Byte3(5,(DCVMdp2_Disp)|0xC);              //  1
         break;
         case 2:
             Write_Byte3(6,0xB);
-            Write_Byte3(7,(DCVMdp1_Disp)|0xC);               //  2
+            Write_Byte3(7,(DCVMdp1_Disp)|0xC);              //  2
         break;
         case 3:
             Write_Byte3(8,0xB);
-            Write_Byte3(9,(DCMV_Disp)|0xC);                  //  3
+            Write_Byte3(9,(DCMV_Disp)|0xC);                 //  3
         break;
         case 4:
             Write_Byte3(18,0xB);
-            Write_Byte3(19,(isDCtoACOEnabled)|0xC);              //  4
+            Write_Byte3(19,(isDCtoACOEnabled)|0xC);         //  4
         break;
         case 5:
             Write_Byte3(20,0xB);
-            Write_Byte3(21,(DCVdp1_Disp)|0xC);               //  5
+            Write_Byte3(21,(DCVdp1_Disp)|0xC);              //  5
         break;
         case 6:
             Write_Byte3(22,0xB);
-            Write_Byte3(23,(DCV_Disp)|0xC);                  //  6
+            Write_Byte3(23,(DCV_Disp)|0xC);                 //  6
         break;
         case 7:
             Write_Byte3(11,0xB);
-            Write_Byte3(12,(isDCtoACOEnabled)|0xC);              //  7
+            Write_Byte3(12,(isDCtoACOEnabled)|0xC);         //  7
         break;
         case 8:
             Write_Byte3(13,0xB);
-            Write_Byte3(14,(DCAdp1_Disp)|0xC);               //  8
+            Write_Byte3(14,(DCAdp1_Disp)|0xC);              //  8
         break;
         case 9:
             Write_Byte3(15,0xB);
-            Write_Byte3(16,(isDCtoACOEnabled)|0xC);              //  9
+            Write_Byte3(16,(isDCtoACOEnabled)|0xC);         //  9
         break;
         case 10:
             Write_Byte3(27,0xD);
-            Write_Byte3(26,(0x3)|(SolarV_Disp<<3));          //  10
+            Write_Byte3(26,(0x3)|(SolarV_Disp<<3));         //  10
         break;
         case 11:
             Write_Byte3(29,0xD);
-            Write_Byte3(28,(SolarP1_Disp)|0x6);              //  11
+            Write_Byte3(28,(SolarP1_Disp)|0x6);             //  11
         break;
         case 12:
             Write_Byte3(31,0xD);
-            Write_Byte3(30,(SolarP2_Disp)|0x6);              //  12
+            Write_Byte3(30,(SolarP2_Disp)|0x6);             //  12
         break;
         case 13:
             Write_Byte2(10,0xB);
-            Write_Byte2(9,0xE);                         //  13
+            Write_Byte2(9,0xE);                             //  13
         break;
         case 14:
             Write_Byte2(12,0xB);
-            Write_Byte2(11,(ACOVdp1_Disp)|0xC);              //  14
+            Write_Byte2(11,(ACOVdp1_Disp)|0xC);             //  14
         break;
         case 15:
             Write_Byte2(14,0xB);
-            Write_Byte2(13,(ACOVdp2_Disp)|0xC);              //  15
+            Write_Byte2(13,(ACOVdp2_Disp)|0xC);             //  15
         break;
         case 16:
             Write_Byte2(25,0xB);
-            Write_Byte2(24,(ACIV_Disp)|0xC);                 //  16
+            Write_Byte2(24,(UtilityV_Disp)|0xC);                //  16
         break;
         case 17:
             Write_Byte2(27,0xB);
-            Write_Byte2(26,0x6|(APL_Disp<<3));               //  17
+            Write_Byte2(26,0x6|(APL_Disp<<3));              //  17
         break;
         case 18:
             Write_Byte2(29,0xB);
-            Write_Byte2(28,0x6|(UPS_Disp<<3));               //  18
+            Write_Byte2(28,0x6|(UPS_Disp<<3));              //  18
         break;
         case 19:
             Write_Byte2(23,0xB);
-            Write_Byte2(22,0xE);                        //  19
+            Write_Byte2(22,0xE);                            //  19
         break;
         case 20:
             Write_Byte2(21,0xB);
-            Write_Byte2(20,(ACIfdp1_Disp)|0xC);              //  20
+            Write_Byte2(20,(Utilityfdp1_Disp)|0xC);             //  20
         break;
         case 21:
             Write_Byte2(19,0xB);
-            Write_Byte2(18,(ACIfHz_Disp)|0xC);               //  21
+            Write_Byte2(18,(UtilityfHz_Disp)|0xC);              //  21
         break;
         case 22:
             Write_Byte2(7,0xB);
-            Write_Byte2(6,0xE);                         //  22
+            Write_Byte2(6,0xE);                             //  22
         break;
         case 23:
             Write_Byte2(5,0xB);
-            Write_Byte2(4,(ACOfdp1_Disp)|0xC);               //  23
+            Write_Byte2(4,(ACOfdp1_Disp)|0xC);              //  23
         break;
         case 24:
             Write_Byte2(3,0xB);
-            Write_Byte2(2,(ACOfHz_Disp)|0xC);                //  24
+            Write_Byte2(2,(ACOfHz_Disp)|0xC);               //  24
         break;
         case 25:
             Write_Byte(0,0xB);
-            Write_Byte(1,0xD);                          //  25
+            Write_Byte(1,0xD);                              //  25
         break;
         case 26:
             Write_Byte(2,0xB);
-            Write_Byte(3,(SolarAdp1_Disp)|0xC);              //  26
+            Write_Byte(3,(SolarAdp1_Disp)|0xC);             //  26
         break;
         case 27:
             Write_Byte(4,0xB);
-            Write_Byte(5,(SolarAIcon_Disp)|0xC);             //  27
+            Write_Byte(5,(SolarAIcon_Disp)|0xC);            //  27
         break;
         case 28:
             Write_Byte(7,0xD);
-            Write_Byte(6,(SolarPowerW_Disp<<3)|0x3);         //  28
+            Write_Byte(6,(SolarPowerW_Disp<<3)|0x3);        //  28
         break;
         case 29:
             Write_Byte(9,0xD);
-            Write_Byte(8,0x7);                          //  29
+            Write_Byte(8,0x7);                              //  29
         break;
         case 30:
             Write_Byte(11,0xD);
-            Write_Byte(10,0x7);                         //  30
+            Write_Byte(10,0x7);                             //  30
         break;
         case 31:
             Write_Byte(13,0xD);
-            Write_Byte(12,0x7);                         //  31
+            Write_Byte(12,0x7);                             //  31
         break;
         case 32:
             Write_Byte(16,0xD);
-            Write_Byte(15,(0x6)|Fault_Disp);                 //  32
+            Write_Byte(15,(0x6)|Fault_Disp);                //  32
         break;
         case 33:
             Write_Byte(19,0xD);
-            Write_Byte(18,0x7);                         //  33
+            Write_Byte(18,0x7);                             //  33
         break;
         case 34:
             Write_Byte(22,0xD);
-            Write_Byte(21,0x7);                         //  34
+            Write_Byte(21,0x7);                             //  34
         break;
         case 35:
             Write_Byte(25,0xD);
-            Write_Byte(24,(0x6)|FaultBorder_Disp);           //  35
+            Write_Byte(24,(0x6)|FaultBorder_Disp);          //  35
         break;
         case 36:
             Write_Byte(28,0xD);
-            Write_Byte(27,(0x6)|Day_Disp);                   //  36
+            Write_Byte(27,(0x6)|Day_Disp);                  //  36
         break;
         case 37:
             Write_Byte(31,0xD);
-            Write_Byte(30,(0x6)|Year_Disp);                  //  37
+            Write_Byte(30,(0x6)|Year_Disp);                 //  37
         break;
     }
 }
@@ -730,7 +699,7 @@ void Write3(uint8_t SegNo){
         break;
         case 16:
             Write_Byte2(25,0x9);
-            Write_Byte2(24,(ACIV_Disp)|0xE);                 //  16
+            Write_Byte2(24,(UtilityV_Disp)|0xE);                 //  16
         break;
         case 17:
             Write_Byte2(27,0x9);
@@ -746,11 +715,11 @@ void Write3(uint8_t SegNo){
         break;
         case 20:
             Write_Byte2(21,0x9);
-            Write_Byte2(20,(ACIfdp1_Disp)|0xE);              //  20
+            Write_Byte2(20,(Utilityfdp1_Disp)|0xE);              //  20
         break;
         case 21:
             Write_Byte2(19,0x9);
-            Write_Byte2(18,(ACIfHz_Disp)|0xE);               //  21
+            Write_Byte2(18,(UtilityfHz_Disp)|0xE);               //  21
         break;
         case 22:
             Write_Byte2(7,0x9);
@@ -882,7 +851,7 @@ void Write4(uint8_t SegNo){
          break;
          case 16:
              Write_Byte2(25,0x4);
-             Write_Byte2(24,(ACIV_Disp)|0xE);                 //  16
+             Write_Byte2(24,(UtilityV_Disp)|0xE);                 //  16
          break;
          case 17:
              Write_Byte2(27,0x4);
@@ -898,11 +867,11 @@ void Write4(uint8_t SegNo){
          break;
          case 20:
              Write_Byte2(21,0x4);
-             Write_Byte2(20,(ACIfdp1_Disp)|0xE);              //  20
+             Write_Byte2(20,(Utilityfdp1_Disp)|0xE);              //  20
          break;
          case 21:
              Write_Byte2(19,0x4);
-             Write_Byte2(18,(ACIfHz_Disp)|0xE);               //  21
+             Write_Byte2(18,(UtilityfHz_Disp)|0xE);               //  21
          break;
          case 22:
              Write_Byte2(7,0x4);
@@ -1034,7 +1003,7 @@ void Write5(uint8_t SegNo){
         break;
         case 16:
             Write_Byte2(25,0xD);
-            Write_Byte2(24,(ACIV_Disp)|0x6);                 //  16
+            Write_Byte2(24,(UtilityV_Disp)|0x6);                 //  16
         break;
         case 17:
             Write_Byte2(27,0xD);
@@ -1050,11 +1019,11 @@ void Write5(uint8_t SegNo){
         break;
         case 20:
             Write_Byte2(21,0xD);
-            Write_Byte2(20,(ACIfdp1_Disp)|0x6);              //  20
+            Write_Byte2(20,(Utilityfdp1_Disp)|0x6);              //  20
         break;
         case 21:
             Write_Byte2(19,0xD);
-            Write_Byte2(18,(ACIfHz_Disp)|0x6);               //  21
+            Write_Byte2(18,(UtilityfHz_Disp)|0x6);               //  21
         break;
         case 22:
             Write_Byte2(7,0xD);
@@ -1188,7 +1157,7 @@ void Write6(uint8_t SegNo){
         break;
         case 16:
             Write_Byte2(25,0xF);
-            Write_Byte2(24,(ACIV_Disp)|0x6);                 //  16
+            Write_Byte2(24,(UtilityV_Disp)|0x6);                 //  16
         break;
         case 17:
             Write_Byte2(27,0xF);
@@ -1204,11 +1173,11 @@ void Write6(uint8_t SegNo){
         break;
         case 20:
             Write_Byte2(21,0xF);
-            Write_Byte2(20,(ACIfdp1_Disp)|0x6);              //  20
+            Write_Byte2(20,(Utilityfdp1_Disp)|0x6);              //  20
         break;
         case 21:
             Write_Byte2(19,0xF);
-            Write_Byte2(18,(ACIfHz_Disp)|0x6);               //  21
+            Write_Byte2(18,(UtilityfHz_Disp)|0x6);               //  21
         break;
         case 22:
             Write_Byte2(7,0xF);
@@ -1341,7 +1310,7 @@ void Write7(uint8_t SegNo){
         break;
         case 16:
             Write_Byte2(25,0x8);
-            Write_Byte2(24,(ACIV_Disp)|0xA);                 //  16
+            Write_Byte2(24,(UtilityV_Disp)|0xA);                 //  16
         break;
         case 17:
             Write_Byte2(27,0x8);
@@ -1357,11 +1326,11 @@ void Write7(uint8_t SegNo){
         break;
         case 20:
             Write_Byte2(21,0x8);
-            Write_Byte2(20,(ACIfdp1_Disp)|0xA);              //  20
+            Write_Byte2(20,(Utilityfdp1_Disp)|0xA);              //  20
         break;
         case 21:
             Write_Byte2(19,0x8);
-            Write_Byte2(18,(ACIfHz_Disp)|0xA);               //  21
+            Write_Byte2(18,(UtilityfHz_Disp)|0xA);               //  21
         break;
         case 22:
             Write_Byte2(7,0x8);
@@ -1493,7 +1462,7 @@ void Write8(uint8_t SegNo){
         break;
         case 16:
             Write_Byte2(25,0xF);
-            Write_Byte2(24,(ACIV_Disp)|0xE);                 //  16
+            Write_Byte2(24,(UtilityV_Disp)|0xE);                 //  16
         break;
         case 17:
             Write_Byte2(27,0xF);
@@ -1509,11 +1478,11 @@ void Write8(uint8_t SegNo){
         break;
         case 20:
             Write_Byte2(21,0xF);
-            Write_Byte2(20,(ACIfdp1_Disp)|0xE);              //  20
+            Write_Byte2(20,(Utilityfdp1_Disp)|0xE);              //  20
         break;
         case 21:
             Write_Byte2(19,0xF);
-            Write_Byte2(18,(ACIfHz_Disp)|0xE);               //  21
+            Write_Byte2(18,(UtilityfHz_Disp)|0xE);               //  21
         break;
         case 22:
             Write_Byte2(7,0xF);
@@ -1581,6 +1550,877 @@ void Write8(uint8_t SegNo){
         break;
     }
 }
+
+void Write_A(uint8_t SegNo){
+    switch(SegNo){
+    case 32:
+        Write_Byte(16,0x7);
+        Write_Byte(15,(0xE)|Fault_Disp);
+        break;
+    case 33:
+        Write_Byte(19,0x7);
+        Write_Byte(18,0xE);
+        break;
+    case 34:
+        Write_Byte(22,0x7);
+        Write_Byte(21,0xE);
+        break;
+    case 35:
+        Write_Byte(25,0x7);
+        Write_Byte(24,(0xE)|FaultBorder_Disp);
+        break;
+    case 36:
+        Write_Byte(28,0x7);
+        Write_Byte(27,(0xE)|Day_Disp);
+        break;
+    case 37:
+        Write_Byte(31,0x7);
+        Write_Byte(30,(0xE)|Year_Disp);
+        break;
+    }
+}
+void Write_b(uint8_t SegNo){
+    switch(SegNo){
+    case 32:
+        Write_Byte(16,0xE);
+        Write_Byte(15,(0xC)|Fault_Disp);
+    break;
+    case 33:
+        Write_Byte(19,0xE);
+        Write_Byte(18,0xC);
+        break;
+    case 34:
+        Write_Byte(22,0xE);
+        Write_Byte(21,0xC);
+        break;
+    case 35:
+        Write_Byte(25,0xE);
+        Write_Byte(24,(0xC)|FaultBorder_Disp);
+        break;
+    case 36:
+        Write_Byte(28,0xE);
+        Write_Byte(27,(0xC)|Day_Disp);
+        break;
+    case 37:
+        Write_Byte(31,0xE);
+        Write_Byte(30,(0xC)|Year_Disp);
+        break;
+    }
+}
+void Write_C(uint8_t SegNo){
+    switch(SegNo){
+    case 32:
+        Write_Byte(16,0xF);
+        Write_Byte(15,(0x0)|Fault_Disp);
+        break;
+    case 33:
+        Write_Byte(19,0xF);
+        Write_Byte(18,0x0);
+        break;
+    case 34:
+        Write_Byte(22,0xF);
+        Write_Byte(21,0x0);
+        break;
+    case 35:
+        Write_Byte(25,0xF);
+        Write_Byte(24,(0x0)|FaultBorder_Disp);
+        break;
+    case 36:
+        Write_Byte(28,0xF);
+        Write_Byte(27,(0x0)|Day_Disp);
+        break;
+    case 37:
+        Write_Byte(31,0xF);
+        Write_Byte(30,(0x0)|Year_Disp);
+        break;
+    }
+}
+void Write_c(uint8_t SegNo){
+    switch(SegNo){
+    case 32:
+        Write_Byte(16,0xC);
+        Write_Byte(15,(0x4)|Fault_Disp);
+        break;
+    case 33:
+        Write_Byte(19,0xC);
+        Write_Byte(18,0x4);
+        break;
+    case 34:
+        Write_Byte(22,0xC);
+        Write_Byte(21,0x4);
+        break;
+    case 35:
+        Write_Byte(25,0xC);
+        Write_Byte(24,(0x4)|FaultBorder_Disp);
+        break;
+    case 36:
+        Write_Byte(28,0xC);
+        Write_Byte(27,(0x4)|Day_Disp);
+        break;
+    case 37:
+        Write_Byte(31,0xC);
+        Write_Byte(30,(0x4)|Year_Disp);
+        break;
+    }
+}
+void Write_d(uint8_t SegNo){
+    switch(SegNo){
+    case 32:
+        Write_Byte(16,0xC);
+        Write_Byte(15,(0xE)|Fault_Disp);
+        break;
+    case 33:
+        Write_Byte(19,0xC);
+        Write_Byte(18,0xE);
+        break;
+    case 34:
+        Write_Byte(22,0xC);
+        Write_Byte(21,0xE);
+        break;
+    case 35:
+        Write_Byte(25,0xC);
+        Write_Byte(24,(0xE)|FaultBorder_Disp);
+        break;
+    case 36:
+        Write_Byte(28,0xC);
+        Write_Byte(27,(0xE)|Day_Disp);
+        break;
+    case 37:
+        Write_Byte(31,0xC);
+        Write_Byte(30,(0xE)|Year_Disp);
+        break;
+    }
+}
+void Write_E(uint8_t SegNo){
+    switch(SegNo){
+    case 32:
+        Write_Byte(16,0xF);
+        Write_Byte(15,(0x4)|Fault_Disp);
+        break;
+    case 33:
+        Write_Byte(19,0xF);
+        Write_Byte(18,0x4);
+        break;
+    case 34:
+        Write_Byte(22,0xF);
+        Write_Byte(21,0x4);
+        break;
+    case 35:
+        Write_Byte(25,0xF);
+        Write_Byte(24,(0x4)|FaultBorder_Disp);
+        break;
+    case 36:
+        Write_Byte(28,0xF);
+        Write_Byte(27,(0x4)|Day_Disp);
+        break;
+    case 37:
+        Write_Byte(31,0xF);
+        Write_Byte(30,(0x4)|Year_Disp);
+        break;
+    }
+}
+
+
+
+
+
+
+void Write_F(uint8_t SegNo){
+    switch(SegNo){
+    case 32:
+        Write_Byte(16,0x7);
+        Write_Byte(15,(0x4)|Fault_Disp);
+        break;
+    case 33:
+        Write_Byte(19,0x7);
+        Write_Byte(18,0x4);
+        break;
+    case 34:
+        Write_Byte(22,0x7);
+        Write_Byte(21,0x4);
+        break;
+    case 35:
+        Write_Byte(25,0x7);
+        Write_Byte(24,(0x4)|FaultBorder_Disp);
+        break;
+    case 36:
+        Write_Byte(28,0x7);
+        Write_Byte(27,(0x4)|Day_Disp);
+        break;
+    case 37:
+        Write_Byte(31,0x7);
+        Write_Byte(30,(0x4)|Year_Disp);
+        break;
+    }
+}
+
+
+
+
+void Write_g(uint8_t SegNo){
+    switch(SegNo){
+    case 32:
+        Write_Byte(16,0xB);
+        Write_Byte(15,(0xE)|Fault_Disp);
+        break;
+    case 33:
+        Write_Byte(19,0xB);
+        Write_Byte(18,0xE);
+        break;
+    case 34:
+        Write_Byte(22,0xB);
+        Write_Byte(21,0xE);
+        break;
+    case 35:
+        Write_Byte(25,0xB);
+        Write_Byte(24,(0xE)|FaultBorder_Disp);
+        break;
+    case 36:
+        Write_Byte(28,0xB);
+        Write_Byte(27,(0xE)|Day_Disp);
+        break;
+    case 37:
+        Write_Byte(31,0xB);
+        Write_Byte(30,(0xE)|Year_Disp);
+        break;
+    }
+}
+
+void Write_G(uint8_t SegNo){
+    switch(SegNo){
+    case 32:
+        Write_Byte(16,0xF);
+        Write_Byte(15,(0x8)|Fault_Disp);
+        break;
+    case 33:
+        Write_Byte(19,0xF);
+        Write_Byte(18,0x8);
+        break;
+    case 34:
+        Write_Byte(22,0xF);
+        Write_Byte(21,0x8);
+        break;
+    case 35:
+        Write_Byte(25,0xF);
+        Write_Byte(24,(0x8)|FaultBorder_Disp);
+        break;
+    case 36:
+        Write_Byte(28,0xF);
+        Write_Byte(27,(0x8)|Day_Disp);
+        break;
+    case 37:
+        Write_Byte(31,0xF);
+        Write_Byte(30,(0x8)|Year_Disp);
+        break;
+    }
+}
+
+
+
+void Write_H(uint8_t SegNo){
+    switch(SegNo){
+    case 32:
+        Write_Byte(16,0x6);
+        Write_Byte(15,(0xE)|Fault_Disp);
+        break;
+    case 33:
+        Write_Byte(19,0x6);
+        Write_Byte(18,0xE);
+        break;
+    case 34:
+        Write_Byte(22,0x6);
+        Write_Byte(21,0xE);
+        break;
+    case 35:
+        Write_Byte(25,0x6);
+        Write_Byte(24,(0xE)|FaultBorder_Disp);
+        break;
+    case 36:
+        Write_Byte(28,0x6);
+        Write_Byte(27,(0xE)|Day_Disp);
+        break;
+    case 37:
+        Write_Byte(31,0x6);
+        Write_Byte(30,(0xE)|Year_Disp);
+        break;
+    }
+}
+
+void Write_h(uint8_t SegNo){
+    switch(SegNo){
+    case 32:
+        Write_Byte(16,0x6);
+        Write_Byte(15,(0xC)|Fault_Disp);
+        break;
+    case 33:
+        Write_Byte(19,0x6);
+        Write_Byte(18,0xC);
+        break;
+    case 34:
+        Write_Byte(22,0x6);
+        Write_Byte(21,0xC);
+        break;
+    case 35:
+        Write_Byte(25,0x6);
+        Write_Byte(24,(0xC)|FaultBorder_Disp);
+        break;
+    case 36:
+        Write_Byte(28,0x6);
+        Write_Byte(27,(0xC)|Day_Disp);
+        break;
+    case 37:
+        Write_Byte(31,0x6);
+        Write_Byte(30,(0xC)|Year_Disp);
+        break;
+    }
+}
+void Write_i(uint8_t SegNo){
+    switch(SegNo){
+    case 32:
+        Write_Byte(16,0x1);
+        Write_Byte(15,(0x8)|Fault_Disp);
+        break;
+    case 33:
+        Write_Byte(19,0x1);
+        Write_Byte(18,0x8);
+        break;
+    case 34:
+        Write_Byte(22,0x1);
+        Write_Byte(21,0x8);
+        break;
+    case 35:
+        Write_Byte(25,0x1);
+        Write_Byte(24,(0x8)|FaultBorder_Disp);
+        break;
+    case 36:
+        Write_Byte(28,0x1);
+        Write_Byte(27,(0x8)|Day_Disp);
+        break;
+    case 37:
+        Write_Byte(31,0x1);
+        Write_Byte(30,(0x8)|Year_Disp);
+        break;
+    }
+}
+
+
+
+
+
+
+void Write_I(uint8_t SegNo){
+    switch(SegNo){
+    case 32:
+        Write_Byte(16,0x0);
+        Write_Byte(15,(0xA)|Fault_Disp);
+        break;
+    case 33:
+        Write_Byte(19,0x0);
+        Write_Byte(18,0xA);
+        break;
+    case 34:
+        Write_Byte(22,0x0);
+        Write_Byte(21,0xA);
+        break;
+    case 35:
+        Write_Byte(25,0x0);
+        Write_Byte(24,(0xA)|FaultBorder_Disp);
+        break;
+    case 36:
+        Write_Byte(28,0x0);
+        Write_Byte(27,(0xA)|Day_Disp);
+        break;
+    case 37:
+        Write_Byte(31,0x0);
+        Write_Byte(30,(0xA)|Year_Disp);
+        break;
+    }
+}
+
+
+
+
+void Write_j(uint8_t SegNo){
+    switch(SegNo){
+    case 32:
+        Write_Byte(16,0x9);
+        Write_Byte(15,(0x8)|Fault_Disp);
+        break;
+    case 33:
+        Write_Byte(19,0x9);
+        Write_Byte(18,0x8);
+        break;
+    case 34:
+        Write_Byte(22,0x9);
+        Write_Byte(21,0x8);
+        break;
+    case 35:
+        Write_Byte(25,0x9);
+        Write_Byte(24,(0x8)|FaultBorder_Disp);
+        break;
+    case 36:
+        Write_Byte(28,0x9);
+        Write_Byte(27,(0x8)|Day_Disp);
+        break;
+    case 37:
+        Write_Byte(31,0x9);
+        Write_Byte(30,(0x8)|Year_Disp);
+        break;
+    }
+}
+
+
+
+
+void Write_L(uint8_t SegNo){
+    switch(SegNo){
+    case 32:
+        Write_Byte(16,0xE);
+        Write_Byte(15,(0x0)|Fault_Disp);
+        break;
+    case 33:
+        Write_Byte(19,0xE);
+        Write_Byte(18,0x0);
+        break;
+    case 34:
+        Write_Byte(22,0xE);
+        Write_Byte(21,0x0);
+        break;
+    case 35:
+        Write_Byte(25,0xE);
+        Write_Byte(24,(0x0)|FaultBorder_Disp);
+        break;
+    case 36:
+        Write_Byte(28,0xE);
+        Write_Byte(27,(0x0)|Day_Disp);
+        break;
+    case 37:
+        Write_Byte(31,0xE);
+        Write_Byte(30,(0x0)|Year_Disp);
+        break;
+    }
+}
+
+
+
+void Write_l(uint8_t SegNo){
+    switch(SegNo){
+    case 32:
+        Write_Byte(16,0x6);
+        Write_Byte(15,(0x0)|Fault_Disp);
+        break;
+    case 33:
+        Write_Byte(19,0x6);
+        Write_Byte(18,0x0);
+        break;
+    case 34:
+        Write_Byte(22,0x6);
+        Write_Byte(21,0x0);
+        break;
+    case 35:
+        Write_Byte(25,0x6);
+        Write_Byte(24,(0x0)|FaultBorder_Disp);
+        break;
+    case 36:
+        Write_Byte(28,0x6);
+        Write_Byte(27,(0x0)|Day_Disp);
+        break;
+    case 37:
+        Write_Byte(31,0x6);
+        Write_Byte(30,(0x0)|Year_Disp);
+        break;
+    }
+}
+
+
+
+void Write_n(uint8_t SegNo){
+    switch(SegNo){
+    case 32:
+        Write_Byte(16,0x4);
+        Write_Byte(15,(0xC)|Fault_Disp);
+        break;
+    case 33:
+        Write_Byte(19,0x4);
+        Write_Byte(18,0xC);
+        break;
+    case 34:
+        Write_Byte(22,0x4);
+        Write_Byte(21,0xC);
+        break;
+    case 35:
+        Write_Byte(25,0x4);
+        Write_Byte(24,(0xC)|FaultBorder_Disp);
+        break;
+    case 36:
+        Write_Byte(28,0x4);
+        Write_Byte(27,(0xC)|Day_Disp);
+        break;
+    case 37:
+        Write_Byte(31,0x4);
+        Write_Byte(30,(0xC)|Year_Disp);
+        break;
+    }
+}
+
+
+
+
+void Write_N(uint8_t SegNo){
+    switch(SegNo){
+    case 32:
+        Write_Byte(16,0x7);
+        Write_Byte(15,(0xA)|Fault_Disp);
+        break;
+    case 33:
+        Write_Byte(19,0x7);
+        Write_Byte(18,0xA);
+        break;
+    case 34:
+        Write_Byte(22,0x7);
+        Write_Byte(21,0xA);
+        break;
+    case 35:
+        Write_Byte(25,0x7);
+        Write_Byte(24,(0xA)|FaultBorder_Disp);
+        break;
+    case 36:
+        Write_Byte(28,0x7);
+        Write_Byte(27,(0xA)|Day_Disp);
+        break;
+    case 37:
+        Write_Byte(31,0x7);
+        Write_Byte(30,(0xA)|Year_Disp);
+        break;
+    }
+}
+
+
+void Write_O(uint8_t SegNo){
+    switch(SegNo){
+    case 32:
+        Write_Byte(16,0xF);
+        Write_Byte(15,(0xA)|Fault_Disp);
+        break;
+    case 33:
+        Write_Byte(19,0xF);
+        Write_Byte(18,0xA);
+        break;
+    case 34:
+        Write_Byte(22,0xF);
+        Write_Byte(21,0xA);
+        break;
+    case 35:
+        Write_Byte(25,0xF);
+        Write_Byte(24,(0xA)|FaultBorder_Disp);
+        break;
+    case 36:
+        Write_Byte(28,0xF);
+        Write_Byte(27,(0xA)|Day_Disp);
+        break;
+    case 37:
+        Write_Byte(31,0xF);
+        Write_Byte(30,(0xA)|Year_Disp);
+        break;
+    }
+}
+void Write_o(uint8_t SegNo){
+    switch(SegNo){
+    case 32:
+        Write_Byte(16,0xC);
+        Write_Byte(15,(0xC)|Fault_Disp);
+        break;
+    case 33:
+        Write_Byte(19,0xC);
+        Write_Byte(18,0xC);
+        break;
+    case 34:
+        Write_Byte(22,0xC);
+        Write_Byte(21,0xC);
+        break;
+    case 35:
+        Write_Byte(25,0xC);
+        Write_Byte(24,(0xC)|FaultBorder_Disp);
+        break;
+    case 36:
+        Write_Byte(28,0xC);
+        Write_Byte(27,(0xC)|Day_Disp);
+        break;
+    case 37:
+        Write_Byte(31,0xC);
+        Write_Byte(30,(0xC)|Year_Disp);
+        break;
+    }
+}
+
+
+
+
+
+
+void Write_P(uint8_t SegNo){
+    switch(SegNo){
+    case 32:
+        Write_Byte(16,0x7);
+        Write_Byte(15,(0x6)|Fault_Disp);
+        break;
+    case 33:
+        Write_Byte(19,0x7);
+        Write_Byte(18,0x6);
+        break;
+    case 34:
+        Write_Byte(22,0x7);
+        Write_Byte(21,0x6);
+        break;
+    case 35:
+        Write_Byte(25,0x7);
+        Write_Byte(24,(0x6)|FaultBorder_Disp);
+        break;
+    case 36:
+        Write_Byte(28,0x7);
+        Write_Byte(27,(0x6)|Day_Disp);
+        break;
+    case 37:
+        Write_Byte(31,0x7);
+        Write_Byte(30,(0x6)|Year_Disp);
+        break;
+    }
+}
+
+
+
+
+
+void Write_q(uint8_t SegNo){
+    switch(SegNo){
+    case 32:
+        Write_Byte(16,0x3);
+        Write_Byte(15,(0xE)|Fault_Disp);
+        break;
+    case 33:
+        Write_Byte(19,0x3);
+        Write_Byte(18,0xE);
+        break;
+    case 34:
+        Write_Byte(22,0x3);
+        Write_Byte(21,0xE);
+        break;
+    case 35:
+        Write_Byte(25,0x3);
+        Write_Byte(24,(0xE)|FaultBorder_Disp);
+        break;
+    case 36:
+        Write_Byte(28,0x3);
+        Write_Byte(27,(0xE)|Day_Disp);
+        break;
+    case 37:
+        Write_Byte(31,0x3);
+        Write_Byte(30,(0xE)|Year_Disp);
+        break;
+    }
+}
+
+
+
+
+
+
+void Write_r(uint8_t SegNo){
+    switch(SegNo){
+    case 32:
+        Write_Byte(16,0x4);
+        Write_Byte(15,(0x4)|Fault_Disp);
+        break;
+    case 33:
+        Write_Byte(19,0x4);
+        Write_Byte(18,0x4);
+        break;
+    case 34:
+        Write_Byte(22,0x4);
+        Write_Byte(21,0x4);
+        break;
+    case 35:
+        Write_Byte(25,0x4);
+        Write_Byte(24,(0x4)|FaultBorder_Disp);
+        break;
+    case 36:
+        Write_Byte(28,0x4);
+        Write_Byte(27,(0x4)|Day_Disp);
+        break;
+    case 37:
+        Write_Byte(31,0x4);
+        Write_Byte(30,(0x4)|Year_Disp);
+        break;
+    }
+}
+
+
+
+
+
+void Write_S(uint8_t SegNo){
+    switch(SegNo){
+    case 32:
+        Write_Byte(16,0xB);
+        Write_Byte(15,(0xC)|Fault_Disp);
+        break;
+    case 33:
+        Write_Byte(19,0xB);
+        Write_Byte(18,0xC);
+        break;
+    case 34:
+        Write_Byte(22,0xB);
+        Write_Byte(21,0xC);
+        break;
+    case 35:
+        Write_Byte(25,0xB);
+        Write_Byte(24,(0xC)|FaultBorder_Disp);
+        break;
+    case 36:
+        Write_Byte(28,0xB);
+        Write_Byte(27,(0xC)|Day_Disp);
+        break;
+    case 37:
+        Write_Byte(31,0xB);
+        Write_Byte(30,(0xC)|Year_Disp);
+        break;
+    }
+}
+
+
+
+
+
+void Write_t(uint8_t SegNo){
+    switch(SegNo){
+    case 32:
+        Write_Byte(16,0xE);
+        Write_Byte(15,(0x4)|Fault_Disp);
+        break;
+    case 33:
+        Write_Byte(19,0xE);
+        Write_Byte(18,0x4);
+        break;
+    case 34:
+        Write_Byte(22,0xE);
+        Write_Byte(21,0x4);
+        break;
+    case 35:
+        Write_Byte(25,0xE);
+        Write_Byte(24,(0x4)|FaultBorder_Disp);
+        break;
+    case 36:
+        Write_Byte(28,0xE);
+        Write_Byte(27,(0x4)|Day_Disp);
+        break;
+    case 37:
+        Write_Byte(31,0xE);
+        Write_Byte(30,(0x4)|Year_Disp);
+        break;
+    }
+}
+
+
+
+
+
+
+void Write_U(uint8_t SegNo){
+    switch(SegNo){
+    case 32:
+        Write_Byte(16,0xE);
+        Write_Byte(15,(0xA)|Fault_Disp);
+        break;
+    case 33:
+        Write_Byte(19,0xE);
+        Write_Byte(18,0xA);
+        break;
+    case 34:
+        Write_Byte(22,0xE);
+        Write_Byte(21,0xA);
+        break;
+    case 35:
+        Write_Byte(25,0xE);
+        Write_Byte(24,(0xA)|FaultBorder_Disp);
+        break;
+    case 36:
+        Write_Byte(28,0xE);
+        Write_Byte(27,(0xA)|Day_Disp);
+        break;
+    case 37:
+        Write_Byte(31,0xE);
+        Write_Byte(30,(0xA)|Year_Disp);
+        break;
+    }
+}
+
+
+
+
+
+void Write_u(uint8_t SegNo){
+    switch(SegNo){
+    case 32:
+        Write_Byte(16,0xC);
+        Write_Byte(15,(0x8)|Fault_Disp);
+        break;
+    case 33:
+        Write_Byte(19,0xC);
+        Write_Byte(18,0x8);
+        break;
+    case 34:
+        Write_Byte(22,0xC);
+        Write_Byte(21,0x8);
+        break;
+    case 35:
+        Write_Byte(25,0xC);
+        Write_Byte(24,(0x8)|FaultBorder_Disp);
+        break;
+    case 36:
+        Write_Byte(28,0xC);
+        Write_Byte(27,(0x8)|Day_Disp);
+        break;
+    case 37:
+        Write_Byte(31,0xC);
+        Write_Byte(30,(0x8)|Year_Disp);
+        break;
+    }
+}
+void Write_y(uint8_t SegNo){
+    switch(SegNo){
+    case 32:
+        Write_Byte(16,0x2);
+        Write_Byte(15,(0xE)|Fault_Disp);
+        break;
+    case 33:
+        Write_Byte(19,0x2);
+        Write_Byte(18,0xE);
+        break;
+    case 34:
+        Write_Byte(22,0x2);
+        Write_Byte(21,0xE);
+        break;
+    case 35:
+        Write_Byte(25,0x2);
+        Write_Byte(24,(0xE)|FaultBorder_Disp);
+        break;
+    case 36:
+        Write_Byte(28,0x2);
+        Write_Byte(27,(0xE)|Day_Disp);
+        break;
+    case 37:
+        Write_Byte(31,0x2);
+        Write_Byte(30,(0xE)|Year_Disp);
+        break;
+    }
+}
+
+
+
+
+
+
+
 void Write9(uint8_t SegNo){
     switch(SegNo){
         case 1:
@@ -1645,7 +2485,7 @@ void Write9(uint8_t SegNo){
         break;
         case 16:
             Write_Byte2(25,0xD);
-            Write_Byte2(24,(ACIV_Disp)|0xE);                 //  16
+            Write_Byte2(24,(UtilityV_Disp)|0xE);                 //  16
         break;
         case 17:
             Write_Byte2(27,0xD);
@@ -1661,11 +2501,11 @@ void Write9(uint8_t SegNo){
         break;
         case 20:
             Write_Byte2(21,0xD);
-            Write_Byte2(20,(ACIfdp1_Disp)|0xE);              //  20
+            Write_Byte2(20,(Utilityfdp1_Disp)|0xE);              //  20
         break;
         case 21:
             Write_Byte2(19,0xD);
-            Write_Byte2(18,(ACIfHz_Disp)|0xE);               //  21
+            Write_Byte2(18,(UtilityfHz_Disp)|0xE);               //  21
         break;
         case 22:
             Write_Byte2(7,0xD);
@@ -1773,6 +2613,278 @@ void DispCount(uint8_t cnt, uint8_t SegNo){
         Delayms(10);
         break;
     case 9:
+        Write9(SegNo);
+        Delayms(10);
+        break;
+    }
+}
+void ClearSeg(uint8_t SegNo){
+    switch(SegNo){
+    case 32:
+        Write_Byte(16,0x0);
+        Write_Byte(15,(0x0)|Fault_Disp);
+        break;
+    case 33:
+        Write_Byte(19,0x0);
+        Write_Byte(18,0x0);
+        break;
+    case 34:
+        Write_Byte(22,0x0);
+        Write_Byte(21,0x0);
+        break;
+    case 35:
+        Write_Byte(25,0x0);
+        Write_Byte(24,(0x0)|FaultBorder_Disp);
+        break;
+    case 36:
+        Write_Byte(28,0x0);
+        Write_Byte(27,(0x0)|Day_Disp);
+        break;
+    case 37:
+        Write_Byte(31,0x0);
+        Write_Byte(30,(0x0)|Year_Disp);
+        break;
+    }
+}
+void DispAlphabet(char c, uint8_t SegNo){
+    ClearSeg(SegNo);
+    switch(c){
+    case 'A':
+        Write_A(SegNo);
+        Delayms(10);
+        break;
+    case 'a':
+        Write_A(SegNo);
+        Delayms(10);
+        break;
+    case 'b':
+        Write_b(SegNo);
+        Delayms(10);
+        break;
+    case 'B':
+        Write_b(SegNo);
+        Delayms(10);
+        break;
+    case 'C':
+        Write_C(SegNo);
+        Delayms(10);
+        break;
+    case 'c':
+        Write_c(SegNo);
+        Delayms(10);
+        break;
+    case 'D':
+        Write_d(SegNo);
+        Delayms(10);
+        break;
+    case 'd':
+        Write_d(SegNo);
+        Delayms(10);
+        break;
+    case 'e':
+        Write_E(SegNo);
+        Delayms(10);
+        break;
+    case 'E':
+        Write_E(SegNo);
+        Delayms(10);
+        break;
+    case 'F':
+        Write_F(SegNo);
+        Delayms(10);
+        break;
+    case 'f':
+        Write_F(SegNo);
+        Delayms(10);
+        break;
+    case 'g':
+        Write_g(SegNo);
+        Delayms(10);
+        break;
+    case 'G':
+        Write_G(SegNo);
+        Delayms(10);
+        break;
+    case 'H':
+        Write_H(SegNo);
+        Delayms(10);
+        break;
+
+    case 'h':
+        Write_h(SegNo);
+        Delayms(10);
+        break;
+    case 'i':
+        Write_i(SegNo);
+        Delayms(10);
+        break;
+    case 'I':
+        Write_I(SegNo);
+        Delayms(10);
+        break;
+    case 'j':
+        Write_j(SegNo);
+        Delayms(10);
+        break;
+    case 'J':
+        Write_j(SegNo);
+        Delayms(10);
+        break;
+    case 'L':
+        Write_L(SegNo);
+        Delayms(10);
+        break;
+    case 'l':
+        Write_l(SegNo);
+        Delayms(10);
+        break;
+
+    case 'n':
+        Write_n(SegNo);
+        Delayms(10);
+        break;
+
+    case 'N':
+        Write_N(SegNo);
+        Delayms(10);
+        break;
+
+    case 'O':
+        Write_O(SegNo);
+        Delayms(10);
+        break;
+
+    case 'o':
+        Write_o(SegNo);
+        Delayms(10);
+        break;
+
+    case 'P':
+        Write_P(SegNo);
+        Delayms(10);
+        break;
+
+    case 'p':
+        Write_P(SegNo);
+        Delayms(10);
+        break;
+
+    case 'q':
+        Write_q(SegNo);
+        Delayms(10);
+        break;
+
+    case 'Q':
+        Write_q(SegNo);
+        Delayms(10);
+        break;
+
+    case 'R':
+        Write_r(SegNo);
+        Delayms(10);
+        break;
+
+    case 'r':
+        Write_r(SegNo);
+        Delayms(10);
+        break;
+
+    case 'S':
+        Write_S(SegNo);
+        Delayms(10);
+        break;
+
+    case 's':
+        Write_S(SegNo);
+        Delayms(10);
+        break;
+
+    case 't':
+        Write_t(SegNo);
+        Delayms(10);
+        break;
+
+    case 'T':
+        Write_t(SegNo);
+        Delayms(10);
+        break;
+
+    case 'U':
+        Write_U(SegNo);
+        Delayms(10);
+        break;
+
+    case 'u':
+        Write_u(SegNo);
+        Delayms(10);
+        break;
+
+    case 'y':
+        Write_y(SegNo);
+        Delayms(10);
+        break;
+
+    case 'Y':
+        Write_y(SegNo);
+        Delayms(10);
+        break;
+
+    case 'K':
+        Write9(SegNo);
+        Delayms(10);
+        break;
+
+    case 'k':
+        Write9(SegNo);
+        Delayms(10);
+        break;
+
+    case 'm':
+        Write_n(SegNo);
+        Delayms(10);
+        break;
+
+    case 'M':
+        Write_n(SegNo);
+        Delayms(10);
+        break;
+
+    case 'v':
+        Write_u(SegNo);
+        Delayms(10);
+        break;
+
+    case 'V':
+        Write_u(SegNo);
+        Delayms(10);
+        break;
+
+    case 'w':
+        Write_u(SegNo);
+        Delayms(10);
+        break;
+
+    case 'W':
+        Write_u(SegNo);
+        Delayms(10);
+        break;
+
+    case 'x':
+        Write_u(SegNo);
+        Delayms(10);
+        break;
+
+    case 'X':
+        Write_u(SegNo);
+        Delayms(10);
+        break;
+
+    case 'z':
+        Write9(SegNo);
+        Delayms(10);
+        break;
+
+    case 'Z':
         Write9(SegNo);
         Delayms(10);
         break;
@@ -1984,7 +3096,7 @@ void ACIVoltageDisp(float Val){
 
         }
     }
-    ACIV_Disp = Enable;
+    UtilityV_Disp = Enable;
     if(Val>=100){
         x = Val/100;
         y = (Val-(x*100))/10;
@@ -2013,21 +3125,21 @@ void ACIFreqDisp(float Val){
 
         }
     }
-    ACIfHz_Disp = Enable;
+    UtilityfHz_Disp = Enable;
     if(Val>=100){
-        ACIfdp1_Disp = Disable;
+        Utilityfdp1_Disp = Disable;
         x = Val/100;
         y = (Val-(x*100))/10;
         z = (Val-((x*100)+(y*10)));
     }
     else if(Val<100&&Val>=10){
-        ACIfdp1_Disp = Enable;
+        Utilityfdp1_Disp = Enable;
         x = (Val)/10;
         y = (Val-(x*10));
         decimal_part = (uint8_t)((Val - (int)Val) * 10);
         z = decimal_part;
     }else if(Val<10&&Val>0){
-        ACIfdp1_Disp = Enable;
+        Utilityfdp1_Disp = Enable;
         x = 0;
         y = Val;
         decimal_part = (uint8_t)((Val - (int)Val) * 10);
@@ -2142,4 +3254,29 @@ void SolarPowerDisp(float Val){
     DispCount(y, 30);
     DispCount(z, 29);
     DispCount(z1, 28);
+}
+
+void displayString(const char* str) {
+    char ch1, ch2, ch3, ch4, ch5, ch6;
+
+    ch1 = (str[0] != '\0') ? str[0] : '\0';
+    ch2 = (str[1] != '\0') ? str[1] : '\0';
+    ch3 = (str[2] != '\0') ? str[2] : '\0';
+    ch4 = (str[3] != '\0') ? str[3] : '\0';
+    ch5 = (str[4] != '\0') ? str[4] : '\0';
+    ch6 = (str[5] != '\0') ? str[5] : '\0';
+
+
+
+
+
+
+    DispAlphabet(ch1, 37);
+    DispAlphabet(ch2, 36);
+    DispAlphabet(ch3, 35);
+    DispAlphabet(ch4, 34);
+    DispAlphabet(ch5, 33);
+    DispAlphabet(ch6, 32);
+
+
 }

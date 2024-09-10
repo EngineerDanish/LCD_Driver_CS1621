@@ -15,6 +15,7 @@ ORDERED_OBJS += \
 "./tm4c123gh6pm_startup_ccs.obj" \
 "./CustomConfig/Config.obj" \
 "./LCDDriver/LCD_Driver.obj" \
+"./Menu/Menu.obj" \
 "./VendorsFiles/B00236A-A0.obj" \
 "C:/ti/TivaWare_C_Series-2.2.0.295/driverlib/ccs/Debug/driverlib.lib" \
 "../tm4c123gh6pm.cmd" \
@@ -31,10 +32,12 @@ RMDIR := RMDIR /S/Q
 -include subdir_vars.mk
 -include CustomConfig/subdir_vars.mk
 -include LCDDriver/subdir_vars.mk
+-include Menu/subdir_vars.mk
 -include VendorsFiles/subdir_vars.mk
 -include subdir_rules.mk
 -include CustomConfig/subdir_rules.mk
 -include LCDDriver/subdir_rules.mk
+-include Menu/subdir_rules.mk
 -include VendorsFiles/subdir_rules.mk
 -include objects.mk
 
@@ -153,8 +156,8 @@ CS1621_LcdDriver.out: $(OBJS) $(CMD_SRCS) $(LIB_SRCS) $(GEN_CMDS)
 # Other Targets
 clean:
 	-$(RM) $(EXE_OUTPUTS__QUOTED)
-	-$(RM) "GPIO.obj" "main.obj" "tm4c123gh6pm_startup_ccs.obj" "CustomConfig\Config.obj" "LCDDriver\LCD_Driver.obj" "VendorsFiles\B00236A-A0.obj" 
-	-$(RM) "GPIO.d" "main.d" "tm4c123gh6pm_startup_ccs.d" "CustomConfig\Config.d" "LCDDriver\LCD_Driver.d" "VendorsFiles\B00236A-A0.d" 
+	-$(RM) "GPIO.obj" "main.obj" "tm4c123gh6pm_startup_ccs.obj" "CustomConfig\Config.obj" "LCDDriver\LCD_Driver.obj" "Menu\Menu.obj" "VendorsFiles\B00236A-A0.obj" 
+	-$(RM) "GPIO.d" "main.d" "tm4c123gh6pm_startup_ccs.d" "CustomConfig\Config.d" "LCDDriver\LCD_Driver.d" "Menu\Menu.d" "VendorsFiles\B00236A-A0.d" 
 	-@echo 'Finished clean'
 	-@echo ' '
 

@@ -12,6 +12,46 @@
 #include "inc/tm4c123gh6pm.h"
 #include "stdint.h"
 
+
+
+
+void EXTI_GPIO(uint8_t GPIO_Port, uint8_t GPIO_Pin){
+    switch(GPIO_Port){
+        case Port_A:
+            SYSCTL_RCGCGPIO_R |= 0x01;
+                GPIO_PORTF_DIR_R |= (1<<GPIO_Pin);
+                GPIO_PORTF_DEN_R |= (1<<GPIO_Pin);
+            break;
+        case Port_B:
+            SYSCTL_RCGCGPIO_R |= 0x02;
+                GPIO_PORTF_DIR_R |= (1<<GPIO_Pin);
+                GPIO_PORTF_DEN_R |= (1<<GPIO_Pin);
+            break;
+        case Port_C:
+            SYSCTL_RCGCGPIO_R |= 0x04;
+                GPIO_PORTF_DIR_R |= (1<<GPIO_Pin);
+                GPIO_PORTF_DEN_R |= (1<<GPIO_Pin);
+            break;
+        case Port_D:
+            SYSCTL_RCGCGPIO_R |= 0x08;
+                GPIO_PORTF_DIR_R |= (1<<GPIO_Pin);
+                GPIO_PORTF_DEN_R |= (1<<GPIO_Pin);
+            break;
+        case Port_E:
+            SYSCTL_RCGCGPIO_R |= 0x10;
+                GPIO_PORTF_DIR_R |= (1<<GPIO_Pin);
+                GPIO_PORTF_DEN_R |= (1<<GPIO_Pin);
+            break;
+        case Port_F:
+            SYSCTL_RCGCGPIO_R |= 0x20;
+                GPIO_PORTF_DIR_R |= (1<<GPIO_Pin);
+                GPIO_PORTF_DEN_R |= (1<<GPIO_Pin);
+            break;
+        default:
+            break;
+    }
+}
+
 void EnableDigitalGPIO(uint8_t GPIO_Port, uint8_t GPIO_Pin, uint8_t Direction){
 
     switch(GPIO_Port){

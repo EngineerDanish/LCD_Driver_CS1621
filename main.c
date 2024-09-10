@@ -119,12 +119,14 @@ void main(void)
                 DispIcons();
             }
             DispCount(j, 32);
-            DispCount(j, 33);
             DispCount(j, 34);
+            DispCount(j, 33);
             DispCount(j, 35);
             DispCount(j, 36);
             DispCount(j, 37);
 
+
         }
+            displayString(" DASH ");
     }
 }

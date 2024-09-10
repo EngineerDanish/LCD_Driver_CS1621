@@ -114,5 +114,6 @@ SUBDIRS := \
 . \
 CustomConfig \
 LCDDriver \
+Menu \
 VendorsFiles \
 
