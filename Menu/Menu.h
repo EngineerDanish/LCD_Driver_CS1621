@@ -7,8 +7,8 @@
 
 #ifndef MENU_MENU_H_
 #define MENU_MENU_H_
-
-
+#include "stdbool.h"
+bool DisplayMenu(int mainIndx, int subIndx);
 
 
 

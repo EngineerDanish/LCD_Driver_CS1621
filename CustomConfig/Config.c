@@ -57,6 +57,21 @@ void delay(int n)
             ;  // Delay function
 }
 
+void Delayms(unsigned int ms)
+{
+    unsigned char us,usn;
+    while(ms!=0)
+    {
+        usn = 4;    //for 24M
+        while(usn!=0)
+        {
+            us=0xf6;
+            while (us!=0){us--;};
+            usn--;
+        }
+        ms--;
+    }
+}
 
 /*============================================================================*/
 /*

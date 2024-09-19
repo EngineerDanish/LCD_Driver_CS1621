@@ -22,6 +22,11 @@ enum UnitType{
  Watt,
  KWatt
 };
+enum pointType{
+    fPoint = 0,
+    hypen,
+    colon
+};
 
 extern bool LoadOutline;
 extern bool SolartoBattery;
@@ -95,6 +100,9 @@ extern bool FaultBorder_Disp;
 extern bool Day_Disp;
 extern bool Year_Disp;
 
+extern bool SettingSign;
+extern bool Setting;
+extern bool Month;
 
 void Write0(uint8_t SegNo);
 void Write1(uint8_t SegNo);
@@ -106,9 +114,11 @@ void Write6(uint8_t SegNo);
 void Write7(uint8_t SegNo);
 void Write8(uint8_t SegNo);
 void Write9(uint8_t SegNo);
+void DispfloatingPoint(uint8_t pos, uint8_t point);
 void DispCount(uint8_t cnt, uint8_t SegNo);
-void displayString(const char* str);
+void DispAlphabet(char c, uint8_t SegNo);
 
+void ClearSeg(uint8_t SegNo);
 void DispIcons(void);
 void DCMainVoltageDisp(float Val);
 void DCVoltageDisp(float Val);

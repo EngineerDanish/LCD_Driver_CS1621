@@ -19,6 +19,8 @@ main.obj: ../GPIO.h
 main.obj: ../VendorsFiles/B00236A.h
 main.obj: ../CustomConfig/Config.h
 main.obj: ../LCDDriver/LCD_Driver.h
+main.obj: ../SubMenuDisplay/MenuDisp.h
+main.obj: ../Menu/Menu.h
 
 ../main.c:
 
@@ -57,4 +59,8 @@ C:/ti/TivaWare_C_Series-2.2.0.295/inc/tm4c123gh6pm.h:
 ../CustomConfig/Config.h:
 
 ../LCDDriver/LCD_Driver.h:
+
+../SubMenuDisplay/MenuDisp.h:
+
+../Menu/Menu.h:
 

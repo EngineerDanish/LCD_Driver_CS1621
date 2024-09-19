@@ -4,6 +4,7 @@
 "./CustomConfig/Config.obj"
 "./LCDDriver/LCD_Driver.obj"
 "./Menu/Menu.obj"
+"./SubMenuDisplay/MenuDisp.obj"
 "./VendorsFiles/B00236A-A0.obj"
 "C:/ti/TivaWare_C_Series-2.2.0.295/driverlib/ccs/Debug/driverlib.lib"
 "../tm4c123gh6pm.cmd"

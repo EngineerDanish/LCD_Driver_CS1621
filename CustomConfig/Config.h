@@ -8,7 +8,7 @@
 #ifndef CUSTOMCONFIG_CONFIG_H_
 #define CUSTOMCONFIG_CONFIG_H_
 
-
+void Delayms(unsigned int ms);
 
 
 

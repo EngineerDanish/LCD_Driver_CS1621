@@ -13,6 +13,9 @@
 #include "inc/tm4c123gh6pm.h"
 #include "stdint.h"
 #include "VendorsFiles/B00236A.h"
+#include "CustomConfig/Config.h"
+
+
 
 #define DATA_PIN   7
 #define DATA_PORT  GPIO_PORTC_DATA_R
@@ -102,7 +105,6 @@ sbit SOTP	=P3^3;*/
 
 /***************高4位为0，低4位，D3,D2,D1,D0************/
 void Delay(void);
-void Delayms(unsigned int ms);
 void Write_Command(unsigned char command);
 void Write_Byte(unsigned char address,unsigned char data1);
 void Write_Byte2(unsigned char address,unsigned char data1);
@@ -141,21 +143,7 @@ void Delay(void)
 }
 
 /********************************************************/
-void Delayms(unsigned int ms)
-{
-	unsigned char us,usn;
-	while(ms!=0)
-	{
-		usn = 4;	//for 24M
-		while(usn!=0)
-		{
-			us=0xf6;
-			while (us!=0){us--;};
-			usn--;
-		}
-		ms--;
-	}
-}
+
 
 /********************************************************/
 void Write_Command(unsigned char command)

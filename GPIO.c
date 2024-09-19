@@ -11,6 +11,7 @@
 #include "GPIO.h"
 #include "inc/tm4c123gh6pm.h"
 #include "stdint.h"
+#include "CustomConfig/Config.h"
 
 
 
@@ -57,72 +58,72 @@ void EnableDigitalGPIO(uint8_t GPIO_Port, uint8_t GPIO_Pin, uint8_t Direction){
     switch(GPIO_Port){
         case Port_A:
             SYSCTL_RCGCGPIO_R |= 0x01;
+            Delayms(10);
+            GPIO_PORTA_DEN_R |= (1<<GPIO_Pin);
                 if(Direction == Output){
                     GPIO_PORTA_DIR_R |= (1<<GPIO_Pin);
-                    GPIO_PORTA_DEN_R |= (1<<GPIO_Pin);
                 }else if(Direction == Input){
                     GPIO_PORTA_DIR_R &= ~(1<<GPIO_Pin);
-                    GPIO_PORTA_DEN_R &= ~(1<<GPIO_Pin);
                 }else{
 
                 }
             break;
         case Port_B:
             SYSCTL_RCGCGPIO_R |= 0x02;
+            Delayms(10);
+            GPIO_PORTB_DEN_R |= (1<<GPIO_Pin);
                 if(Direction == Output){
                     GPIO_PORTB_DIR_R |= (1<<GPIO_Pin);
-                    GPIO_PORTB_DEN_R |= (1<<GPIO_Pin);
                 }else if(Direction == Input){
                     GPIO_PORTB_DIR_R &= ~(1<<GPIO_Pin);
-                    GPIO_PORTB_DEN_R &= ~(1<<GPIO_Pin);
                 }else{
 
                 }
             break;
         case Port_C:
             SYSCTL_RCGCGPIO_R |= 0x04;
+            Delayms(10);
+            GPIO_PORTC_DEN_R |= (1<<GPIO_Pin);
                 if(Direction == Output){
                     GPIO_PORTC_DIR_R |= (1<<GPIO_Pin);
-                    GPIO_PORTC_DEN_R |= (1<<GPIO_Pin);
                 }else if(Direction == Input){
                     GPIO_PORTC_DIR_R &= ~(1<<GPIO_Pin);
-                    GPIO_PORTC_DEN_R &= ~(1<<GPIO_Pin);
                 }else{
 
                 }
             break;
         case Port_D:
             SYSCTL_RCGCGPIO_R |= 0x08;
+            Delayms(10);
+            GPIO_PORTD_DEN_R |= (1<<GPIO_Pin);
                 if(Direction == Output){
                     GPIO_PORTD_DIR_R |= (1<<GPIO_Pin);
-                    GPIO_PORTD_DEN_R |= (1<<GPIO_Pin);
                 }else if(Direction == Input){
                     GPIO_PORTD_DIR_R &= ~(1<<GPIO_Pin);
-                    GPIO_PORTD_DEN_R &= ~(1<<GPIO_Pin);
                 }else{
 
                 }
             break;
         case Port_E:
             SYSCTL_RCGCGPIO_R |= 0x10;
+            Delayms(10);
+            GPIO_PORTE_DEN_R |= (1<<GPIO_Pin);
                 if(Direction == Output){
                     GPIO_PORTE_DIR_R |= (1<<GPIO_Pin);
-                    GPIO_PORTE_DEN_R |= (1<<GPIO_Pin);
                 }else if(Direction == Input){
                     GPIO_PORTE_DIR_R &= ~(1<<GPIO_Pin);
-                    GPIO_PORTE_DEN_R &= ~(1<<GPIO_Pin);
                 }else{
 
                 }
             break;
         case Port_F:
             SYSCTL_RCGCGPIO_R |= 0x20;
+            Delayms(10);
+            GPIO_PORTF_DEN_R |= (1<<GPIO_Pin);
                 if(Direction == Output){
                     GPIO_PORTF_DIR_R |= (1<<GPIO_Pin);
-                    GPIO_PORTF_DEN_R |= (1<<GPIO_Pin);
                 }else if(Direction == Input){
                     GPIO_PORTF_DIR_R &= ~(1<<GPIO_Pin);
-                    GPIO_PORTF_DEN_R &= ~(1<<GPIO_Pin);
                 }else{
 
                 }

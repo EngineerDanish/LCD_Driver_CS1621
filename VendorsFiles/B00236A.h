@@ -37,7 +37,7 @@ void CS3_Set();
 void CS3_Reset();
 
 
-void Delayms(unsigned int ms);
+
 void HT1621initial(void);
 void Write_Cont_Byte(unsigned char address,unsigned char *p);
 void Write_Cont_Byte2(unsigned char address,unsigned char *p);
