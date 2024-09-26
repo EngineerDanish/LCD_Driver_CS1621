@@ -15,7 +15,20 @@
 #include "VendorsFiles/B00236A.h"
 #include "CustomConfig/Config.h"
 
+unsigned char tab0[]={
+0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,
+0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+};
 
+unsigned char tab0_2[]={
+0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,
+0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+};
+
+unsigned char tab0_3[]={
+0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,
+0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+};
 
 #define DATA_PIN   7
 #define DATA_PORT  GPIO_PORTC_DATA_R
@@ -71,37 +84,8 @@ void CS3_Reset(){
     CS3_PORT &= ~(1 << CS3_PIN);
 }
 
-
-
-
-/*sbit CS_	=P3^4;
-sbit CS2	=P3^0;
-sbit CS3	=P3^1;
-sbit WR_	=P3^6;
-sbit DATA	=P3^7;
-sbit BLC	=P3^5;*/
-
-/*
-#define CS_  (*((volatile unsigned long *)((unsigned long)&GPIO_PORTA_DATA_R + (1<<2))))
-#define CS2  (*((volatile unsigned long *)((unsigned long)&GPIO_PORTA_DATA_R + (1<<3))))
-#define CS3  (*((volatile unsigned long *)((unsigned long)&GPIO_PORTA_DATA_R + (1<<4))))
-#define WR_  (*((volatile unsigned long *)((unsigned long)&GPIO_PORTF_DATA_R + (1<<4))))
-#define DATA  (*((volatile unsigned long *)((unsigned long)&GPIO_PORTC_DATA_R + (1<<7))))
-#define BLC  (*((volatile unsigned long *)((unsigned long)&GPIO_PORTB_DATA_R + (1<<6))))
-*/
-
-
-
-
-
-
 #define _nop_() __asm(" NOP")
 
-
-
-
-/*sbit STAR	=P3^2;
-sbit SOTP	=P3^3;*/
 
 /***************高4位为0，低4位，D3,D2,D1,D0************/
 void Delay(void);
@@ -110,22 +94,12 @@ void Write_Byte(unsigned char address,unsigned char data1);
 void Write_Byte2(unsigned char address,unsigned char data1);
 void Write_Cont_Byte(unsigned char address,unsigned char *p);
 void Write_Cont_Byte2(unsigned char address,unsigned char *p);
+void Write_Cont_Byte3(unsigned char address,unsigned char *p);
 void Write_Icon(void);
 void Write_Icon2(void);
 void Write_Common(void);
 void HT1621initial(void);
 
-/********************************************************/
-/*void INT0_ROUTING() interrupt 0
-{
-    EA	= 0;			//关掉所有中断 防止出错
-
-    while(SOTP == 1);
-    Delayms(100);
-    while(SOTP == 1);
-
-    EA	= 1;			//打开所有中断
-}*/
 
 /********************************************************/
 void Delay(void)
@@ -141,9 +115,6 @@ void Delay(void)
 	_nop_();
 	_nop_();
 }
-
-/********************************************************/
-
 
 /********************************************************/
 void Write_Command(unsigned char command)
@@ -188,6 +159,9 @@ void Write_Command(unsigned char command)
 	Delay();
 	WR_Set();
 	Delay();
+
+
+
 	CS1_Set();
 	CS2_Set();
 	CS3_Set();
@@ -240,16 +214,13 @@ void Write_Byte(unsigned char address,unsigned char data1)
         WR_Set();
         Delay();
     }
-    //CS_   =1;
 	CS1_Set();
-	//CS2=1;
-//    Delayms(150);//200
 }
+
 /********************************************************/
 void Write_Byte2(unsigned char address,unsigned char data1)
 {
 	unsigned char i;
-//	CS_	=0;
 	CS2_Reset();
 	for(i=0;i<3;i++)
 	{
@@ -293,10 +264,9 @@ void Write_Byte2(unsigned char address,unsigned char data1)
 		WR_Set();
 		Delay();
 	}
-	//CS_	=1;
     CS2_Set();
-//    Delayms(150); //200
 }
+
 void Write_Byte3_MSB(unsigned char address,unsigned char data1)
 {
     unsigned char i;
@@ -348,8 +318,8 @@ void Write_Byte3_MSB(unsigned char address,unsigned char data1)
         WR_Set();
         Delay();
     }
-    CS3_Set();//
-    Delayms(150);//200
+    CS3_Set();
+    Delayms(150);
 }
 void Write_Byte3(unsigned char address,unsigned char data1)
 {
@@ -402,8 +372,7 @@ void Write_Byte3(unsigned char address,unsigned char data1)
 		WR_Set();
 		Delay();
 	}
-    CS3_Set();//
-//    Delayms(150);//200
+    CS3_Set();
 }
 /********************************************************/
 void Write_Cont_Byte(unsigned char address,unsigned char *p)
@@ -605,9 +574,9 @@ void Write_Icon(void)
 	Write_Byte(14,0x03);  //S79
 	Write_Byte(14,0x07);  //S80
 	Write_Byte(14,0x0F);  //S81
-	Write_Byte(3,0x01);  //P9
-	Write_Byte(5,0x01);  //S49
-	Write_Byte(6,0x08);  //S50
+	Write_Byte(3,0x01);   //P9
+	Write_Byte(5,0x01);   //S49
+	Write_Byte(6,0x08);   //S50
 }
 void Write_Icon2(void)
 {
@@ -615,10 +584,10 @@ void Write_Icon2(void)
 	Write_Byte2(17,0x0C);  //S38
 	Write_Byte2(16,0x04);  //S39
 	Write_Byte2(16,0x0C);  //S40
-	Write_Byte2(1,0x08);  //S41
-	Write_Byte2(1,0x0C);  //S42
-	Write_Byte2(0,0x04);  //S43
-	Write_Byte2(0,0x0C);  //S44
+	Write_Byte2(1,0x08);   //S41
+	Write_Byte2(1,0x0C);   //S42
+	Write_Byte2(0,0x04);   //S43
+	Write_Byte2(0,0x0C);   //S44
 	Write_Byte2(30,0x08);  //S65
 	Write_Byte2(28,0x08);  //S82
 	Write_Byte2(26,0x08);  //S83
@@ -638,45 +607,45 @@ void Write_Icon2(void)
 	Write_Byte2(15,0x0F);  //S59
 	Write_Byte2(13,0x01);  //P6
 	Write_Byte2(11,0x01);  //P5
-	Write_Byte2(4,0x01);  //P8
-	Write_Byte2(8,0x08);  //S54
-	Write_Byte2(8,0x0C);  //S55
-	Write_Byte2(8,0x0D);  //S84
-	Write_Byte2(8,0x0F);  //S56
-	Write_Byte2(2,0x01);  //S70
-	Write_Byte2(1,0x0F);  //S52
-	Write_Byte2(0,0x0F);  //S51
+	Write_Byte2(4,0x01);   //P8
+	Write_Byte2(8,0x08);   //S54
+	Write_Byte2(8,0x0C);   //S55
+	Write_Byte2(8,0x0D);   //S84
+	Write_Byte2(8,0x0F);   //S56
+	Write_Byte2(2,0x01);   //S70
+	Write_Byte2(1,0x0F);   //S52
+	Write_Byte2(0,0x0F);   //S51
 }
 
 void Write_Icon3(void)
 {
-	Write_Byte3(0,0x08);  //S1 
-	Write_Byte3(0,0x0C);  //S2
-	Write_Byte3(1,0x04);  //S3
-	Write_Byte3(1,0x0C);  //S4
-	Write_Byte3(1,0x0E);  //S5
-	Write_Byte3(0,0x0E);  //S6
-	Write_Byte3(1,0x0F);  //S7
-	Write_Byte3(0,0x0F);  //S36
-	Write_Byte3(2,0x01);  //S8
-	Write_Byte3(2,0x09);  //S9
-	Write_Byte3(2,0x0D);  //S10
-	Write_Byte3(2,0x0F);  //S11 
-	Write_Byte3(3,0x01);  //S12
-	Write_Byte3(3,0x03);  //S13
-	Write_Byte3(5,0x01);  //P1
-	Write_Byte3(3,0x07);  //S14
-	Write_Byte3(7,0x01);  //P2
+	Write_Byte3(0,0x08);   //S1
+	Write_Byte3(0,0x0C);   //S2
+	Write_Byte3(1,0x04);   //S3
+	Write_Byte3(1,0x0C);   //S4
+	Write_Byte3(1,0x0E);   //S5
+	Write_Byte3(0,0x0E);   //S6
+	Write_Byte3(1,0x0F);   //S7
+	Write_Byte3(0,0x0F);   //S36
+	Write_Byte3(2,0x01);   //S8
+	Write_Byte3(2,0x09);   //S9
+	Write_Byte3(2,0x0D);   //S10
+	Write_Byte3(2,0x0F);   //S11
+	Write_Byte3(3,0x01);   //S12
+	Write_Byte3(3,0x03);   //S13
+	Write_Byte3(5,0x01);   //P1
+	Write_Byte3(3,0x07);   //S14
+	Write_Byte3(7,0x01);   //P2
 	Write_Byte3(12,0x01);  //S33
 	Write_Byte3(16,0x01);  //S34
 	Write_Byte3(19,0x01);  //S35
-	Write_Byte3(3,0x0F);  //S15
-	Write_Byte3(9,0x01);  //S16 
+	Write_Byte3(3,0x0F);   //S15
+	Write_Byte3(9,0x01);   //S16
 	Write_Byte3(17,0x08);  //S17
 	Write_Byte3(17,0x0C);  //S18
 	Write_Byte3(17,0x0E);  //S19
-	Write_Byte3(21,0x01);  //P3	   、、、
-	Write_Byte3(23,0x01);  //S25	、、、
+	Write_Byte3(21,0x01);  //P3
+	Write_Byte3(23,0x01);  //S25
 	Write_Byte3(10,0x04);  //S22
 	Write_Byte3(10,0x0C);  //S23
 	Write_Byte3(10,0x0E);  //S20
@@ -842,9 +811,9 @@ void logic_test(void)
 		   Delayms(100);
 		}
 }
-
-/********************************************************/
-void check(void)
-{  
-
+void clearScreen(void){
+    Write_Cont_Byte(0,tab0);
+    Write_Cont_Byte2(0,tab0_2);
+    Write_Cont_Byte3(0,tab0_3);
+    Delayms(400);
 }

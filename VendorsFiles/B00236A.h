@@ -39,9 +39,7 @@ void CS3_Reset();
 
 
 void HT1621initial(void);
-void Write_Cont_Byte(unsigned char address,unsigned char *p);
-void Write_Cont_Byte2(unsigned char address,unsigned char *p);
-void Write_Cont_Byte3(unsigned char address,unsigned char *p);
+
 void Write_Icon(void);
 void Write_Icon2(void);
 void Write_Icon3(void);

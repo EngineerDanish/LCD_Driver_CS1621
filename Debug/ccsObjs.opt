@@ -2,6 +2,7 @@
 "./main.obj"
 "./tm4c123gh6pm_startup_ccs.obj"
 "./CustomConfig/Config.obj"
+"./EEPROM/Mem.obj"
 "./LCDDriver/LCD_Driver.obj"
 "./Menu/Menu.obj"
 "./SubMenuDisplay/MenuDisp.obj"

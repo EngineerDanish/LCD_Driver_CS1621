@@ -104,6 +104,10 @@ extern bool SettingSign;
 extern bool Setting;
 extern bool Month;
 
+void initLCD(void);
+void initTouchPad(void);
+
+
 void Write0(uint8_t SegNo);
 void Write1(uint8_t SegNo);
 void Write2(uint8_t SegNo);
@@ -130,5 +134,9 @@ void ACIFreqDisp(float Val);
 void ACOFreqDisp(float Val);
 void SolarAmpereDisp(float Val);
 void SolarPowerDisp(float Val);
+
+
+void Led_ON(void);
+void Led_OFF(void);
 
 #endif /* LCDDRIVER_LCD_DRIVER_H_ */

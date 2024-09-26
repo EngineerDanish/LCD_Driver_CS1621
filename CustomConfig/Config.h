@@ -9,7 +9,7 @@
 #define CUSTOMCONFIG_CONFIG_H_
 
 void Delayms(unsigned int ms);
-
-
+void clearScreen(void);
+void mainDisplay(void);
 
 #endif /* CUSTOMCONFIG_CONFIG_H_ */

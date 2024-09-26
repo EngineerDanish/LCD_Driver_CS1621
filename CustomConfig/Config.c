@@ -14,8 +14,6 @@
 #define CS123_H     (GPIO_PORTA_DATA_R |=   0x1C)
 #define CS123_L     GPIO_PORTA_DATA_R  &= ~(0x1C)
 
-
-
 #define CS1_Port    Port_A
 #define CS1_Pin     GPIO_PIN_2
 #define CS1_H       (GPIO_PORTA_DATA_R |= (1<<CS1_Pin))
@@ -46,6 +44,7 @@
 #define LCD_BACKLIGHT_Pin   GPIO_PIN_6
 #define LCD_BACKLIGHT_H     GPIO_PORTB_DATA_R |= (1<<LCD_BACKLIGHT_Pin)
 #define LCD_BACKLIGHT_L     GPIO_PORTB_DATA_R &= ~(1<<LCD_BACKLIGHT_Pin)
+
 
 
 
@@ -98,64 +97,6 @@ void SendBitToHT1621(unsigned char nbit, unsigned char n) {
     }
 }
 
-/*============================================================================*/
-/*
- *  Function        : void write_com(unsigned char cmdcode)
- *  Parameters      : cmdcode
- *  Return Value    : None
- *  Purpose         : This function sends the command code to function
- *                    SendBitToHt1621.
- */
-/*void Write_Command(unsigned char cmdcode) {
-
-    GPIO_Write(CS1_Port, CS1_Pin, Low);
-
-        SendBitToHT1621(0x80, 3);
-        SendBitToHT1621(cmdcode, 8);
-
-    GPIO_Write(CS1_Port, CS1_Pin, High);
-
-    GPIO_Write(CS2_Port, CS2_Pin, Low);
-
-        SendBitToHT1621(0x80, 3);
-        SendBitToHT1621(cmdcode, 8);
-
-    GPIO_Write(CS2_Port, CS2_Pin, High);
-
-    GPIO_Write(CS3_Port, CS3_Pin, Low);
-
-        SendBitToHT1621(0x80, 3);
-        SendBitToHT1621(cmdcode, 8);
-
-    GPIO_Write(CS3_Port, CS3_Pin, High);
-}*/
-
-
-
-
-/*============================================================================*/
-/*
- *  Function        : void init_lcd()
- *  Parameters      : None
- *  Return Value    : None
- *  Purpose         : This function Initialize the LCD whenever the system
- *                    start-up. Initialization is necessary in order to display
- *                    characters on LCD Screen.
- *                  [+] SYSTEN  -> send 1000-00000010
- *                  [+] RC256   -> send 1000-00110000
- *                  [+] BIAS    -> send 1000-01010010
- *                  [+] LCDON   -> send 1000-00000110
- */
-void LCD_Initialize(void) {
-
-/*
-    Write_Command(RC256);           // The System Clock is an ON-CHIP Oscillator.
-    Write_Command(BIAS_33);         // LCD 1/3 Bias State.
-    Write_Command(SYSTEN);          // Turn ON System Oscillator
-    Write_Command(LCDON);           // TURN ON LCD Bias generator.
-*/
-
-}
 
 /*============================================================================*/
 /*
@@ -418,41 +359,9 @@ void Dummy(){
         Data_L;
         LCD_BACKLIGHT_L;
         LCD_BACKLIGHT_H;
-
-        /*GPIO_Write(LCD_BACKLIGHT_PORT, LCD_BACKLIGHT_Pin, High);
-        LCD_Initialize();
-
-
-        HT1621_all_on(54);*/
-
-        int j=0;
-        int i=0;
-
-
-    /*    for(i=0;i<1000;i++){
-            CS1_L;
-            CS2_L;
-            CS3_L;
-            WR_L;
-            Data_L;
-
-            delay(1);
-
-            CS1_H;
-            CS2_H;
-            CS3_H;
-            WR_H;
-            Data_H;
-        }*/
+int i=0;
 
         delay(10000);
-
-    //    for(j=0;j<1000;j++){
-    //            for(i=0;i<3;i++){
-    //                CheckingPattern(Data1[i]);
-    //            }
-    //    }
-
         while(1){
             for(i=0;i<6;i++){
                 CheckingPattern(Data1[i]);
@@ -475,8 +384,6 @@ void Dummy(){
                 CS3_DataPattern_4bit(Data2[i]);
             }
             CS3_H;
-
-
             for(i=0;i<6;i++){
                 CheckingPattern(Data1[i]);
             }
@@ -498,10 +405,11 @@ void Dummy(){
                 CS1_DataPattern_4bit(Data3[i]);
             }
             CS3_H;
-
-
             delay(100);
         }
-
-
 }
+
+
+
+
+

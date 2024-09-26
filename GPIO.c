@@ -12,7 +12,7 @@
 #include "inc/tm4c123gh6pm.h"
 #include "stdint.h"
 #include "CustomConfig/Config.h"
-
+#include "Menu/Menu.h"
 
 
 
@@ -204,6 +204,73 @@ void GPIO_Write(uint8_t GPIO_PORT, uint8_t GPIO_Pin, uint8_t State){
         break;
     }
 }
+void EnableInterrupt(void){
 
+    GPIO_PORTD_AFSEL_R  &=  ~(1 << 1);
+    GPIO_PORTD_IS_R     &=  ~(1 << 1);
+    GPIO_PORTD_IBE_R    &=  ~(1 << 1);
+    GPIO_PORTD_IEV_R    |=   (1 << 1);
+    GPIO_PORTD_IM_R     |=   (1 << 1);
+    GPIO_PORTD_PDR_R    |=   (1 << 1);
 
+    GPIO_PORTD_AFSEL_R  &=  ~(1 << 2);
+    GPIO_PORTD_IS_R     &=  ~(1 << 2);
+    GPIO_PORTD_IBE_R    &=  ~(1 << 2);
+    GPIO_PORTD_IEV_R    |=   (1 << 2);
+    GPIO_PORTD_IM_R     |=   (1 << 2);
+    GPIO_PORTD_PDR_R    |=   (1 << 2);
+
+    GPIO_PORTD_AFSEL_R  &=  ~(1 << 3);
+    GPIO_PORTD_IS_R     &=  ~(1 << 3);
+    GPIO_PORTD_IBE_R    &=  ~(1 << 3);
+    GPIO_PORTD_IEV_R    |=   (1 << 3);
+    GPIO_PORTD_IM_R     |=   (1 << 3);
+    GPIO_PORTD_PDR_R    |=   (1 << 3);
+
+    GPIO_PORTE_AFSEL_R  &=  ~(1 << 1);
+    GPIO_PORTE_IS_R     &=  ~(1 << 1);
+    GPIO_PORTE_IBE_R    &=  ~(1 << 1);
+    GPIO_PORTE_IEV_R    |=   (1 << 1);
+    GPIO_PORTE_IM_R     |=   (1 << 1);
+    GPIO_PORTE_PDR_R    |=   (1 << 1);
+
+    NVIC_EN0_R |= (1 << 3);                // IRQ3 for Port D
+    NVIC_EN0_R |= (1 << 4);                // IRQ4 for Port D
+
+}
+
+void EXTI_GPIOD_Handler(){
+    if(GPIO_PORTD_RIS_R & (1<<1)){
+        GPIO_PORTD_ICR_R = (1<<1);
+        if(DispState == MenuDisp){
+            settingsBtn(MenuState);
+        }
+    }else if(GPIO_PORTD_RIS_R & (1<<2)){
+        GPIO_PORTD_ICR_R = (1<<2);
+        if(DispState == MenuDisp){
+            if(GPIO_PORTE_DATA_R & (1<<4)){
+                GPIO_PORTE_DATA_R &= ~(1 << 4);
+            }else{
+                GPIO_PORTE_DATA_R |= (1 << 4);
+            }
+            incrBtn();
+        }
+    }else if(GPIO_PORTD_RIS_R & (1<<3)){
+        GPIO_PORTD_ICR_R = (1<<3);
+        if(DispState == MenuDisp){
+            if(GPIO_PORTE_DATA_R & (1<<5)){
+                GPIO_PORTE_DATA_R &= ~(1 << 5);
+            }else{
+                GPIO_PORTE_DATA_R |= (1 << 5);
+            }
+            decrBtn();
+        }
+    }
+}
+void EXTI_GPIOE_Handler(){
+    if(GPIO_PORTE_RIS_R & (1<<1)){
+        GPIO_PORTE_ICR_R = (1<<1);
+        switchDisp();
+    }
+}
 #endif /* GPIO_C_ */

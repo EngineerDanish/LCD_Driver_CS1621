@@ -113,6 +113,7 @@ PDE_DEPS__QUOTED :=
 SUBDIRS := \
 . \
 CustomConfig \
+EEPROM \
 LCDDriver \
 Menu \
 SubMenuDisplay \

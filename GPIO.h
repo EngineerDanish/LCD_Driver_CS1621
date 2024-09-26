@@ -69,4 +69,5 @@ enum {
 
 void EnableDigitalGPIO(uint8_t GPIO_Port, uint8_t GPIO_Pin, uint8_t Direction);
 void GPIO_Write(uint8_t GPIO_PORT, uint8_t GPIO_Pin, uint8_t State);
+void EnableInterrupt(void);
 #endif /* GPIO_H_ */

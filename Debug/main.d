@@ -21,6 +21,7 @@ main.obj: ../CustomConfig/Config.h
 main.obj: ../LCDDriver/LCD_Driver.h
 main.obj: ../SubMenuDisplay/MenuDisp.h
 main.obj: ../Menu/Menu.h
+main.obj: ../EEPROM/Mem.h
 
 ../main.c:
 
@@ -63,4 +64,6 @@ C:/ti/TivaWare_C_Series-2.2.0.295/inc/tm4c123gh6pm.h:
 ../SubMenuDisplay/MenuDisp.h:
 
 ../Menu/Menu.h:
+
+../EEPROM/Mem.h:
 
