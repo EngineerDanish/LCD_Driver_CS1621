@@ -1,0 +1,37 @@
+\doxysection{Menu\+Disp.\+h}
+\hypertarget{_menu_disp_8h_source}{}\label{_menu_disp_8h_source}\index{SubMenuDisplay/MenuDisp.h@{SubMenuDisplay/MenuDisp.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ *\ MenuDisp.h}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ *\ \ Created\ on:\ Sep\ 12,\ 2024}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ \ \ \ \ \ Author:\ lenovo}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ *\ \ @brief\ This\ header\ file\ declares\ the\ functions\ for\ displaying}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ *\ \ \ \ \ \ \ \ \ information\ on\ the\ LCD\ as\ part\ of\ the\ menu\ system.}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ *\ \ \ \ \ \ \ \ \ These\ functions\ include\ clearing\ segments,\ displaying}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ *\ \ \ \ \ \ \ \ \ strings\ and\ numbers,\ and\ handling\ the\ representation}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ *\ \ \ \ \ \ \ \ \ of\ main\ menu\ numbers.}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ *\ \ @details\ The\ following\ functions\ are\ declared\ in\ this\ file:}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ *\ \ \ \ \ \ \ \ \ \ \ -\/\ ClearLowerSegs:\ Clears\ the\ lower\ segments\ of\ the\ LCD.}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ *\ \ \ \ \ \ \ \ \ \ \ -\/\ displayString:\ Displays\ a\ string\ on\ the\ LCD.}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ *\ \ \ \ \ \ \ \ \ \ \ -\/\ displayStringNum:\ Displays\ a\ floating-\/point\ number\ on\ the\ LCD.}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ *\ \ \ \ \ \ \ \ \ \ \ -\/\ displayMenuNum:\ Displays\ the\ main\ menu\ number\ on\ the\ LCD.}}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#ifndef\ SUBMENUDISPLAY\_MENUDISP\_H\_}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#define\ SUBMENUDISPLAY\_MENUDISP\_H\_}}
+\DoxyCodeLine{00031\ \textcolor{keywordtype}{void}\ ClearLowerSegs();}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00043\ \textcolor{keywordtype}{void}\ displayString(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ str);}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00055\ \textcolor{keywordtype}{void}\ displayStringNum(\textcolor{keywordtype}{float}\ Val);}
+\DoxyCodeLine{00065\ \textcolor{keywordtype}{void}\ displayMenuNum(\textcolor{keywordtype}{float}\ Val);}
+\DoxyCodeLine{00066\ \textcolor{comment}{//void\ populateMenu();}}
+\DoxyCodeLine{00067\ \textcolor{comment}{//void\ dispsubMenu();}}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ SUBMENUDISPLAY\_MENUDISP\_H\_\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

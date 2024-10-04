@@ -1,0 +1,2652 @@
+\doxysection{LCDDriver/\+LCD\+\_\+\+Driver.c File Reference}
+\hypertarget{_l_c_d___driver_8c}{}\label{_l_c_d___driver_8c}\index{LCDDriver/LCD\_Driver.c@{LCDDriver/LCD\_Driver.c}}
+
+
+LCD Driver implementation.  
+
+
+{\ttfamily \#include "{}LCDDriver/\+LCD\+\_\+\+Driver.\+h"{}}\newline
+{\ttfamily \#include "{}Vendors\+Files/\+B00236\+A.\+h"{}}\newline
+{\ttfamily \#include "{}Custom\+Config/\+Config.\+h"{}}\newline
+{\ttfamily \#include "{}stdbool.\+h"{}}\newline
+{\ttfamily \#include "{}stdint.\+h"{}}\newline
+{\ttfamily \#include "{}inc/tm4c123gh6pm.\+h"{}}\newline
+{\ttfamily \#include "{}Sub\+Menu\+Display/\+Menu\+Disp.\+h"{}}\newline
+{\ttfamily \#include "{}GPIO.\+h"{}}\newline
+{\ttfamily \#include "{}Menu/\+Menu.\+h"{}}\newline
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{_l_c_d___driver_8c_a83b7e122cf9b1e148ceb277e67f06618}{Menu\+Mode}} \{ \newline
+{\bfseries Exit\+Setting\+Mode} = 0
+, {\bfseries Output\+Priority}
+, {\bfseries Max\+Charge\+Current}
+, {\bfseries ACVoltage\+Range}
+, \newline
+{\bfseries Battery\+Type}
+, {\bfseries Auto\+Restart\+Overload}
+, {\bfseries Auto\+Restart\+Over\+Temp}
+, {\bfseries Output\+Freq}
+, \newline
+{\bfseries Output\+Voltage}
+, {\bfseries Max\+Utility\+Charge\+Current}
+, {\bfseries Utility\+Voltage\+Or\+SOC}
+, {\bfseries Battery\+Voltage\+Or\+SOC}
+, \newline
+{\bfseries Charge\+Source\+Priority}
+, {\bfseries Alarm\+Control}
+, {\bfseries Auto\+Return\+Default}
+, {\bfseries Backlight\+Control}
+, \newline
+{\bfseries Beep\+Primary\+Source}
+, {\bfseries Overload\+Bypass}
+, {\bfseries Record\+Fault\+Code}
+, {\bfseries Bulk\+Charge\+Voltage}
+, \newline
+{\bfseries Float\+Charge\+Voltage}
+, {\bfseries Low\+DCCutoff\+Or\+SOC}
+, {\bfseries Battery\+Equalization}
+, {\bfseries Equalization\+Voltage}
+, \newline
+{\bfseries Equalization\+Time}
+, {\bfseries Equalization\+Timeout}
+, {\bfseries Equalization\+Interval}
+, {\bfseries Immediate\+Equalization}
+, \newline
+{\bfseries Reset\+PVPower\+Energy}
+, {\bfseries Solar\+Feed\+Grid}
+, {\bfseries Low\+DCCutoff\+Or\+SOCL2}
+, {\bfseries Discharge\+Time\+L2}
+, \newline
+{\bfseries Turn\+On\+Interval\+L2}
+, {\bfseries Restart\+Voltage\+Or\+SOCL2}
+, {\bfseries Turn\+On\+Wait\+Time\+L2}
+, {\bfseries Erase\+Data\+Log}
+, \newline
+{\bfseries Data\+Log\+Interval}
+, {\bfseries Time\+Setting\+Minute}
+, {\bfseries Time\+Setting\+Hour}
+, {\bfseries Time\+Setting\+Day}
+, \newline
+{\bfseries Time\+Setting\+Month}
+, {\bfseries Time\+Setting\+Year}
+, {\bfseries RGBLEDControl}
+, {\bfseries RGBLEDBrightness}
+, \newline
+{\bfseries RGBLEDSpeed}
+, {\bfseries RGBLEDEffect}
+, {\bfseries Data\+Color\+Presentation}
+, {\bfseries Background\+Color\+LED1}
+, \newline
+{\bfseries Data\+Color\+RGB}
+, {\bfseries Background\+Color\+LED2}
+, {\bfseries Timer\+Output\+Priority}
+, {\bfseries Timer\+Charge\+Priority}
+ \}
+\begin{DoxyCompactList}\small\item\em Defines the various configuration menu modes. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_a95cd21b0c63d706834a48705486462aa}{Write0}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write 0 at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_adb8e99472a68087097fc438f40e125f1}{Write1}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write 1 at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_ae93e5e5662d7d48033633f9374aeedcd}{Write2}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write 2 at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_adac43766a7224720b84fc1adf9d7a22a}{Write3}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write 3 at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_a674980fb2b2f378dfc357cd821cc1007}{Write4}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write 4 at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_a3a9e4d0339a17094e8e4266a0349826a}{Write5}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write 5 at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_a5c1c88d000c4e0a00cabbf72b864d5d4}{Write6}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write 6 at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_a702433a555875437037c1170bea8ab43}{Write7}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write 7 at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_aeb21873069ddab32cd4fd9ae5282acc1}{Write8}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write 8 at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_a25baf4d13b66e5751e8bff5e31e0bde4}{Write9}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write 9 at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_aa771e1c3db595f47db28bc24aac6e25a}{Write\+\_\+A}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write A at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_aa9c4dab773c77e9d6868a223cf0e55e5}{Write\+\_\+b}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write b at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_a771d5f42baca692c61609fc6baff7048}{Write\+\_\+C}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write C at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_a95bee1c2ed4ccfb68a93b41be51eec34}{Write\+\_\+c}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write c at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_a69ab8078ff924edef16b977548dc117b}{Write\+\_\+d}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write d at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_aaaa1ae76eee1f84d2b03c6ad6af2218d}{Write\+\_\+E}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write E at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_a7af84f13e243d238a3dbca08b3a0e231}{Write\+\_\+F}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write F at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_af29311a863c197213a30e6afa69fb0d7}{Write\+\_\+g}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write g at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_a080f12dcbd14314fb985ef1bc25b7b6a}{Write\+\_\+G}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write G at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_a36c10e1f0db5fe8ebc05aab3c4cd4363}{Write\+\_\+H}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write H at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_a49214de422eb8e964cefca5529354b8a}{Write\+\_\+h}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write h at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_a149e4f33162f40ca98982ab9a3d12449}{Write\+\_\+i}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write i at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_a2cf4de685e209d07b48434a4c5764aae}{Write\+\_\+I}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write I at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_a376b5ac0c3daf92710dcf23cc9c67092}{Write\+\_\+j}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write j at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_acff2e544010a8e565d2d8ac5baa1866c}{Write\+\_\+k}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write k at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_a7e1cbe141e83cd7b370d829d0f98b0f6}{Write\+\_\+L}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write L at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_a8d0c9748f053b6df70729f48c01ea326}{Write\+\_\+l}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write l at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_ae629faba444a58e8c6b4249565bfc29e}{Write\+\_\+n}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write n at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_a258493413733407f2a85d4ad498c1c3a}{Write\+\_\+N}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write N at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_ad4926cc6f4f01525be7e1939cab652ec}{Write\+\_\+O}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write O at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_a273a1150c28fb03b8d2955834a63189b}{Write\+\_\+o}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write o at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_aa4643327989d1c28611b3f2389c6c1fe}{Write\+\_\+P}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write P at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_aa4555ab04a7c4646a1a5e765dea90d4a}{Write\+\_\+q}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write q at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_ade3a76d71b8b223e7a0d79332b6a2206}{Write\+\_\+r}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write r at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_a3abf10246480945692f77890444e5a8a}{Write\+\_\+S}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write S at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_a78694d0922c3909b19d344dbb941ac56}{Write\+\_\+t}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write t at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_a216276083cb3a37455e3d0a0bbdc5a7f}{Write\+\_\+U}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write U at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_a73ea699460c708b947bfe64d435dadb9}{Write\+\_\+u}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write u at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_a5e0b5bd515023a59cd61df7ae72f3bb1}{Write\+\_\+v}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write v at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_a93a6cf3d48011649e2948b2e11ab4533}{Write\+\_\+y}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write y at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_a8091aa56dcc3c0e753dddbef89fe2bc8}{Write\+\_\+z}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Write z at the specific segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_ace712f00f9bf52afce5738cb52f78b35}{Dispfloating\+Point}} (uint8\+\_\+t pos, uint8\+\_\+t point)
+\begin{DoxyCompactList}\small\item\em In last line there are 5 set of dot, dash, and colon which can be used for multiple purposes to display. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_a3ed81c9f6fb3c6bef933df1a01525d8f}{Disp\+Count}} (uint8\+\_\+t cnt, uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Displays a number on the specified segment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_a3a4f54d82b31e8cdf5620270862d72af}{Clear\+Seg}} (uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Clear\+Seg clear the last 6 segments of string display. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_a881bf74d56c8029aeb7ed42c97420f7b}{Disp\+Alphabet}} (char c, uint8\+\_\+t Seg\+No)
+\begin{DoxyCompactList}\small\item\em Display\+Alphabet display specific character at specific position. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_abf373cf99d1c141c4c354d185473f3af}{DCMain\+Voltage\+Disp}} (float Val)
+\begin{DoxyCompactList}\small\item\em DCMain\+Voltage\+Disp shows DC Voltage at SEG (1-\/3) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_a9bff863d30f93b3259b2c0746f322be7}{DCVoltage\+Disp}} (float Val)
+\begin{DoxyCompactList}\small\item\em DCVoltage\+Disp shows DC Voltage at SEG (4-\/6) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_ad75510e6f080eb9122ecf8f6f93f148b}{DCAmpere\+Disp}} (float Val)
+\begin{DoxyCompactList}\small\item\em DCAmpere\+Disp shows DC Ampere at SEG (7-\/9) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_a5c5988743d54b09a31f72470881f272f}{Solar\+Voltage\+Disp}} (float Val)
+\begin{DoxyCompactList}\small\item\em Solar\+Voltage\+Disp shows Solar Input Voltage at SEG (12-\/10) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_a98012e1799a56a85a8b7787fa02ae9e9}{ACOVoltage\+Disp}} (float Val, uint8\+\_\+t DType)
+\begin{DoxyCompactList}\small\item\em ACOVoltage\+Disp shows main AC Voltage at SEG (15-\/13) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_a1c329497914dae6339bf1d22a1db157b}{ACIVoltage\+Disp}} (float Val)
+\begin{DoxyCompactList}\small\item\em ACIVoltage\+Disp shows AC Voltage of incoming supply from UPS or Grid at SEG (18-\/16) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_af39c6134d0f080fed7099b98c57f521f}{ACIFreq\+Disp}} (float Val)
+\begin{DoxyCompactList}\small\item\em ACIFreq\+Disp shows Frequency of AC of incoming supply from UPS or Grid at SEG (19-\/21) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_a5bd7c6797b1eeb6c6240ef08996d0b24}{ACOFreq\+Disp}} (float Val)
+\begin{DoxyCompactList}\small\item\em ACOFreq\+Disp shows Frequency of AC of Output at SEG (22-\/24) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_a6feb3143e8a7d40ecc733c150f972c1d}{Solar\+Ampere\+Disp}} (float Val)
+\begin{DoxyCompactList}\small\item\em Solar\+Ampere\+Disp shows DC Current Value coming from Solar at SEG (19-\/21) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_ae89ff21f486676c5d64c4d1a620cc54b}{Solar\+Power\+Disp}} (float Val)
+\begin{DoxyCompactList}\small\item\em Solar\+Power\+Disp shows DC Power Value coming from Solar at SEG (19-\/21) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_af6184248dbab2b0639ad2bcb6567b690}{Led\+\_\+\+ON}} (void)
+\begin{DoxyCompactList}\small\item\em LED\+\_\+\+ON is just a utility function used to turn on LED. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_ae18604ad9404baf578488a0a96cb856a}{Led\+\_\+\+OFF}} (void)
+\begin{DoxyCompactList}\small\item\em LED\+\_\+\+OFF is just a utility function used to turn off LED. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_a182a54305d5aab1df13015a69aef5e3c}{init\+LCD}} (void)
+\begin{DoxyCompactList}\small\item\em init\+LCD is the general function that is a combination of enabling GPIOs initializing LCD clear display and switching on and off LCD \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_a85225bec463089377e19e1604bb9d46a}{init\+Touch\+Pad}} (void)
+\begin{DoxyCompactList}\small\item\em init\+Touch\+Pad is a function that is a combination of enabling GPIOs and enabling respective interrupts \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_af0778ae015a54f9536e3476f522366fc}{Disp\+Icons}} (void)
+\begin{DoxyCompactList}\small\item\em Disp\+Icons is a function that used to show all the icons on the screen. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_l_c_d___driver_8c_a4139d9d370e2e32370bffeffdef1d3db}{main\+Display}} (void)
+\begin{DoxyCompactList}\small\item\em \doxylink{_l_c_d___driver_8c_a4139d9d370e2e32370bffeffdef1d3db}{main\+Display()} is a function that is used make a general display which shows random numbers on Screen with all the icons displayed on the Screen \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_ab572bc1787eaeec988b8eee84be8c73c}{is\+Parallel\+Ops\+Enabled}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables parallel operations for S1, S2, and S3. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a2586022a08f0b327fcf2c69a37e9e4fe}{is\+Only\+Solar\+Enabled}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables solar only mode for S4. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_af3c72c0481fee21b6e9eacd28752b1f5}{is\+Main\+To\+Batt\+Enabled}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables main to battery transfer for S5. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a4596fb0dd65b077d82329b9c54cfcd33}{is\+Char\+Pri\+Utility\+Enabled}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables character primary utility mode for S6. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a1d1a902b5327f1772ebd547373530125}{is\+Char\+Pri\+Solar\+Enabled}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables character primary solar mode for S7. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_ab11b9dd924a13f745744fc4bce3dea11}{is\+Battery\+Icon\+Enabled}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables battery icon display for S8. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_afb013f2d01d45022f10e0a37a5d55c98}{is\+Batt\+Type\+AGMEnabled}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables AGM battery type for S9. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_adeb5a963ec69dfa9cce211394ace0891}{is\+Batt\+Type\+FLDEnabled}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables flooded battery type for S10. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_abdf112f803256ae08222e2d7c0d74c3d}{is\+Batt\+Type\+USEREnabled}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables user-\/defined battery type for S11. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a122ebbb2ed74d7d645bba247e11e112a}{is\+Batt\+Type\+LIONEnabled}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables lithium-\/ion battery type for S12. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a2b2d5e7f02e746cde6f5d040187ab7e3}{is\+Cons\+Curr\+Mode\+Enabled}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables constant current mode for S13. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a365afc9e4d1cce229be07562ddf81a2d}{is\+Cons\+Vol\+Mode\+Enabled}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables constant voltage mode for S14. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a17fe9ae8e38e8229df736a968cddb946}{is\+Float\+Mode\+Enabled}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables float mode for S15. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_aa6fdd8e26ecfd20f1b6211fffafe5032}{is\+Th\+Vol\+Cons\+Curr\+Mode\+Enabled}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables threshold voltage constant current mode for S17. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a46f9828636bf8b54beae273b23043dee}{is\+Th\+Vol\+Float\+Mode\+Enabled}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables threshold voltage float mode for S18. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_aebe27b9999bfb1d4648239c8d3d2642b}{is\+Th\+Vol\+End\+Mode\+Enabled}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables threshold voltage end mode for S19. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_ad6933eee6dbb2ae8a904b4739c59631f}{is\+Curr\+Draw\+Max\+Enabled}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables maximum current draw mode for S20. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_aaf6bc165035ea6a9290f0c3c448bdd16}{is\+Curr\+Draw\+ACEnabled}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables alternating current draw mode for S21. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a48be177e443713b88b369b9ea6035af4}{is\+Discharging\+Enabled}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables discharging mode for S22. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_af5a935cacc57fe4f1303da59ff429b6c}{is\+Charging\+Enabled}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables charging mode for S23. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_ac3dbbd9e81af9dc8c5f4a4d22c35f629}{is\+DCAEnabled}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables direct current output mode for S24. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a8a2d7f6329f13b28b986d6648d604d53}{is\+Mute\+Enabled}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables mute mode for S26. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a557e69fa8fa19a6db3a078071a3ab8aa}{is\+Bluetooth\+Enabled}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables Bluetooth connectivity for S27. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_afe9e55c09ca10c098e116abbaf2afdac}{is\+Wifi\+Enabled}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables Wi-\/\+Fi connectivity for S28. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a15c0287b3beac1bdc264e778ff20c6ad}{is\+USBEnabled}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables USB connectivity for S29. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_aebf3b34db8dc97d006608e88180d1ecd}{is\+Solar\+To\+Battery\+Enabled}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables solar to battery transfer mode for S30. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a023cd0c275ffea47108e13879f902330}{is\+Over\+Load\+Icon\+Enabled}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables overload icon display for S31. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_ab2dcf824931e212087f9287154a08433}{is\+Load\+Outline\+Enabled}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables load outline display for S32. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_adb77ed3e32e1d88c54a9ab1358e18ebe}{is\+DCto\+ACOEnabled}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables direct current to alternating current output for S33, S34, S35. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a24b30f0466f4855f540ced7295ecd59f}{is\+Batt\+Outline\+Enabled}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables battery outline display for S36. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a46143fd58bc295505652990cd806ea7e}{is\+Solar\+Border\+Line\+Enabled}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables solar border line display for S45. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a3b999694e418cda30c8b93325fd157ee}{Solarto\+ACO\+\_\+\+Disp}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables solar to alternating current output display for S51, S52. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a38de2de9b16c91bec0fd4dab4a78d33d}{Load25}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables load display for 25\% for S41. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a558cb0f1a7f02d537cd9d3fe2745a874}{Load50}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables load display for 50\% for S42. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a2b840ff2991275e8b65f0dc3617710d0}{Load75}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables load display for 75\% for S43. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_af7dfe4da01dafeafcf8fdc4508087fa7}{Load100}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables load display for 100\% for S44. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a53cb883a96590c28ecebb9d296ed1cb8}{ACOutput\+L3}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables alternating current output for L3 for S59. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a179c12e27ec8446df51b0b990f011da8}{ACOutput\+L2}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables alternating current output for L2 for S58. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a2a8ed081aa870d050168990be6729102}{ACOutput\+L1}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables alternating current output for L1 for S57. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a5735ff0f495655aacb5492beb5da7375}{ACOutput\+Outline}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables outline display for alternating current output for S53. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a644d9b46a0feaf278513b4ee95be5f06}{Utilityto\+Output\+Arrow}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables arrow display from utility to output for S60, S61. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_ab03898223f80caaf63354d04a8653ad2}{Solarto\+Utility\+Arrow}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables arrow display from solar to utility for S62, S63. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_ac364e97461c7f8d020bce270c9c30183}{Battery100}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables battery display for 100\% for S37. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_aa0e70aeb2361f6744c748860d664b433}{Battery75}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables battery display for 75\% for S38. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_af792336136cae6cd23cb59178b78c3a3}{Battery50}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables battery display for 50\% for S39. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a113e8d7a5f6eefa090bb210f5291ca5e}{Battery25}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables battery display for 25\% for S40. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_ac8dcd46430f85c3d2dc1f1e88f0eca1f}{Utility\+Input\+L1}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables utility input display for L1 for S66. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a7fd762e1e5a7b28387ffcc79beabf3e5}{Utility\+Input\+L2}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables utility input display for L2 for S67. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a47e8a776c09ff64b8eadac6dd171ac79}{Utility\+Input\+L3}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables utility input display for L3 for S68. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a3a867d8aa3ada70ea3f3218ea0a238e8}{Utility\+Conected}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables utility connection display for S65. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a1c93dcf46247ebe4d129d2a038ce00cc}{Dot1}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables dot display for P10. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a2bfdc3163e9d5315edc3d2f453f7ecdc}{Dash1}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables dash display for P19. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a65e04c618fd047746268549dbaea54c9}{Col1}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables column display for COL1. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a5b9f529a485ec3b1e57cde0cf231f0ec}{Dot2}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables dot display for P11. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_ac7d886c133cd9d47cecb9ea61799d165}{Dash2}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables dash display for P18. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_ab15d31427ffe08ec77bbe7a980ad2409}{Col2}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables column display for COL2. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_ac3850f5516eef6053541e26f88ec152d}{Dot3}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables dot display for P12. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_ae7f1fde2fbfbe02b76f7bbee5c1370fb}{Dash3}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables dash display for P17. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a02cb6fde9947a839a90bfcc0ac9624eb}{Col3}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables column display for COL3. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_ab203e0ef5249f8f838bbfcfd8a9dba5f}{Dot4}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables dot display for P13. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a56755e3011db571a2f8062afdd359a42}{Dash4}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables dash display for P16. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a2fe0fafd39e1304dde857f969c5caf3f}{Col4}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables column display for COL4. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a0691f727b332a0e6e138fd35ea51c440}{Dot5}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables dot display for P14. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_ab63dbbff62e8cf6d0ab5e145c7125140}{Dash5}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables dash display for P15. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a1b5f1b6b050e005dd350663eb714af7b}{Col5}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables column display for COL5. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_ad8c9df8a19b6a899f1f95023c749e7ed}{Setting\+Sign}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables setting sign display for S72. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a5cd6b4c044ddab04d890cff9d4ec32d8}{Setting}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables setting display for S73. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_ab94b63ea75eac2d3b4c2f3531182c2d6}{Month}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables month display for S75. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_aec38b543c4642e60b67d9968bbe4ccce}{Solarto\+ACOutput1}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables solar to alternating current output 1 display for S51. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_afcc5f0e64581a019b7f350765429b72c}{Solarto\+ACOutput2}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables solar to alternating current output 2 display for S52. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a21dddc97ed8da768056e8dd2f516ac7b}{ACOutput\+Grid1}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables alternating current output grid 1 display for S62. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a879c02528db8cd75bb9567b68041a8db}{ACOutput\+Grid2}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables alternating current output grid 2 display for S63. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a5b77d0e9cb6e4c34c437b7df559bbfdd}{Gridto\+ACOutput1}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables arrow display from grid to alternating current output 1 for S61. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a9554175968bd1ee8b9ec8cc944ab10e4}{Gridto\+ACOutput2}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables arrow display from grid to alternating current output 2 for S60. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a23963dd7a76de2db95457e26bb8f89e2}{DCVMdp1\+\_\+\+Disp}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables display for DC Voltage Meter Data Point 1. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_af325255c79beaae7e1e483b21a8192e2}{DCVMdp2\+\_\+\+Disp}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables display for DC Voltage Meter Data Point 2. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a2c2ac2139cf08854fb0fdedf1dd96993}{DCVdp1\+\_\+\+Disp}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables display for DC Voltage Data Point 1. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a05b3e1e7332ebb0d72dd638a059abf85}{DCAdp1\+\_\+\+Disp}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables display for DC Adapter Data Point 1. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_af7f70767294cacc7cf72686411d47f4e}{DCMV\+\_\+\+Disp}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables display for DC Meter Voltage. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_abbd38c4c4eeaad12ccf5e005ef997e5a}{DCV\+\_\+\+Disp}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables display for DC Voltage. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_ad0086ffb9c7e9d84541f30889d38b7fb}{Solar\+V\+\_\+\+Disp}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables display for Solar Voltage. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a0673163e7d90fb0cca8a6b43aaf63886}{Solar\+P1\+\_\+\+Disp}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables display for Solar Power Data Point 1. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a4e84ffc45e841b11daeb9d57d240b26a}{Solar\+P2\+\_\+\+Disp}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables display for Solar Power Data Point 2. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_ad681ce7059a6c586b06b44363dae4918}{Solar\+Adp1\+\_\+\+Disp}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables display for Solar Adapter Data Point 1. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a7534fa64b501a494f05f44cdfa64e923}{Solar\+AIcon\+\_\+\+Disp}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables display for Solar AC Icon. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a881b4cdda398d7bce340ab1e2ff2810b}{Solar\+Power\+W\+\_\+\+Disp}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables display for Solar Power in Watts. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_aa47fb650daab1c28d647639b76ad1a13}{ACOVdp1\+\_\+\+Disp}} = Disable
+\begin{DoxyCompactList}\small\item\em Disables display for AC Output Voltage Data Point 1. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a16993a7e71b9b96f94e5801b86a1f540}{ACOVdp2\+\_\+\+Disp}} = Disable
+\begin{DoxyCompactList}\small\item\em Disables display for AC Output Voltage Data Point 2. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_ab8639ba7f88111849615e20d836f1a22}{ACOfdp1\+\_\+\+Disp}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables display for AC Output Frequency Data Point 1. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_acaab3dd44fd9a99b98b820e4d4fd0d20}{ACOf\+Hz\+\_\+\+Disp}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables display for AC Output Frequency. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_aa81c8c8115a736e93a0fcbe4bb2b13bf}{Utility\+V\+\_\+\+Disp}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables display for Utility Voltage. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a019228ca9f2485147365241563d06cd1}{APL\+\_\+\+Disp}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables display for AC Power Loss Data. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_ac90af32a832035a82d53b9ed79be3425}{UPS\+\_\+\+Disp}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables display for Uninterruptible Power Supply (UPS). \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a6c58d95e228ed8e8cd7453a4befa4a94}{Utilityfdp1\+\_\+\+Disp}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables display for Utility Frequency Data Point 1. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a5e2b9026dc54e019f8707337a946b0f8}{Utilityf\+Hz\+\_\+\+Disp}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables display for Utility Frequency. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_ab9864ce2251e1f346598fe58dc79fcf9}{Fault\+\_\+\+Disp}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables display for Fault indication. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_a53a339ea2ed4b58275dc450d659e8bb8}{Fault\+Border\+\_\+\+Disp}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables display for Fault Border indication. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_ad1d2978e971838724f0d5a2f21941247}{Day\+\_\+\+Disp}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables display for Day indication. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_l_c_d___driver_8c_ad64190cd288eff94c8d17da6a3fbb09d}{Year\+\_\+\+Disp}} = Enable
+\begin{DoxyCompactList}\small\item\em Enables display for Year indication. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+LCD Driver implementation. 
+
+This file contains the implementation of the LCD driver.
+
+\begin{DoxyDate}{Date}
+Created on\+: Sep 3, 2024 
+\end{DoxyDate}
+\begin{DoxyAuthor}{Author}
+Danish 
+\end{DoxyAuthor}
+
+
+\doxysubsection{Enumeration Type Documentation}
+\Hypertarget{_l_c_d___driver_8c_a83b7e122cf9b1e148ceb277e67f06618}\index{LCD\_Driver.c@{LCD\_Driver.c}!MenuMode@{MenuMode}}
+\index{MenuMode@{MenuMode}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{MenuMode}{MenuMode}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a83b7e122cf9b1e148ceb277e67f06618} 
+enum \mbox{\hyperlink{_l_c_d___driver_8c_a83b7e122cf9b1e148ceb277e67f06618}{Menu\+Mode}}}
+
+
+
+Defines the various configuration menu modes. 
+
+This enum contains a list of all possible modes that can be selected in the configuration menu system. Each mode is associated with a different setting, such as voltage range, charge current, or timer settings. 
+
+\doxysubsection{Function Documentation}
+\Hypertarget{_l_c_d___driver_8c_af39c6134d0f080fed7099b98c57f521f}\index{LCD\_Driver.c@{LCD\_Driver.c}!ACIFreqDisp@{ACIFreqDisp}}
+\index{ACIFreqDisp@{ACIFreqDisp}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{ACIFreqDisp()}{ACIFreqDisp()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_af39c6134d0f080fed7099b98c57f521f} 
+void ACIFreq\+Disp (\begin{DoxyParamCaption}\item[{float}]{Val}{}\end{DoxyParamCaption})}
+
+
+
+ACIFreq\+Disp shows Frequency of AC of incoming supply from UPS or Grid at SEG (19-\/21) 
+
+Displays AC Input Frequency.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Val} & float value to display \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_a1c329497914dae6339bf1d22a1db157b}\index{LCD\_Driver.c@{LCD\_Driver.c}!ACIVoltageDisp@{ACIVoltageDisp}}
+\index{ACIVoltageDisp@{ACIVoltageDisp}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{ACIVoltageDisp()}{ACIVoltageDisp()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a1c329497914dae6339bf1d22a1db157b} 
+void ACIVoltage\+Disp (\begin{DoxyParamCaption}\item[{float}]{Val}{}\end{DoxyParamCaption})}
+
+
+
+ACIVoltage\+Disp shows AC Voltage of incoming supply from UPS or Grid at SEG (18-\/16) 
+
+Displays AC Input Voltage.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Val} & float value to display \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_a5bd7c6797b1eeb6c6240ef08996d0b24}\index{LCD\_Driver.c@{LCD\_Driver.c}!ACOFreqDisp@{ACOFreqDisp}}
+\index{ACOFreqDisp@{ACOFreqDisp}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{ACOFreqDisp()}{ACOFreqDisp()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a5bd7c6797b1eeb6c6240ef08996d0b24} 
+void ACOFreq\+Disp (\begin{DoxyParamCaption}\item[{float}]{Val}{}\end{DoxyParamCaption})}
+
+
+
+ACOFreq\+Disp shows Frequency of AC of Output at SEG (22-\/24) 
+
+Displays AC Output Frequency.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Val} & float value to display \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_a98012e1799a56a85a8b7787fa02ae9e9}\index{LCD\_Driver.c@{LCD\_Driver.c}!ACOVoltageDisp@{ACOVoltageDisp}}
+\index{ACOVoltageDisp@{ACOVoltageDisp}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{ACOVoltageDisp()}{ACOVoltageDisp()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a98012e1799a56a85a8b7787fa02ae9e9} 
+void ACOVoltage\+Disp (\begin{DoxyParamCaption}\item[{float}]{Val}{, }\item[{uint8\+\_\+t}]{DType}{}\end{DoxyParamCaption})}
+
+
+
+ACOVoltage\+Disp shows main AC Voltage at SEG (15-\/13) 
+
+Displays AC Output Voltage with data type.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Val} & float value to display \\
+\hline
+\mbox{\texttt{ in}}  & {\em DType} & to show unit of (V), (A), (W) or Nothing to show \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_a3a4f54d82b31e8cdf5620270862d72af}\index{LCD\_Driver.c@{LCD\_Driver.c}!ClearSeg@{ClearSeg}}
+\index{ClearSeg@{ClearSeg}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{ClearSeg()}{ClearSeg()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a3a4f54d82b31e8cdf5620270862d72af} 
+void Clear\+Seg (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Clear\+Seg clear the last 6 segments of string display. 
+
+Clears specified segment.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & clear the specific segment ranges between (32-\/37) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_ad75510e6f080eb9122ecf8f6f93f148b}\index{LCD\_Driver.c@{LCD\_Driver.c}!DCAmpereDisp@{DCAmpereDisp}}
+\index{DCAmpereDisp@{DCAmpereDisp}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{DCAmpereDisp()}{DCAmpereDisp()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_ad75510e6f080eb9122ecf8f6f93f148b} 
+void DCAmpere\+Disp (\begin{DoxyParamCaption}\item[{float}]{Val}{}\end{DoxyParamCaption})}
+
+
+
+DCAmpere\+Disp shows DC Ampere at SEG (7-\/9) 
+
+Displays DC Current (Ampere).
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Val} & float value to display \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_abf373cf99d1c141c4c354d185473f3af}\index{LCD\_Driver.c@{LCD\_Driver.c}!DCMainVoltageDisp@{DCMainVoltageDisp}}
+\index{DCMainVoltageDisp@{DCMainVoltageDisp}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{DCMainVoltageDisp()}{DCMainVoltageDisp()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_abf373cf99d1c141c4c354d185473f3af} 
+void DCMain\+Voltage\+Disp (\begin{DoxyParamCaption}\item[{float}]{Val}{}\end{DoxyParamCaption})}
+
+
+
+DCMain\+Voltage\+Disp shows DC Voltage at SEG (1-\/3) 
+
+Displays DC Main Voltage.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Val} & float value to display \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_a9bff863d30f93b3259b2c0746f322be7}\index{LCD\_Driver.c@{LCD\_Driver.c}!DCVoltageDisp@{DCVoltageDisp}}
+\index{DCVoltageDisp@{DCVoltageDisp}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{DCVoltageDisp()}{DCVoltageDisp()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a9bff863d30f93b3259b2c0746f322be7} 
+void DCVoltage\+Disp (\begin{DoxyParamCaption}\item[{float}]{Val}{}\end{DoxyParamCaption})}
+
+
+
+DCVoltage\+Disp shows DC Voltage at SEG (4-\/6) 
+
+Displays DC Voltage.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Val} & float value to display \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_a881bf74d56c8029aeb7ed42c97420f7b}\index{LCD\_Driver.c@{LCD\_Driver.c}!DispAlphabet@{DispAlphabet}}
+\index{DispAlphabet@{DispAlphabet}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{DispAlphabet()}{DispAlphabet()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a881bf74d56c8029aeb7ed42c97420f7b} 
+void Disp\+Alphabet (\begin{DoxyParamCaption}\item[{char}]{c}{, }\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Display\+Alphabet display specific character at specific position. 
+
+Displays a character on specified segment.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 6 segments that can show Alphabet (32-\/37) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_a3ed81c9f6fb3c6bef933df1a01525d8f}\index{LCD\_Driver.c@{LCD\_Driver.c}!DispCount@{DispCount}}
+\index{DispCount@{DispCount}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{DispCount()}{DispCount()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a3ed81c9f6fb3c6bef933df1a01525d8f} 
+void Disp\+Count (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{cnt}{, }\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Displays a number on the specified segment. 
+
+Displays count on specified segment.
+
+This function takes a digit (0-\/9) and displays it on a specific segment of the display. The digit is written to the segment using the corresponding Write function for each number.
+
+
+\begin{DoxyParams}{Parameters}
+{\em cnt} & The digit (0-\/9) to display. \\
+\hline
+{\em Seg\+No} & The segment number where the digit will be displayed. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{_l_c_d___driver_8c_ace712f00f9bf52afce5738cb52f78b35}\index{LCD\_Driver.c@{LCD\_Driver.c}!DispfloatingPoint@{DispfloatingPoint}}
+\index{DispfloatingPoint@{DispfloatingPoint}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{DispfloatingPoint()}{DispfloatingPoint()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_ace712f00f9bf52afce5738cb52f78b35} 
+void Dispfloating\+Point (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{pos}{, }\item[{uint8\+\_\+t}]{point}{}\end{DoxyParamCaption})}
+
+
+
+In last line there are 5 set of dot, dash, and colon which can be used for multiple purposes to display. 
+
+Displays floating point at specified position.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pos} & at which place/position of point should enable \\
+\hline
+\mbox{\texttt{ in}}  & {\em point} & tells which one to enable f\+Point\+: floating point hypen \+: dash colon \+: double dot colon \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_af0778ae015a54f9536e3476f522366fc}\index{LCD\_Driver.c@{LCD\_Driver.c}!DispIcons@{DispIcons}}
+\index{DispIcons@{DispIcons}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{DispIcons()}{DispIcons()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_af0778ae015a54f9536e3476f522366fc} 
+void Disp\+Icons (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Disp\+Icons is a function that used to show all the icons on the screen. 
+
+Displays icons.
+
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_a182a54305d5aab1df13015a69aef5e3c}\index{LCD\_Driver.c@{LCD\_Driver.c}!initLCD@{initLCD}}
+\index{initLCD@{initLCD}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{initLCD()}{initLCD()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a182a54305d5aab1df13015a69aef5e3c} 
+void init\+LCD (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+init\+LCD is the general function that is a combination of enabling GPIOs initializing LCD clear display and switching on and off LCD 
+
+Initializes the LCD.
+
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_a85225bec463089377e19e1604bb9d46a}\index{LCD\_Driver.c@{LCD\_Driver.c}!initTouchPad@{initTouchPad}}
+\index{initTouchPad@{initTouchPad}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{initTouchPad()}{initTouchPad()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a85225bec463089377e19e1604bb9d46a} 
+void init\+Touch\+Pad (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+init\+Touch\+Pad is a function that is a combination of enabling GPIOs and enabling respective interrupts 
+
+Initializes the Touch\+Pad.
+
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_ae18604ad9404baf578488a0a96cb856a}\index{LCD\_Driver.c@{LCD\_Driver.c}!Led\_OFF@{Led\_OFF}}
+\index{Led\_OFF@{Led\_OFF}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Led\_OFF()}{Led\_OFF()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_ae18604ad9404baf578488a0a96cb856a} 
+void Led\+\_\+\+OFF (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+LED\+\_\+\+OFF is just a utility function used to turn off LED. 
+
+Turns off the LED.
+
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_af6184248dbab2b0639ad2bcb6567b690}\index{LCD\_Driver.c@{LCD\_Driver.c}!Led\_ON@{Led\_ON}}
+\index{Led\_ON@{Led\_ON}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Led\_ON()}{Led\_ON()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_af6184248dbab2b0639ad2bcb6567b690} 
+void Led\+\_\+\+ON (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+LED\+\_\+\+ON is just a utility function used to turn on LED. 
+
+Turns on the LED.
+
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_a4139d9d370e2e32370bffeffdef1d3db}\index{LCD\_Driver.c@{LCD\_Driver.c}!mainDisplay@{mainDisplay}}
+\index{mainDisplay@{mainDisplay}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{mainDisplay()}{mainDisplay()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a4139d9d370e2e32370bffeffdef1d3db} 
+void main\+Display (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+\doxylink{_l_c_d___driver_8c_a4139d9d370e2e32370bffeffdef1d3db}{main\+Display()} is a function that is used make a general display which shows random numbers on Screen with all the icons displayed on the Screen 
+
+Displays the main interface on the screen.
+
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_a6feb3143e8a7d40ecc733c150f972c1d}\index{LCD\_Driver.c@{LCD\_Driver.c}!SolarAmpereDisp@{SolarAmpereDisp}}
+\index{SolarAmpereDisp@{SolarAmpereDisp}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{SolarAmpereDisp()}{SolarAmpereDisp()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a6feb3143e8a7d40ecc733c150f972c1d} 
+void Solar\+Ampere\+Disp (\begin{DoxyParamCaption}\item[{float}]{Val}{}\end{DoxyParamCaption})}
+
+
+
+Solar\+Ampere\+Disp shows DC Current Value coming from Solar at SEG (19-\/21) 
+
+Displays Solar Current (Ampere).
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Val} & float value to display \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_ae89ff21f486676c5d64c4d1a620cc54b}\index{LCD\_Driver.c@{LCD\_Driver.c}!SolarPowerDisp@{SolarPowerDisp}}
+\index{SolarPowerDisp@{SolarPowerDisp}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{SolarPowerDisp()}{SolarPowerDisp()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_ae89ff21f486676c5d64c4d1a620cc54b} 
+void Solar\+Power\+Disp (\begin{DoxyParamCaption}\item[{float}]{Val}{}\end{DoxyParamCaption})}
+
+
+
+Solar\+Power\+Disp shows DC Power Value coming from Solar at SEG (19-\/21) 
+
+Displays Solar Power (in Watts).
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Val} & float value to display \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_a5c5988743d54b09a31f72470881f272f}\index{LCD\_Driver.c@{LCD\_Driver.c}!SolarVoltageDisp@{SolarVoltageDisp}}
+\index{SolarVoltageDisp@{SolarVoltageDisp}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{SolarVoltageDisp()}{SolarVoltageDisp()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a5c5988743d54b09a31f72470881f272f} 
+void Solar\+Voltage\+Disp (\begin{DoxyParamCaption}\item[{float}]{Val}{}\end{DoxyParamCaption})}
+
+
+
+Solar\+Voltage\+Disp shows Solar Input Voltage at SEG (12-\/10) 
+
+Displays Solar Voltage.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Val} & float value to display \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_a95cd21b0c63d706834a48705486462aa}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write0@{Write0}}
+\index{Write0@{Write0}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write0()}{Write0()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a95cd21b0c63d706834a48705486462aa} 
+void Write0 (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write 0 at the specific segment. 
+
+Writes \textquotesingle{}0\textquotesingle{} to specified segment.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 37 segments that can show decimal number (0-\/9) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_adb8e99472a68087097fc438f40e125f1}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write1@{Write1}}
+\index{Write1@{Write1}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write1()}{Write1()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_adb8e99472a68087097fc438f40e125f1} 
+void Write1 (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write 1 at the specific segment. 
+
+Writes \textquotesingle{}1\textquotesingle{} to specified segment.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 37 segments that can show decimal number (0-\/9) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_ae93e5e5662d7d48033633f9374aeedcd}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write2@{Write2}}
+\index{Write2@{Write2}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write2()}{Write2()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_ae93e5e5662d7d48033633f9374aeedcd} 
+void Write2 (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write 2 at the specific segment. 
+
+Writes \textquotesingle{}2\textquotesingle{} to specified segment.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 37 segments that can show decimal number (0-\/9) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_adac43766a7224720b84fc1adf9d7a22a}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write3@{Write3}}
+\index{Write3@{Write3}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write3()}{Write3()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_adac43766a7224720b84fc1adf9d7a22a} 
+void Write3 (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write 3 at the specific segment. 
+
+Writes \textquotesingle{}3\textquotesingle{} to specified segment.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 37 segments that can show decimal number (0-\/9) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_a674980fb2b2f378dfc357cd821cc1007}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write4@{Write4}}
+\index{Write4@{Write4}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write4()}{Write4()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a674980fb2b2f378dfc357cd821cc1007} 
+void Write4 (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write 4 at the specific segment. 
+
+Writes \textquotesingle{}4\textquotesingle{} to specified segment.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 37 segments that can show decimal number (0-\/9) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_a3a9e4d0339a17094e8e4266a0349826a}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write5@{Write5}}
+\index{Write5@{Write5}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write5()}{Write5()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a3a9e4d0339a17094e8e4266a0349826a} 
+void Write5 (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write 5 at the specific segment. 
+
+Writes \textquotesingle{}5\textquotesingle{} to specified segment.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 37 segments that can show decimal number (0-\/9) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_a5c1c88d000c4e0a00cabbf72b864d5d4}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write6@{Write6}}
+\index{Write6@{Write6}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write6()}{Write6()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a5c1c88d000c4e0a00cabbf72b864d5d4} 
+void Write6 (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write 6 at the specific segment. 
+
+Writes \textquotesingle{}6\textquotesingle{} to specified segment.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 37 segments that can show decimal number (0-\/9) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_a702433a555875437037c1170bea8ab43}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write7@{Write7}}
+\index{Write7@{Write7}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write7()}{Write7()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a702433a555875437037c1170bea8ab43} 
+void Write7 (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write 7 at the specific segment. 
+
+Writes \textquotesingle{}7\textquotesingle{} to specified segment.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 37 segments that can show decimal number (0-\/9) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_aeb21873069ddab32cd4fd9ae5282acc1}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write8@{Write8}}
+\index{Write8@{Write8}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write8()}{Write8()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_aeb21873069ddab32cd4fd9ae5282acc1} 
+void Write8 (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write 8 at the specific segment. 
+
+Writes \textquotesingle{}8\textquotesingle{} to specified segment.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 37 segments that can show decimal number (0-\/9) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_a25baf4d13b66e5751e8bff5e31e0bde4}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write9@{Write9}}
+\index{Write9@{Write9}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write9()}{Write9()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a25baf4d13b66e5751e8bff5e31e0bde4} 
+void Write9 (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write 9 at the specific segment. 
+
+Writes \textquotesingle{}9\textquotesingle{} to specified segment.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 37 segments that can show decimal number (0-\/9) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_aa771e1c3db595f47db28bc24aac6e25a}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write\_A@{Write\_A}}
+\index{Write\_A@{Write\_A}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write\_A()}{Write\_A()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_aa771e1c3db595f47db28bc24aac6e25a} 
+void Write\+\_\+A (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write A at the specific segment. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 6 segments 32 -\/ 37 that can show Alphabets (A-\/Z), (a-\/z) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_aa9c4dab773c77e9d6868a223cf0e55e5}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write\_b@{Write\_b}}
+\index{Write\_b@{Write\_b}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write\_b()}{Write\_b()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_aa9c4dab773c77e9d6868a223cf0e55e5} 
+void Write\+\_\+b (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write b at the specific segment. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 6 segments 32 -\/ 37 that can show Alphabets (A-\/Z), (a-\/z) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_a771d5f42baca692c61609fc6baff7048}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write\_C@{Write\_C}}
+\index{Write\_C@{Write\_C}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write\_C()}{Write\_C()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a771d5f42baca692c61609fc6baff7048} 
+void Write\+\_\+C (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write C at the specific segment. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 6 segments 32 -\/ 37 that can show Alphabets (A-\/Z), (a-\/z) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_a95bee1c2ed4ccfb68a93b41be51eec34}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write\_c@{Write\_c}}
+\index{Write\_c@{Write\_c}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write\_c()}{Write\_c()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a95bee1c2ed4ccfb68a93b41be51eec34} 
+void Write\+\_\+c (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write c at the specific segment. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 6 segments 32 -\/ 37 that can show Alphabets (A-\/Z), (a-\/z) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_a69ab8078ff924edef16b977548dc117b}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write\_d@{Write\_d}}
+\index{Write\_d@{Write\_d}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write\_d()}{Write\_d()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a69ab8078ff924edef16b977548dc117b} 
+void Write\+\_\+d (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write d at the specific segment. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 6 segments 32 -\/ 37 that can show Alphabets (A-\/Z), (a-\/z) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_aaaa1ae76eee1f84d2b03c6ad6af2218d}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write\_E@{Write\_E}}
+\index{Write\_E@{Write\_E}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write\_E()}{Write\_E()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_aaaa1ae76eee1f84d2b03c6ad6af2218d} 
+void Write\+\_\+E (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write E at the specific segment. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 6 segments 32 -\/ 37 that can show Alphabets (A-\/Z), (a-\/z) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_a7af84f13e243d238a3dbca08b3a0e231}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write\_F@{Write\_F}}
+\index{Write\_F@{Write\_F}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write\_F()}{Write\_F()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a7af84f13e243d238a3dbca08b3a0e231} 
+void Write\+\_\+F (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write F at the specific segment. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 6 segments 32 -\/ 37 that can show Alphabets (A-\/Z), (a-\/z) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_a080f12dcbd14314fb985ef1bc25b7b6a}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write\_G@{Write\_G}}
+\index{Write\_G@{Write\_G}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write\_G()}{Write\_G()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a080f12dcbd14314fb985ef1bc25b7b6a} 
+void Write\+\_\+G (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write G at the specific segment. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 6 segments 32 -\/ 37 that can show Alphabets (A-\/Z), (a-\/z) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_af29311a863c197213a30e6afa69fb0d7}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write\_g@{Write\_g}}
+\index{Write\_g@{Write\_g}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write\_g()}{Write\_g()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_af29311a863c197213a30e6afa69fb0d7} 
+void Write\+\_\+g (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write g at the specific segment. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 6 segments 32 -\/ 37 that can show Alphabets (A-\/Z), (a-\/z) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_a36c10e1f0db5fe8ebc05aab3c4cd4363}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write\_H@{Write\_H}}
+\index{Write\_H@{Write\_H}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write\_H()}{Write\_H()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a36c10e1f0db5fe8ebc05aab3c4cd4363} 
+void Write\+\_\+H (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write H at the specific segment. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 6 segments 32 -\/ 37 that can show Alphabets (A-\/Z), (a-\/z) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_a49214de422eb8e964cefca5529354b8a}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write\_h@{Write\_h}}
+\index{Write\_h@{Write\_h}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write\_h()}{Write\_h()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a49214de422eb8e964cefca5529354b8a} 
+void Write\+\_\+h (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write h at the specific segment. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 6 segments 32 -\/ 37 that can show Alphabets (A-\/Z), (a-\/z) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_a2cf4de685e209d07b48434a4c5764aae}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write\_I@{Write\_I}}
+\index{Write\_I@{Write\_I}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write\_I()}{Write\_I()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a2cf4de685e209d07b48434a4c5764aae} 
+void Write\+\_\+I (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write I at the specific segment. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 6 segments 32 -\/ 37 that can show Alphabets (A-\/Z), (a-\/z) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_a149e4f33162f40ca98982ab9a3d12449}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write\_i@{Write\_i}}
+\index{Write\_i@{Write\_i}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write\_i()}{Write\_i()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a149e4f33162f40ca98982ab9a3d12449} 
+void Write\+\_\+i (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write i at the specific segment. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 6 segments 32 -\/ 37 that can show Alphabets (A-\/Z), (a-\/z) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_a376b5ac0c3daf92710dcf23cc9c67092}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write\_j@{Write\_j}}
+\index{Write\_j@{Write\_j}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write\_j()}{Write\_j()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a376b5ac0c3daf92710dcf23cc9c67092} 
+void Write\+\_\+j (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write j at the specific segment. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 6 segments 32 -\/ 37 that can show Alphabets (A-\/Z), (a-\/z) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_acff2e544010a8e565d2d8ac5baa1866c}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write\_k@{Write\_k}}
+\index{Write\_k@{Write\_k}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write\_k()}{Write\_k()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_acff2e544010a8e565d2d8ac5baa1866c} 
+void Write\+\_\+k (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write k at the specific segment. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 6 segments 32 -\/ 37 that can show Alphabets (A-\/Z), (a-\/z) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_a7e1cbe141e83cd7b370d829d0f98b0f6}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write\_L@{Write\_L}}
+\index{Write\_L@{Write\_L}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write\_L()}{Write\_L()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a7e1cbe141e83cd7b370d829d0f98b0f6} 
+void Write\+\_\+L (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write L at the specific segment. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 6 segments 32 -\/ 37 that can show Alphabets (A-\/Z), (a-\/z) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_a8d0c9748f053b6df70729f48c01ea326}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write\_l@{Write\_l}}
+\index{Write\_l@{Write\_l}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write\_l()}{Write\_l()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a8d0c9748f053b6df70729f48c01ea326} 
+void Write\+\_\+l (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write l at the specific segment. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 6 segments 32 -\/ 37 that can show Alphabets (A-\/Z), (a-\/z) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_a258493413733407f2a85d4ad498c1c3a}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write\_N@{Write\_N}}
+\index{Write\_N@{Write\_N}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write\_N()}{Write\_N()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a258493413733407f2a85d4ad498c1c3a} 
+void Write\+\_\+N (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write N at the specific segment. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 6 segments 32 -\/ 37 that can show Alphabets (A-\/Z), (a-\/z) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_ae629faba444a58e8c6b4249565bfc29e}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write\_n@{Write\_n}}
+\index{Write\_n@{Write\_n}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write\_n()}{Write\_n()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_ae629faba444a58e8c6b4249565bfc29e} 
+void Write\+\_\+n (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write n at the specific segment. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 6 segments 32 -\/ 37 that can show Alphabets (A-\/Z), (a-\/z) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_ad4926cc6f4f01525be7e1939cab652ec}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write\_O@{Write\_O}}
+\index{Write\_O@{Write\_O}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write\_O()}{Write\_O()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_ad4926cc6f4f01525be7e1939cab652ec} 
+void Write\+\_\+O (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write O at the specific segment. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 6 segments 32 -\/ 37 that can show Alphabets (A-\/Z), (a-\/z) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_a273a1150c28fb03b8d2955834a63189b}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write\_o@{Write\_o}}
+\index{Write\_o@{Write\_o}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write\_o()}{Write\_o()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a273a1150c28fb03b8d2955834a63189b} 
+void Write\+\_\+o (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write o at the specific segment. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 6 segments 32 -\/ 37 that can show Alphabets (A-\/Z), (a-\/z) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_aa4643327989d1c28611b3f2389c6c1fe}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write\_P@{Write\_P}}
+\index{Write\_P@{Write\_P}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write\_P()}{Write\_P()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_aa4643327989d1c28611b3f2389c6c1fe} 
+void Write\+\_\+P (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write P at the specific segment. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 6 segments 32 -\/ 37 that can show Alphabets (A-\/Z), (a-\/z) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_aa4555ab04a7c4646a1a5e765dea90d4a}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write\_q@{Write\_q}}
+\index{Write\_q@{Write\_q}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write\_q()}{Write\_q()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_aa4555ab04a7c4646a1a5e765dea90d4a} 
+void Write\+\_\+q (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write q at the specific segment. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 6 segments 32 -\/ 37 that can show Alphabets (A-\/Z), (a-\/z) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_ade3a76d71b8b223e7a0d79332b6a2206}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write\_r@{Write\_r}}
+\index{Write\_r@{Write\_r}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write\_r()}{Write\_r()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_ade3a76d71b8b223e7a0d79332b6a2206} 
+void Write\+\_\+r (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write r at the specific segment. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 6 segments 32 -\/ 37 that can show Alphabets (A-\/Z), (a-\/z) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_a3abf10246480945692f77890444e5a8a}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write\_S@{Write\_S}}
+\index{Write\_S@{Write\_S}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write\_S()}{Write\_S()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a3abf10246480945692f77890444e5a8a} 
+void Write\+\_\+S (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write S at the specific segment. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 6 segments 32 -\/ 37 that can show Alphabets (A-\/Z), (a-\/z) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_a78694d0922c3909b19d344dbb941ac56}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write\_t@{Write\_t}}
+\index{Write\_t@{Write\_t}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write\_t()}{Write\_t()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a78694d0922c3909b19d344dbb941ac56} 
+void Write\+\_\+t (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write t at the specific segment. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 6 segments 32 -\/ 37 that can show Alphabets (A-\/Z), (a-\/z) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_a216276083cb3a37455e3d0a0bbdc5a7f}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write\_U@{Write\_U}}
+\index{Write\_U@{Write\_U}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write\_U()}{Write\_U()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a216276083cb3a37455e3d0a0bbdc5a7f} 
+void Write\+\_\+U (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write U at the specific segment. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 6 segments 32 -\/ 37 that can show Alphabets (A-\/Z), (a-\/z) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_a73ea699460c708b947bfe64d435dadb9}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write\_u@{Write\_u}}
+\index{Write\_u@{Write\_u}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write\_u()}{Write\_u()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a73ea699460c708b947bfe64d435dadb9} 
+void Write\+\_\+u (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write u at the specific segment. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 6 segments 32 -\/ 37 that can show Alphabets (A-\/Z), (a-\/z) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_a5e0b5bd515023a59cd61df7ae72f3bb1}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write\_v@{Write\_v}}
+\index{Write\_v@{Write\_v}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write\_v()}{Write\_v()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a5e0b5bd515023a59cd61df7ae72f3bb1} 
+void Write\+\_\+v (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write v at the specific segment. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 6 segments 32 -\/ 37 that can show Alphabets (A-\/Z), (a-\/z) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_a93a6cf3d48011649e2948b2e11ab4533}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write\_y@{Write\_y}}
+\index{Write\_y@{Write\_y}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write\_y()}{Write\_y()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a93a6cf3d48011649e2948b2e11ab4533} 
+void Write\+\_\+y (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write y at the specific segment. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 6 segments 32 -\/ 37 that can show Alphabets (A-\/Z), (a-\/z) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+\Hypertarget{_l_c_d___driver_8c_a8091aa56dcc3c0e753dddbef89fe2bc8}\index{LCD\_Driver.c@{LCD\_Driver.c}!Write\_z@{Write\_z}}
+\index{Write\_z@{Write\_z}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Write\_z()}{Write\_z()}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a8091aa56dcc3c0e753dddbef89fe2bc8} 
+void Write\+\_\+z (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Seg\+No}{}\end{DoxyParamCaption})}
+
+
+
+Write z at the specific segment. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em Seg\+No} & there are 6 segments 32 -\/ 37 that can show Alphabets (A-\/Z), (a-\/z) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{_l_c_d___driver_8c_ab8639ba7f88111849615e20d836f1a22}\index{LCD\_Driver.c@{LCD\_Driver.c}!ACOfdp1\_Disp@{ACOfdp1\_Disp}}
+\index{ACOfdp1\_Disp@{ACOfdp1\_Disp}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{ACOfdp1\_Disp}{ACOfdp1\_Disp}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_ab8639ba7f88111849615e20d836f1a22} 
+bool ACOfdp1\+\_\+\+Disp = Enable}
+
+
+
+Enables display for AC Output Frequency Data Point 1. 
+
+Display indicator for AC Output Frequency Data Point 1.
+
+P8 \Hypertarget{_l_c_d___driver_8c_acaab3dd44fd9a99b98b820e4d4fd0d20}\index{LCD\_Driver.c@{LCD\_Driver.c}!ACOfHz\_Disp@{ACOfHz\_Disp}}
+\index{ACOfHz\_Disp@{ACOfHz\_Disp}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{ACOfHz\_Disp}{ACOfHz\_Disp}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_acaab3dd44fd9a99b98b820e4d4fd0d20} 
+bool ACOf\+Hz\+\_\+\+Disp = Enable}
+
+
+
+Enables display for AC Output Frequency. 
+
+Display indicator for AC Output Frequency.
+
+S70 \Hypertarget{_l_c_d___driver_8c_a21dddc97ed8da768056e8dd2f516ac7b}\index{LCD\_Driver.c@{LCD\_Driver.c}!ACOutputGrid1@{ACOutputGrid1}}
+\index{ACOutputGrid1@{ACOutputGrid1}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{ACOutputGrid1}{ACOutputGrid1}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a21dddc97ed8da768056e8dd2f516ac7b} 
+bool ACOutput\+Grid1 = Enable}
+
+
+
+Enables alternating current output grid 1 display for S62. 
+
+AC output from grid 1.
+
+S62 \Hypertarget{_l_c_d___driver_8c_a879c02528db8cd75bb9567b68041a8db}\index{LCD\_Driver.c@{LCD\_Driver.c}!ACOutputGrid2@{ACOutputGrid2}}
+\index{ACOutputGrid2@{ACOutputGrid2}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{ACOutputGrid2}{ACOutputGrid2}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a879c02528db8cd75bb9567b68041a8db} 
+bool ACOutput\+Grid2 = Enable}
+
+
+
+Enables alternating current output grid 2 display for S63. 
+
+AC output from grid 2.
+
+S63 \Hypertarget{_l_c_d___driver_8c_a2a8ed081aa870d050168990be6729102}\index{LCD\_Driver.c@{LCD\_Driver.c}!ACOutputL1@{ACOutputL1}}
+\index{ACOutputL1@{ACOutputL1}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{ACOutputL1}{ACOutputL1}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a2a8ed081aa870d050168990be6729102} 
+bool ACOutput\+L1 = Enable}
+
+
+
+Enables alternating current output for L1 for S57. 
+
+S57 \Hypertarget{_l_c_d___driver_8c_a179c12e27ec8446df51b0b990f011da8}\index{LCD\_Driver.c@{LCD\_Driver.c}!ACOutputL2@{ACOutputL2}}
+\index{ACOutputL2@{ACOutputL2}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{ACOutputL2}{ACOutputL2}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a179c12e27ec8446df51b0b990f011da8} 
+bool ACOutput\+L2 = Enable}
+
+
+
+Enables alternating current output for L2 for S58. 
+
+S58 \Hypertarget{_l_c_d___driver_8c_a53cb883a96590c28ecebb9d296ed1cb8}\index{LCD\_Driver.c@{LCD\_Driver.c}!ACOutputL3@{ACOutputL3}}
+\index{ACOutputL3@{ACOutputL3}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{ACOutputL3}{ACOutputL3}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a53cb883a96590c28ecebb9d296ed1cb8} 
+bool ACOutput\+L3 = Enable}
+
+
+
+Enables alternating current output for L3 for S59. 
+
+S59 \Hypertarget{_l_c_d___driver_8c_a5735ff0f495655aacb5492beb5da7375}\index{LCD\_Driver.c@{LCD\_Driver.c}!ACOutputOutline@{ACOutputOutline}}
+\index{ACOutputOutline@{ACOutputOutline}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{ACOutputOutline}{ACOutputOutline}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a5735ff0f495655aacb5492beb5da7375} 
+bool ACOutput\+Outline = Enable}
+
+
+
+Enables outline display for alternating current output for S53. 
+
+S53 \Hypertarget{_l_c_d___driver_8c_aa47fb650daab1c28d647639b76ad1a13}\index{LCD\_Driver.c@{LCD\_Driver.c}!ACOVdp1\_Disp@{ACOVdp1\_Disp}}
+\index{ACOVdp1\_Disp@{ACOVdp1\_Disp}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{ACOVdp1\_Disp}{ACOVdp1\_Disp}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_aa47fb650daab1c28d647639b76ad1a13} 
+bool ACOVdp1\+\_\+\+Disp = Disable}
+
+
+
+Disables display for AC Output Voltage Data Point 1. 
+
+Display indicator for AC Output Voltage Data Point 1.
+
+P5 \Hypertarget{_l_c_d___driver_8c_a16993a7e71b9b96f94e5801b86a1f540}\index{LCD\_Driver.c@{LCD\_Driver.c}!ACOVdp2\_Disp@{ACOVdp2\_Disp}}
+\index{ACOVdp2\_Disp@{ACOVdp2\_Disp}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{ACOVdp2\_Disp}{ACOVdp2\_Disp}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a16993a7e71b9b96f94e5801b86a1f540} 
+bool ACOVdp2\+\_\+\+Disp = Disable}
+
+
+
+Disables display for AC Output Voltage Data Point 2. 
+
+Display indicator for AC Output Voltage Data Point 2.
+
+P6 \Hypertarget{_l_c_d___driver_8c_a019228ca9f2485147365241563d06cd1}\index{LCD\_Driver.c@{LCD\_Driver.c}!APL\_Disp@{APL\_Disp}}
+\index{APL\_Disp@{APL\_Disp}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{APL\_Disp}{APL\_Disp}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a019228ca9f2485147365241563d06cd1} 
+bool APL\+\_\+\+Disp = Enable}
+
+
+
+Enables display for AC Power Loss Data. 
+
+Display indicator for AC Power Loss Data.
+
+S83 \Hypertarget{_l_c_d___driver_8c_ac364e97461c7f8d020bce270c9c30183}\index{LCD\_Driver.c@{LCD\_Driver.c}!Battery100@{Battery100}}
+\index{Battery100@{Battery100}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Battery100}{Battery100}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_ac364e97461c7f8d020bce270c9c30183} 
+bool Battery100 = Enable}
+
+
+
+Enables battery display for 100\% for S37. 
+
+Battery status at 100\%.
+
+S37 \Hypertarget{_l_c_d___driver_8c_a113e8d7a5f6eefa090bb210f5291ca5e}\index{LCD\_Driver.c@{LCD\_Driver.c}!Battery25@{Battery25}}
+\index{Battery25@{Battery25}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Battery25}{Battery25}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a113e8d7a5f6eefa090bb210f5291ca5e} 
+bool Battery25 = Enable}
+
+
+
+Enables battery display for 25\% for S40. 
+
+Battery status at 25\%.
+
+S40 \Hypertarget{_l_c_d___driver_8c_af792336136cae6cd23cb59178b78c3a3}\index{LCD\_Driver.c@{LCD\_Driver.c}!Battery50@{Battery50}}
+\index{Battery50@{Battery50}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Battery50}{Battery50}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_af792336136cae6cd23cb59178b78c3a3} 
+bool Battery50 = Enable}
+
+
+
+Enables battery display for 50\% for S39. 
+
+Battery status at 50\%.
+
+S39 \Hypertarget{_l_c_d___driver_8c_aa0e70aeb2361f6744c748860d664b433}\index{LCD\_Driver.c@{LCD\_Driver.c}!Battery75@{Battery75}}
+\index{Battery75@{Battery75}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Battery75}{Battery75}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_aa0e70aeb2361f6744c748860d664b433} 
+bool Battery75 = Enable}
+
+
+
+Enables battery display for 75\% for S38. 
+
+Battery status at 75\%.
+
+S38 \Hypertarget{_l_c_d___driver_8c_a65e04c618fd047746268549dbaea54c9}\index{LCD\_Driver.c@{LCD\_Driver.c}!Col1@{Col1}}
+\index{Col1@{Col1}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Col1}{Col1}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a65e04c618fd047746268549dbaea54c9} 
+bool Col1 = Enable}
+
+
+
+Enables column display for COL1. 
+
+COL1 \Hypertarget{_l_c_d___driver_8c_ab15d31427ffe08ec77bbe7a980ad2409}\index{LCD\_Driver.c@{LCD\_Driver.c}!Col2@{Col2}}
+\index{Col2@{Col2}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Col2}{Col2}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_ab15d31427ffe08ec77bbe7a980ad2409} 
+bool Col2 = Enable}
+
+
+
+Enables column display for COL2. 
+
+COL2 \Hypertarget{_l_c_d___driver_8c_a02cb6fde9947a839a90bfcc0ac9624eb}\index{LCD\_Driver.c@{LCD\_Driver.c}!Col3@{Col3}}
+\index{Col3@{Col3}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Col3}{Col3}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a02cb6fde9947a839a90bfcc0ac9624eb} 
+bool Col3 = Enable}
+
+
+
+Enables column display for COL3. 
+
+COL3 \Hypertarget{_l_c_d___driver_8c_a2fe0fafd39e1304dde857f969c5caf3f}\index{LCD\_Driver.c@{LCD\_Driver.c}!Col4@{Col4}}
+\index{Col4@{Col4}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Col4}{Col4}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a2fe0fafd39e1304dde857f969c5caf3f} 
+bool Col4 = Enable}
+
+
+
+Enables column display for COL4. 
+
+COL4 \Hypertarget{_l_c_d___driver_8c_a1b5f1b6b050e005dd350663eb714af7b}\index{LCD\_Driver.c@{LCD\_Driver.c}!Col5@{Col5}}
+\index{Col5@{Col5}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Col5}{Col5}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a1b5f1b6b050e005dd350663eb714af7b} 
+bool Col5 = Enable}
+
+
+
+Enables column display for COL5. 
+
+COL5 \Hypertarget{_l_c_d___driver_8c_a2bfdc3163e9d5315edc3d2f453f7ecdc}\index{LCD\_Driver.c@{LCD\_Driver.c}!Dash1@{Dash1}}
+\index{Dash1@{Dash1}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Dash1}{Dash1}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a2bfdc3163e9d5315edc3d2f453f7ecdc} 
+bool Dash1 = Enable}
+
+
+
+Enables dash display for P19. 
+
+P19 \Hypertarget{_l_c_d___driver_8c_ac7d886c133cd9d47cecb9ea61799d165}\index{LCD\_Driver.c@{LCD\_Driver.c}!Dash2@{Dash2}}
+\index{Dash2@{Dash2}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Dash2}{Dash2}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_ac7d886c133cd9d47cecb9ea61799d165} 
+bool Dash2 = Enable}
+
+
+
+Enables dash display for P18. 
+
+P18 \Hypertarget{_l_c_d___driver_8c_ae7f1fde2fbfbe02b76f7bbee5c1370fb}\index{LCD\_Driver.c@{LCD\_Driver.c}!Dash3@{Dash3}}
+\index{Dash3@{Dash3}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Dash3}{Dash3}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_ae7f1fde2fbfbe02b76f7bbee5c1370fb} 
+bool Dash3 = Enable}
+
+
+
+Enables dash display for P17. 
+
+P17 \Hypertarget{_l_c_d___driver_8c_a56755e3011db571a2f8062afdd359a42}\index{LCD\_Driver.c@{LCD\_Driver.c}!Dash4@{Dash4}}
+\index{Dash4@{Dash4}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Dash4}{Dash4}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a56755e3011db571a2f8062afdd359a42} 
+bool Dash4 = Enable}
+
+
+
+Enables dash display for P16. 
+
+P16 \Hypertarget{_l_c_d___driver_8c_ab63dbbff62e8cf6d0ab5e145c7125140}\index{LCD\_Driver.c@{LCD\_Driver.c}!Dash5@{Dash5}}
+\index{Dash5@{Dash5}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Dash5}{Dash5}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_ab63dbbff62e8cf6d0ab5e145c7125140} 
+bool Dash5 = Enable}
+
+
+
+Enables dash display for P15. 
+
+P15 \Hypertarget{_l_c_d___driver_8c_ad1d2978e971838724f0d5a2f21941247}\index{LCD\_Driver.c@{LCD\_Driver.c}!Day\_Disp@{Day\_Disp}}
+\index{Day\_Disp@{Day\_Disp}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Day\_Disp}{Day\_Disp}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_ad1d2978e971838724f0d5a2f21941247} 
+bool Day\+\_\+\+Disp = Enable}
+
+
+
+Enables display for Day indication. 
+
+Display indicator for Day indication.
+
+S74 \Hypertarget{_l_c_d___driver_8c_a05b3e1e7332ebb0d72dd638a059abf85}\index{LCD\_Driver.c@{LCD\_Driver.c}!DCAdp1\_Disp@{DCAdp1\_Disp}}
+\index{DCAdp1\_Disp@{DCAdp1\_Disp}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{DCAdp1\_Disp}{DCAdp1\_Disp}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a05b3e1e7332ebb0d72dd638a059abf85} 
+bool DCAdp1\+\_\+\+Disp = Enable}
+
+
+
+Enables display for DC Adapter Data Point 1. 
+
+Display indicator for DC Adapter Data Point 1.
+
+P4 \Hypertarget{_l_c_d___driver_8c_af7f70767294cacc7cf72686411d47f4e}\index{LCD\_Driver.c@{LCD\_Driver.c}!DCMV\_Disp@{DCMV\_Disp}}
+\index{DCMV\_Disp@{DCMV\_Disp}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{DCMV\_Disp}{DCMV\_Disp}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_af7f70767294cacc7cf72686411d47f4e} 
+bool DCMV\+\_\+\+Disp = Enable}
+
+
+
+Enables display for DC Meter Voltage. 
+
+Display indicator for DC Meter Voltage.
+
+S16 \Hypertarget{_l_c_d___driver_8c_abbd38c4c4eeaad12ccf5e005ef997e5a}\index{LCD\_Driver.c@{LCD\_Driver.c}!DCV\_Disp@{DCV\_Disp}}
+\index{DCV\_Disp@{DCV\_Disp}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{DCV\_Disp}{DCV\_Disp}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_abbd38c4c4eeaad12ccf5e005ef997e5a} 
+bool DCV\+\_\+\+Disp = Enable}
+
+
+
+Enables display for DC Voltage. 
+
+Display indicator for DC Voltage.
+
+S25 \Hypertarget{_l_c_d___driver_8c_a2c2ac2139cf08854fb0fdedf1dd96993}\index{LCD\_Driver.c@{LCD\_Driver.c}!DCVdp1\_Disp@{DCVdp1\_Disp}}
+\index{DCVdp1\_Disp@{DCVdp1\_Disp}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{DCVdp1\_Disp}{DCVdp1\_Disp}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a2c2ac2139cf08854fb0fdedf1dd96993} 
+bool DCVdp1\+\_\+\+Disp = Enable}
+
+
+
+Enables display for DC Voltage Data Point 1. 
+
+Display indicator for DC Voltage Data Point 1.
+
+P3 \Hypertarget{_l_c_d___driver_8c_a23963dd7a76de2db95457e26bb8f89e2}\index{LCD\_Driver.c@{LCD\_Driver.c}!DCVMdp1\_Disp@{DCVMdp1\_Disp}}
+\index{DCVMdp1\_Disp@{DCVMdp1\_Disp}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{DCVMdp1\_Disp}{DCVMdp1\_Disp}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a23963dd7a76de2db95457e26bb8f89e2} 
+bool DCVMdp1\+\_\+\+Disp = Enable}
+
+
+
+Enables display for DC Voltage Meter Data Point 1. 
+
+Display indicator for DC Voltage Meter Data Point 1.
+
+P2 \Hypertarget{_l_c_d___driver_8c_af325255c79beaae7e1e483b21a8192e2}\index{LCD\_Driver.c@{LCD\_Driver.c}!DCVMdp2\_Disp@{DCVMdp2\_Disp}}
+\index{DCVMdp2\_Disp@{DCVMdp2\_Disp}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{DCVMdp2\_Disp}{DCVMdp2\_Disp}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_af325255c79beaae7e1e483b21a8192e2} 
+bool DCVMdp2\+\_\+\+Disp = Enable}
+
+
+
+Enables display for DC Voltage Meter Data Point 2. 
+
+Display indicator for DC Voltage Meter Data Point 2.
+
+P1 \Hypertarget{_l_c_d___driver_8c_a1c93dcf46247ebe4d129d2a038ce00cc}\index{LCD\_Driver.c@{LCD\_Driver.c}!Dot1@{Dot1}}
+\index{Dot1@{Dot1}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Dot1}{Dot1}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a1c93dcf46247ebe4d129d2a038ce00cc} 
+bool Dot1 = Enable}
+
+
+
+Enables dot display for P10. 
+
+P10 \Hypertarget{_l_c_d___driver_8c_a5b9f529a485ec3b1e57cde0cf231f0ec}\index{LCD\_Driver.c@{LCD\_Driver.c}!Dot2@{Dot2}}
+\index{Dot2@{Dot2}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Dot2}{Dot2}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a5b9f529a485ec3b1e57cde0cf231f0ec} 
+bool Dot2 = Enable}
+
+
+
+Enables dot display for P11. 
+
+P11 \Hypertarget{_l_c_d___driver_8c_ac3850f5516eef6053541e26f88ec152d}\index{LCD\_Driver.c@{LCD\_Driver.c}!Dot3@{Dot3}}
+\index{Dot3@{Dot3}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Dot3}{Dot3}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_ac3850f5516eef6053541e26f88ec152d} 
+bool Dot3 = Enable}
+
+
+
+Enables dot display for P12. 
+
+P12 \Hypertarget{_l_c_d___driver_8c_ab203e0ef5249f8f838bbfcfd8a9dba5f}\index{LCD\_Driver.c@{LCD\_Driver.c}!Dot4@{Dot4}}
+\index{Dot4@{Dot4}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Dot4}{Dot4}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_ab203e0ef5249f8f838bbfcfd8a9dba5f} 
+bool Dot4 = Enable}
+
+
+
+Enables dot display for P13. 
+
+P13 \Hypertarget{_l_c_d___driver_8c_a0691f727b332a0e6e138fd35ea51c440}\index{LCD\_Driver.c@{LCD\_Driver.c}!Dot5@{Dot5}}
+\index{Dot5@{Dot5}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Dot5}{Dot5}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a0691f727b332a0e6e138fd35ea51c440} 
+bool Dot5 = Enable}
+
+
+
+Enables dot display for P14. 
+
+P14 \Hypertarget{_l_c_d___driver_8c_ab9864ce2251e1f346598fe58dc79fcf9}\index{LCD\_Driver.c@{LCD\_Driver.c}!Fault\_Disp@{Fault\_Disp}}
+\index{Fault\_Disp@{Fault\_Disp}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Fault\_Disp}{Fault\_Disp}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_ab9864ce2251e1f346598fe58dc79fcf9} 
+bool Fault\+\_\+\+Disp = Enable}
+
+
+
+Enables display for Fault indication. 
+
+Display indicator for Fault indication.
+
+S77 \Hypertarget{_l_c_d___driver_8c_a53a339ea2ed4b58275dc450d659e8bb8}\index{LCD\_Driver.c@{LCD\_Driver.c}!FaultBorder\_Disp@{FaultBorder\_Disp}}
+\index{FaultBorder\_Disp@{FaultBorder\_Disp}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{FaultBorder\_Disp}{FaultBorder\_Disp}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a53a339ea2ed4b58275dc450d659e8bb8} 
+bool Fault\+Border\+\_\+\+Disp = Enable}
+
+
+
+Enables display for Fault Border indication. 
+
+Display indicator for Fault Border indication.
+
+S71 \Hypertarget{_l_c_d___driver_8c_a5b77d0e9cb6e4c34c437b7df559bbfdd}\index{LCD\_Driver.c@{LCD\_Driver.c}!GridtoACOutput1@{GridtoACOutput1}}
+\index{GridtoACOutput1@{GridtoACOutput1}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{GridtoACOutput1}{GridtoACOutput1}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a5b77d0e9cb6e4c34c437b7df559bbfdd} 
+bool Gridto\+ACOutput1 = Enable}
+
+
+
+Enables arrow display from grid to alternating current output 1 for S61. 
+
+Grid to AC output 1.
+
+S61 \Hypertarget{_l_c_d___driver_8c_a9554175968bd1ee8b9ec8cc944ab10e4}\index{LCD\_Driver.c@{LCD\_Driver.c}!GridtoACOutput2@{GridtoACOutput2}}
+\index{GridtoACOutput2@{GridtoACOutput2}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{GridtoACOutput2}{GridtoACOutput2}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a9554175968bd1ee8b9ec8cc944ab10e4} 
+bool Gridto\+ACOutput2 = Enable}
+
+
+
+Enables arrow display from grid to alternating current output 2 for S60. 
+
+Grid to AC output 2.
+
+S60 \Hypertarget{_l_c_d___driver_8c_ab11b9dd924a13f745744fc4bce3dea11}\index{LCD\_Driver.c@{LCD\_Driver.c}!isBatteryIconEnabled@{isBatteryIconEnabled}}
+\index{isBatteryIconEnabled@{isBatteryIconEnabled}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{isBatteryIconEnabled}{isBatteryIconEnabled}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_ab11b9dd924a13f745744fc4bce3dea11} 
+bool is\+Battery\+Icon\+Enabled = Enable}
+
+
+
+Enables battery icon display for S8. 
+
+S8 \Hypertarget{_l_c_d___driver_8c_a24b30f0466f4855f540ced7295ecd59f}\index{LCD\_Driver.c@{LCD\_Driver.c}!isBattOutlineEnabled@{isBattOutlineEnabled}}
+\index{isBattOutlineEnabled@{isBattOutlineEnabled}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{isBattOutlineEnabled}{isBattOutlineEnabled}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a24b30f0466f4855f540ced7295ecd59f} 
+bool is\+Batt\+Outline\+Enabled = Enable}
+
+
+
+Enables battery outline display for S36. 
+
+S36 \Hypertarget{_l_c_d___driver_8c_afb013f2d01d45022f10e0a37a5d55c98}\index{LCD\_Driver.c@{LCD\_Driver.c}!isBattTypeAGMEnabled@{isBattTypeAGMEnabled}}
+\index{isBattTypeAGMEnabled@{isBattTypeAGMEnabled}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{isBattTypeAGMEnabled}{isBattTypeAGMEnabled}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_afb013f2d01d45022f10e0a37a5d55c98} 
+bool is\+Batt\+Type\+AGMEnabled = Enable}
+
+
+
+Enables AGM battery type for S9. 
+
+S9 \Hypertarget{_l_c_d___driver_8c_adeb5a963ec69dfa9cce211394ace0891}\index{LCD\_Driver.c@{LCD\_Driver.c}!isBattTypeFLDEnabled@{isBattTypeFLDEnabled}}
+\index{isBattTypeFLDEnabled@{isBattTypeFLDEnabled}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{isBattTypeFLDEnabled}{isBattTypeFLDEnabled}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_adeb5a963ec69dfa9cce211394ace0891} 
+bool is\+Batt\+Type\+FLDEnabled = Enable}
+
+
+
+Enables flooded battery type for S10. 
+
+S10 \Hypertarget{_l_c_d___driver_8c_a122ebbb2ed74d7d645bba247e11e112a}\index{LCD\_Driver.c@{LCD\_Driver.c}!isBattTypeLIONEnabled@{isBattTypeLIONEnabled}}
+\index{isBattTypeLIONEnabled@{isBattTypeLIONEnabled}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{isBattTypeLIONEnabled}{isBattTypeLIONEnabled}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a122ebbb2ed74d7d645bba247e11e112a} 
+bool is\+Batt\+Type\+LIONEnabled = Enable}
+
+
+
+Enables lithium-\/ion battery type for S12. 
+
+S12 \Hypertarget{_l_c_d___driver_8c_abdf112f803256ae08222e2d7c0d74c3d}\index{LCD\_Driver.c@{LCD\_Driver.c}!isBattTypeUSEREnabled@{isBattTypeUSEREnabled}}
+\index{isBattTypeUSEREnabled@{isBattTypeUSEREnabled}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{isBattTypeUSEREnabled}{isBattTypeUSEREnabled}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_abdf112f803256ae08222e2d7c0d74c3d} 
+bool is\+Batt\+Type\+USEREnabled = Enable}
+
+
+
+Enables user-\/defined battery type for S11. 
+
+S11 \Hypertarget{_l_c_d___driver_8c_a557e69fa8fa19a6db3a078071a3ab8aa}\index{LCD\_Driver.c@{LCD\_Driver.c}!isBluetoothEnabled@{isBluetoothEnabled}}
+\index{isBluetoothEnabled@{isBluetoothEnabled}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{isBluetoothEnabled}{isBluetoothEnabled}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a557e69fa8fa19a6db3a078071a3ab8aa} 
+bool is\+Bluetooth\+Enabled = Enable}
+
+
+
+Enables Bluetooth connectivity for S27. 
+
+S27 \Hypertarget{_l_c_d___driver_8c_af5a935cacc57fe4f1303da59ff429b6c}\index{LCD\_Driver.c@{LCD\_Driver.c}!isChargingEnabled@{isChargingEnabled}}
+\index{isChargingEnabled@{isChargingEnabled}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{isChargingEnabled}{isChargingEnabled}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_af5a935cacc57fe4f1303da59ff429b6c} 
+bool is\+Charging\+Enabled = Enable}
+
+
+
+Enables charging mode for S23. 
+
+S23 \Hypertarget{_l_c_d___driver_8c_a1d1a902b5327f1772ebd547373530125}\index{LCD\_Driver.c@{LCD\_Driver.c}!isCharPriSolarEnabled@{isCharPriSolarEnabled}}
+\index{isCharPriSolarEnabled@{isCharPriSolarEnabled}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{isCharPriSolarEnabled}{isCharPriSolarEnabled}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a1d1a902b5327f1772ebd547373530125} 
+bool is\+Char\+Pri\+Solar\+Enabled = Enable}
+
+
+
+Enables character primary solar mode for S7. 
+
+S7 \Hypertarget{_l_c_d___driver_8c_a4596fb0dd65b077d82329b9c54cfcd33}\index{LCD\_Driver.c@{LCD\_Driver.c}!isCharPriUtilityEnabled@{isCharPriUtilityEnabled}}
+\index{isCharPriUtilityEnabled@{isCharPriUtilityEnabled}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{isCharPriUtilityEnabled}{isCharPriUtilityEnabled}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a4596fb0dd65b077d82329b9c54cfcd33} 
+bool is\+Char\+Pri\+Utility\+Enabled = Enable}
+
+
+
+Enables character primary utility mode for S6. 
+
+S6 \Hypertarget{_l_c_d___driver_8c_a2b2d5e7f02e746cde6f5d040187ab7e3}\index{LCD\_Driver.c@{LCD\_Driver.c}!isConsCurrModeEnabled@{isConsCurrModeEnabled}}
+\index{isConsCurrModeEnabled@{isConsCurrModeEnabled}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{isConsCurrModeEnabled}{isConsCurrModeEnabled}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a2b2d5e7f02e746cde6f5d040187ab7e3} 
+bool is\+Cons\+Curr\+Mode\+Enabled = Enable}
+
+
+
+Enables constant current mode for S13. 
+
+S13 \Hypertarget{_l_c_d___driver_8c_a365afc9e4d1cce229be07562ddf81a2d}\index{LCD\_Driver.c@{LCD\_Driver.c}!isConsVolModeEnabled@{isConsVolModeEnabled}}
+\index{isConsVolModeEnabled@{isConsVolModeEnabled}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{isConsVolModeEnabled}{isConsVolModeEnabled}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a365afc9e4d1cce229be07562ddf81a2d} 
+bool is\+Cons\+Vol\+Mode\+Enabled = Enable}
+
+
+
+Enables constant voltage mode for S14. 
+
+S14 \Hypertarget{_l_c_d___driver_8c_aaf6bc165035ea6a9290f0c3c448bdd16}\index{LCD\_Driver.c@{LCD\_Driver.c}!isCurrDrawACEnabled@{isCurrDrawACEnabled}}
+\index{isCurrDrawACEnabled@{isCurrDrawACEnabled}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{isCurrDrawACEnabled}{isCurrDrawACEnabled}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_aaf6bc165035ea6a9290f0c3c448bdd16} 
+bool is\+Curr\+Draw\+ACEnabled = Enable}
+
+
+
+Enables alternating current draw mode for S21. 
+
+S21 \Hypertarget{_l_c_d___driver_8c_ad6933eee6dbb2ae8a904b4739c59631f}\index{LCD\_Driver.c@{LCD\_Driver.c}!isCurrDrawMaxEnabled@{isCurrDrawMaxEnabled}}
+\index{isCurrDrawMaxEnabled@{isCurrDrawMaxEnabled}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{isCurrDrawMaxEnabled}{isCurrDrawMaxEnabled}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_ad6933eee6dbb2ae8a904b4739c59631f} 
+bool is\+Curr\+Draw\+Max\+Enabled = Enable}
+
+
+
+Enables maximum current draw mode for S20. 
+
+S20 \Hypertarget{_l_c_d___driver_8c_ac3dbbd9e81af9dc8c5f4a4d22c35f629}\index{LCD\_Driver.c@{LCD\_Driver.c}!isDCAEnabled@{isDCAEnabled}}
+\index{isDCAEnabled@{isDCAEnabled}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{isDCAEnabled}{isDCAEnabled}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_ac3dbbd9e81af9dc8c5f4a4d22c35f629} 
+bool is\+DCAEnabled = Enable}
+
+
+
+Enables direct current output mode for S24. 
+
+S24 \Hypertarget{_l_c_d___driver_8c_adb77ed3e32e1d88c54a9ab1358e18ebe}\index{LCD\_Driver.c@{LCD\_Driver.c}!isDCtoACOEnabled@{isDCtoACOEnabled}}
+\index{isDCtoACOEnabled@{isDCtoACOEnabled}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{isDCtoACOEnabled}{isDCtoACOEnabled}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_adb77ed3e32e1d88c54a9ab1358e18ebe} 
+bool is\+DCto\+ACOEnabled = Enable}
+
+
+
+Enables direct current to alternating current output for S33, S34, S35. 
+
+S33, S34, S35 \Hypertarget{_l_c_d___driver_8c_a48be177e443713b88b369b9ea6035af4}\index{LCD\_Driver.c@{LCD\_Driver.c}!isDischargingEnabled@{isDischargingEnabled}}
+\index{isDischargingEnabled@{isDischargingEnabled}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{isDischargingEnabled}{isDischargingEnabled}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a48be177e443713b88b369b9ea6035af4} 
+bool is\+Discharging\+Enabled = Enable}
+
+
+
+Enables discharging mode for S22. 
+
+S22 \Hypertarget{_l_c_d___driver_8c_a17fe9ae8e38e8229df736a968cddb946}\index{LCD\_Driver.c@{LCD\_Driver.c}!isFloatModeEnabled@{isFloatModeEnabled}}
+\index{isFloatModeEnabled@{isFloatModeEnabled}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{isFloatModeEnabled}{isFloatModeEnabled}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a17fe9ae8e38e8229df736a968cddb946} 
+bool is\+Float\+Mode\+Enabled = Enable}
+
+
+
+Enables float mode for S15. 
+
+S15 \Hypertarget{_l_c_d___driver_8c_ab2dcf824931e212087f9287154a08433}\index{LCD\_Driver.c@{LCD\_Driver.c}!isLoadOutlineEnabled@{isLoadOutlineEnabled}}
+\index{isLoadOutlineEnabled@{isLoadOutlineEnabled}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{isLoadOutlineEnabled}{isLoadOutlineEnabled}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_ab2dcf824931e212087f9287154a08433} 
+bool is\+Load\+Outline\+Enabled = Enable}
+
+
+
+Enables load outline display for S32. 
+
+S32 \Hypertarget{_l_c_d___driver_8c_af3c72c0481fee21b6e9eacd28752b1f5}\index{LCD\_Driver.c@{LCD\_Driver.c}!isMainToBattEnabled@{isMainToBattEnabled}}
+\index{isMainToBattEnabled@{isMainToBattEnabled}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{isMainToBattEnabled}{isMainToBattEnabled}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_af3c72c0481fee21b6e9eacd28752b1f5} 
+bool is\+Main\+To\+Batt\+Enabled = Enable}
+
+
+
+Enables main to battery transfer for S5. 
+
+S5 \Hypertarget{_l_c_d___driver_8c_a8a2d7f6329f13b28b986d6648d604d53}\index{LCD\_Driver.c@{LCD\_Driver.c}!isMuteEnabled@{isMuteEnabled}}
+\index{isMuteEnabled@{isMuteEnabled}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{isMuteEnabled}{isMuteEnabled}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a8a2d7f6329f13b28b986d6648d604d53} 
+bool is\+Mute\+Enabled = Enable}
+
+
+
+Enables mute mode for S26. 
+
+S26 \Hypertarget{_l_c_d___driver_8c_a2586022a08f0b327fcf2c69a37e9e4fe}\index{LCD\_Driver.c@{LCD\_Driver.c}!isOnlySolarEnabled@{isOnlySolarEnabled}}
+\index{isOnlySolarEnabled@{isOnlySolarEnabled}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{isOnlySolarEnabled}{isOnlySolarEnabled}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a2586022a08f0b327fcf2c69a37e9e4fe} 
+bool is\+Only\+Solar\+Enabled = Enable}
+
+
+
+Enables solar only mode for S4. 
+
+S4 \Hypertarget{_l_c_d___driver_8c_a023cd0c275ffea47108e13879f902330}\index{LCD\_Driver.c@{LCD\_Driver.c}!isOverLoadIconEnabled@{isOverLoadIconEnabled}}
+\index{isOverLoadIconEnabled@{isOverLoadIconEnabled}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{isOverLoadIconEnabled}{isOverLoadIconEnabled}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a023cd0c275ffea47108e13879f902330} 
+bool is\+Over\+Load\+Icon\+Enabled = Enable}
+
+
+
+Enables overload icon display for S31. 
+
+S31 \Hypertarget{_l_c_d___driver_8c_ab572bc1787eaeec988b8eee84be8c73c}\index{LCD\_Driver.c@{LCD\_Driver.c}!isParallelOpsEnabled@{isParallelOpsEnabled}}
+\index{isParallelOpsEnabled@{isParallelOpsEnabled}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{isParallelOpsEnabled}{isParallelOpsEnabled}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_ab572bc1787eaeec988b8eee84be8c73c} 
+bool is\+Parallel\+Ops\+Enabled = Enable}
+
+
+
+Enables parallel operations for S1, S2, and S3. 
+
+S1, S2, S3 \Hypertarget{_l_c_d___driver_8c_a46143fd58bc295505652990cd806ea7e}\index{LCD\_Driver.c@{LCD\_Driver.c}!isSolarBorderLineEnabled@{isSolarBorderLineEnabled}}
+\index{isSolarBorderLineEnabled@{isSolarBorderLineEnabled}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{isSolarBorderLineEnabled}{isSolarBorderLineEnabled}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a46143fd58bc295505652990cd806ea7e} 
+bool is\+Solar\+Border\+Line\+Enabled = Enable}
+
+
+
+Enables solar border line display for S45. 
+
+S45 \Hypertarget{_l_c_d___driver_8c_aebf3b34db8dc97d006608e88180d1ecd}\index{LCD\_Driver.c@{LCD\_Driver.c}!isSolarToBatteryEnabled@{isSolarToBatteryEnabled}}
+\index{isSolarToBatteryEnabled@{isSolarToBatteryEnabled}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{isSolarToBatteryEnabled}{isSolarToBatteryEnabled}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_aebf3b34db8dc97d006608e88180d1ecd} 
+bool is\+Solar\+To\+Battery\+Enabled = Enable}
+
+
+
+Enables solar to battery transfer mode for S30. 
+
+S30 \Hypertarget{_l_c_d___driver_8c_aa6fdd8e26ecfd20f1b6211fffafe5032}\index{LCD\_Driver.c@{LCD\_Driver.c}!isThVolConsCurrModeEnabled@{isThVolConsCurrModeEnabled}}
+\index{isThVolConsCurrModeEnabled@{isThVolConsCurrModeEnabled}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{isThVolConsCurrModeEnabled}{isThVolConsCurrModeEnabled}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_aa6fdd8e26ecfd20f1b6211fffafe5032} 
+bool is\+Th\+Vol\+Cons\+Curr\+Mode\+Enabled = Enable}
+
+
+
+Enables threshold voltage constant current mode for S17. 
+
+S17 \Hypertarget{_l_c_d___driver_8c_aebe27b9999bfb1d4648239c8d3d2642b}\index{LCD\_Driver.c@{LCD\_Driver.c}!isThVolEndModeEnabled@{isThVolEndModeEnabled}}
+\index{isThVolEndModeEnabled@{isThVolEndModeEnabled}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{isThVolEndModeEnabled}{isThVolEndModeEnabled}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_aebe27b9999bfb1d4648239c8d3d2642b} 
+bool is\+Th\+Vol\+End\+Mode\+Enabled = Enable}
+
+
+
+Enables threshold voltage end mode for S19. 
+
+S19 \Hypertarget{_l_c_d___driver_8c_a46f9828636bf8b54beae273b23043dee}\index{LCD\_Driver.c@{LCD\_Driver.c}!isThVolFloatModeEnabled@{isThVolFloatModeEnabled}}
+\index{isThVolFloatModeEnabled@{isThVolFloatModeEnabled}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{isThVolFloatModeEnabled}{isThVolFloatModeEnabled}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a46f9828636bf8b54beae273b23043dee} 
+bool is\+Th\+Vol\+Float\+Mode\+Enabled = Enable}
+
+
+
+Enables threshold voltage float mode for S18. 
+
+S18 \Hypertarget{_l_c_d___driver_8c_a15c0287b3beac1bdc264e778ff20c6ad}\index{LCD\_Driver.c@{LCD\_Driver.c}!isUSBEnabled@{isUSBEnabled}}
+\index{isUSBEnabled@{isUSBEnabled}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{isUSBEnabled}{isUSBEnabled}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a15c0287b3beac1bdc264e778ff20c6ad} 
+bool is\+USBEnabled = Enable}
+
+
+
+Enables USB connectivity for S29. 
+
+S29 \Hypertarget{_l_c_d___driver_8c_afe9e55c09ca10c098e116abbaf2afdac}\index{LCD\_Driver.c@{LCD\_Driver.c}!isWifiEnabled@{isWifiEnabled}}
+\index{isWifiEnabled@{isWifiEnabled}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{isWifiEnabled}{isWifiEnabled}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_afe9e55c09ca10c098e116abbaf2afdac} 
+bool is\+Wifi\+Enabled = Enable}
+
+
+
+Enables Wi-\/\+Fi connectivity for S28. 
+
+S28 \Hypertarget{_l_c_d___driver_8c_af7dfe4da01dafeafcf8fdc4508087fa7}\index{LCD\_Driver.c@{LCD\_Driver.c}!Load100@{Load100}}
+\index{Load100@{Load100}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Load100}{Load100}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_af7dfe4da01dafeafcf8fdc4508087fa7} 
+bool Load100 = Enable}
+
+
+
+Enables load display for 100\% for S44. 
+
+Load status at 100\%.
+
+S44 \Hypertarget{_l_c_d___driver_8c_a38de2de9b16c91bec0fd4dab4a78d33d}\index{LCD\_Driver.c@{LCD\_Driver.c}!Load25@{Load25}}
+\index{Load25@{Load25}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Load25}{Load25}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a38de2de9b16c91bec0fd4dab4a78d33d} 
+bool Load25 = Enable}
+
+
+
+Enables load display for 25\% for S41. 
+
+Load status at 25\%.
+
+S41 \Hypertarget{_l_c_d___driver_8c_a558cb0f1a7f02d537cd9d3fe2745a874}\index{LCD\_Driver.c@{LCD\_Driver.c}!Load50@{Load50}}
+\index{Load50@{Load50}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Load50}{Load50}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a558cb0f1a7f02d537cd9d3fe2745a874} 
+bool Load50 = Enable}
+
+
+
+Enables load display for 50\% for S42. 
+
+Load status at 50\%.
+
+S42 \Hypertarget{_l_c_d___driver_8c_a2b840ff2991275e8b65f0dc3617710d0}\index{LCD\_Driver.c@{LCD\_Driver.c}!Load75@{Load75}}
+\index{Load75@{Load75}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Load75}{Load75}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a2b840ff2991275e8b65f0dc3617710d0} 
+bool Load75 = Enable}
+
+
+
+Enables load display for 75\% for S43. 
+
+Load status at 75\%.
+
+S43 \Hypertarget{_l_c_d___driver_8c_ab94b63ea75eac2d3b4c2f3531182c2d6}\index{LCD\_Driver.c@{LCD\_Driver.c}!Month@{Month}}
+\index{Month@{Month}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Month}{Month}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_ab94b63ea75eac2d3b4c2f3531182c2d6} 
+bool Month = Enable}
+
+
+
+Enables month display for S75. 
+
+Display indicator for month.
+
+S75 \Hypertarget{_l_c_d___driver_8c_a5cd6b4c044ddab04d890cff9d4ec32d8}\index{LCD\_Driver.c@{LCD\_Driver.c}!Setting@{Setting}}
+\index{Setting@{Setting}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Setting}{Setting}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a5cd6b4c044ddab04d890cff9d4ec32d8} 
+bool Setting = Enable}
+
+
+
+Enables setting display for S73. 
+
+Display indicator for settings.
+
+S73 \Hypertarget{_l_c_d___driver_8c_ad8c9df8a19b6a899f1f95023c749e7ed}\index{LCD\_Driver.c@{LCD\_Driver.c}!SettingSign@{SettingSign}}
+\index{SettingSign@{SettingSign}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{SettingSign}{SettingSign}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_ad8c9df8a19b6a899f1f95023c749e7ed} 
+bool Setting\+Sign = Enable}
+
+
+
+Enables setting sign display for S72. 
+
+Display indicator for setting sign.
+
+S72 \Hypertarget{_l_c_d___driver_8c_ad681ce7059a6c586b06b44363dae4918}\index{LCD\_Driver.c@{LCD\_Driver.c}!SolarAdp1\_Disp@{SolarAdp1\_Disp}}
+\index{SolarAdp1\_Disp@{SolarAdp1\_Disp}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{SolarAdp1\_Disp}{SolarAdp1\_Disp}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_ad681ce7059a6c586b06b44363dae4918} 
+bool Solar\+Adp1\+\_\+\+Disp = Enable}
+
+
+
+Enables display for Solar Adapter Data Point 1. 
+
+Display indicator for Solar Adapter Data Point 1.
+
+P9 \Hypertarget{_l_c_d___driver_8c_a7534fa64b501a494f05f44cdfa64e923}\index{LCD\_Driver.c@{LCD\_Driver.c}!SolarAIcon\_Disp@{SolarAIcon\_Disp}}
+\index{SolarAIcon\_Disp@{SolarAIcon\_Disp}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{SolarAIcon\_Disp}{SolarAIcon\_Disp}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a7534fa64b501a494f05f44cdfa64e923} 
+bool Solar\+AIcon\+\_\+\+Disp = Enable}
+
+
+
+Enables display for Solar AC Icon. 
+
+Display indicator for Solar AC Icon.
+
+S49 \Hypertarget{_l_c_d___driver_8c_a0673163e7d90fb0cca8a6b43aaf63886}\index{LCD\_Driver.c@{LCD\_Driver.c}!SolarP1\_Disp@{SolarP1\_Disp}}
+\index{SolarP1\_Disp@{SolarP1\_Disp}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{SolarP1\_Disp}{SolarP1\_Disp}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a0673163e7d90fb0cca8a6b43aaf63886} 
+bool Solar\+P1\+\_\+\+Disp = Enable}
+
+
+
+Enables display for Solar Power Data Point 1. 
+
+Display indicator for Solar Power Data Point 1.
+
+S46 \Hypertarget{_l_c_d___driver_8c_a4e84ffc45e841b11daeb9d57d240b26a}\index{LCD\_Driver.c@{LCD\_Driver.c}!SolarP2\_Disp@{SolarP2\_Disp}}
+\index{SolarP2\_Disp@{SolarP2\_Disp}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{SolarP2\_Disp}{SolarP2\_Disp}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a4e84ffc45e841b11daeb9d57d240b26a} 
+bool Solar\+P2\+\_\+\+Disp = Enable}
+
+
+
+Enables display for Solar Power Data Point 2. 
+
+Display indicator for Solar Power Data Point 2.
+
+S47 \Hypertarget{_l_c_d___driver_8c_a881b4cdda398d7bce340ab1e2ff2810b}\index{LCD\_Driver.c@{LCD\_Driver.c}!SolarPowerW\_Disp@{SolarPowerW\_Disp}}
+\index{SolarPowerW\_Disp@{SolarPowerW\_Disp}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{SolarPowerW\_Disp}{SolarPowerW\_Disp}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a881b4cdda398d7bce340ab1e2ff2810b} 
+bool Solar\+Power\+W\+\_\+\+Disp = Enable}
+
+
+
+Enables display for Solar Power in Watts. 
+
+Display indicator for Solar Power in Watts.
+
+S50 \Hypertarget{_l_c_d___driver_8c_a3b999694e418cda30c8b93325fd157ee}\index{LCD\_Driver.c@{LCD\_Driver.c}!SolartoACO\_Disp@{SolartoACO\_Disp}}
+\index{SolartoACO\_Disp@{SolartoACO\_Disp}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{SolartoACO\_Disp}{SolartoACO\_Disp}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a3b999694e418cda30c8b93325fd157ee} 
+bool Solarto\+ACO\+\_\+\+Disp = Enable}
+
+
+
+Enables solar to alternating current output display for S51, S52. 
+
+S51, S52 \Hypertarget{_l_c_d___driver_8c_aec38b543c4642e60b67d9968bbe4ccce}\index{LCD\_Driver.c@{LCD\_Driver.c}!SolartoACOutput1@{SolartoACOutput1}}
+\index{SolartoACOutput1@{SolartoACOutput1}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{SolartoACOutput1}{SolartoACOutput1}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_aec38b543c4642e60b67d9968bbe4ccce} 
+bool Solarto\+ACOutput1 = Enable}
+
+
+
+Enables solar to alternating current output 1 display for S51. 
+
+Indicator for solar to AC output 1.
+
+S51 \Hypertarget{_l_c_d___driver_8c_afcc5f0e64581a019b7f350765429b72c}\index{LCD\_Driver.c@{LCD\_Driver.c}!SolartoACOutput2@{SolartoACOutput2}}
+\index{SolartoACOutput2@{SolartoACOutput2}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{SolartoACOutput2}{SolartoACOutput2}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_afcc5f0e64581a019b7f350765429b72c} 
+bool Solarto\+ACOutput2 = Enable}
+
+
+
+Enables solar to alternating current output 2 display for S52. 
+
+Indicator for solar to AC output 2.
+
+S52 \Hypertarget{_l_c_d___driver_8c_ab03898223f80caaf63354d04a8653ad2}\index{LCD\_Driver.c@{LCD\_Driver.c}!SolartoUtilityArrow@{SolartoUtilityArrow}}
+\index{SolartoUtilityArrow@{SolartoUtilityArrow}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{SolartoUtilityArrow}{SolartoUtilityArrow}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_ab03898223f80caaf63354d04a8653ad2} 
+bool Solarto\+Utility\+Arrow = Enable}
+
+
+
+Enables arrow display from solar to utility for S62, S63. 
+
+S62, S63 \Hypertarget{_l_c_d___driver_8c_ad0086ffb9c7e9d84541f30889d38b7fb}\index{LCD\_Driver.c@{LCD\_Driver.c}!SolarV\_Disp@{SolarV\_Disp}}
+\index{SolarV\_Disp@{SolarV\_Disp}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{SolarV\_Disp}{SolarV\_Disp}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_ad0086ffb9c7e9d84541f30889d38b7fb} 
+bool Solar\+V\+\_\+\+Disp = Enable}
+
+
+
+Enables display for Solar Voltage. 
+
+Display indicator for Solar Voltage.
+
+S48 \Hypertarget{_l_c_d___driver_8c_ac90af32a832035a82d53b9ed79be3425}\index{LCD\_Driver.c@{LCD\_Driver.c}!UPS\_Disp@{UPS\_Disp}}
+\index{UPS\_Disp@{UPS\_Disp}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{UPS\_Disp}{UPS\_Disp}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_ac90af32a832035a82d53b9ed79be3425} 
+bool UPS\+\_\+\+Disp = Enable}
+
+
+
+Enables display for Uninterruptible Power Supply (UPS). 
+
+Display indicator for Uninterruptible Power Supply (UPS).
+
+S82 \Hypertarget{_l_c_d___driver_8c_a3a867d8aa3ada70ea3f3218ea0a238e8}\index{LCD\_Driver.c@{LCD\_Driver.c}!UtilityConected@{UtilityConected}}
+\index{UtilityConected@{UtilityConected}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{UtilityConected}{UtilityConected}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a3a867d8aa3ada70ea3f3218ea0a238e8} 
+bool Utility\+Conected = Enable}
+
+
+
+Enables utility connection display for S65. 
+
+S65 \Hypertarget{_l_c_d___driver_8c_a6c58d95e228ed8e8cd7453a4befa4a94}\index{LCD\_Driver.c@{LCD\_Driver.c}!Utilityfdp1\_Disp@{Utilityfdp1\_Disp}}
+\index{Utilityfdp1\_Disp@{Utilityfdp1\_Disp}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Utilityfdp1\_Disp}{Utilityfdp1\_Disp}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a6c58d95e228ed8e8cd7453a4befa4a94} 
+bool Utilityfdp1\+\_\+\+Disp = Enable}
+
+
+
+Enables display for Utility Frequency Data Point 1. 
+
+Display indicator for Utility Frequency Data Point 1.
+
+P7 \Hypertarget{_l_c_d___driver_8c_a5e2b9026dc54e019f8707337a946b0f8}\index{LCD\_Driver.c@{LCD\_Driver.c}!UtilityfHz\_Disp@{UtilityfHz\_Disp}}
+\index{UtilityfHz\_Disp@{UtilityfHz\_Disp}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{UtilityfHz\_Disp}{UtilityfHz\_Disp}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a5e2b9026dc54e019f8707337a946b0f8} 
+bool Utilityf\+Hz\+\_\+\+Disp = Enable}
+
+
+
+Enables display for Utility Frequency. 
+
+Display indicator for Utility Frequency.
+
+S69 \Hypertarget{_l_c_d___driver_8c_ac8dcd46430f85c3d2dc1f1e88f0eca1f}\index{LCD\_Driver.c@{LCD\_Driver.c}!UtilityInputL1@{UtilityInputL1}}
+\index{UtilityInputL1@{UtilityInputL1}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{UtilityInputL1}{UtilityInputL1}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_ac8dcd46430f85c3d2dc1f1e88f0eca1f} 
+bool Utility\+Input\+L1 = Enable}
+
+
+
+Enables utility input display for L1 for S66. 
+
+S66 \Hypertarget{_l_c_d___driver_8c_a7fd762e1e5a7b28387ffcc79beabf3e5}\index{LCD\_Driver.c@{LCD\_Driver.c}!UtilityInputL2@{UtilityInputL2}}
+\index{UtilityInputL2@{UtilityInputL2}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{UtilityInputL2}{UtilityInputL2}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a7fd762e1e5a7b28387ffcc79beabf3e5} 
+bool Utility\+Input\+L2 = Enable}
+
+
+
+Enables utility input display for L2 for S67. 
+
+S67 \Hypertarget{_l_c_d___driver_8c_a47e8a776c09ff64b8eadac6dd171ac79}\index{LCD\_Driver.c@{LCD\_Driver.c}!UtilityInputL3@{UtilityInputL3}}
+\index{UtilityInputL3@{UtilityInputL3}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{UtilityInputL3}{UtilityInputL3}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a47e8a776c09ff64b8eadac6dd171ac79} 
+bool Utility\+Input\+L3 = Enable}
+
+
+
+Enables utility input display for L3 for S68. 
+
+S68 \Hypertarget{_l_c_d___driver_8c_a644d9b46a0feaf278513b4ee95be5f06}\index{LCD\_Driver.c@{LCD\_Driver.c}!UtilitytoOutputArrow@{UtilitytoOutputArrow}}
+\index{UtilitytoOutputArrow@{UtilitytoOutputArrow}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{UtilitytoOutputArrow}{UtilitytoOutputArrow}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_a644d9b46a0feaf278513b4ee95be5f06} 
+bool Utilityto\+Output\+Arrow = Enable}
+
+
+
+Enables arrow display from utility to output for S60, S61. 
+
+S60, S61 \Hypertarget{_l_c_d___driver_8c_aa81c8c8115a736e93a0fcbe4bb2b13bf}\index{LCD\_Driver.c@{LCD\_Driver.c}!UtilityV\_Disp@{UtilityV\_Disp}}
+\index{UtilityV\_Disp@{UtilityV\_Disp}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{UtilityV\_Disp}{UtilityV\_Disp}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_aa81c8c8115a736e93a0fcbe4bb2b13bf} 
+bool Utility\+V\+\_\+\+Disp = Enable}
+
+
+
+Enables display for Utility Voltage. 
+
+Display indicator for Utility Voltage.
+
+S65 \Hypertarget{_l_c_d___driver_8c_ad64190cd288eff94c8d17da6a3fbb09d}\index{LCD\_Driver.c@{LCD\_Driver.c}!Year\_Disp@{Year\_Disp}}
+\index{Year\_Disp@{Year\_Disp}!LCD\_Driver.c@{LCD\_Driver.c}}
+\doxysubsubsection{\texorpdfstring{Year\_Disp}{Year\_Disp}}
+{\footnotesize\ttfamily \label{_l_c_d___driver_8c_ad64190cd288eff94c8d17da6a3fbb09d} 
+bool Year\+\_\+\+Disp = Enable}
+
+
+
+Enables display for Year indication. 
+
+Display indicator for Year indication.
+
+S76 

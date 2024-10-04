@@ -1,0 +1,108 @@
+\doxysection{main.\+c File Reference}
+\hypertarget{main_8c}{}\label{main_8c}\index{main.c@{main.c}}
+
+
+This file contains the main function to control the display state and handle the configuration menu system.  
+
+
+{\ttfamily \#include "{}stdio.\+h"{}}\newline
+{\ttfamily \#include "{}stdint.\+h"{}}\newline
+{\ttfamily \#include "{}stdbool.\+h"{}}\newline
+{\ttfamily \#include "{}inc/tm4c123gh6pm.\+h"{}}\newline
+{\ttfamily \#include "{}GPIO.\+h"{}}\newline
+{\ttfamily \#include "{}Vendors\+Files/\+B00236\+A.\+h"{}}\newline
+{\ttfamily \#include "{}Custom\+Config/\+Config.\+h"{}}\newline
+{\ttfamily \#include "{}LCDDriver/\+LCD\+\_\+\+Driver.\+h"{}}\newline
+{\ttfamily \#include "{}Sub\+Menu\+Display/\+Menu\+Disp.\+h"{}}\newline
+{\ttfamily \#include "{}Menu/\+Menu.\+h"{}}\newline
+{\ttfamily \#include "{}EEPROM/\+Mem.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{main_8c_a6288eba0f8e8ad3ab1544ad731eb7667}{main}} (void)
+\begin{DoxyCompactList}\small\item\em The main function of the system. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+Display\+State \mbox{\hyperlink{main_8c_a2ac56afed076af830edf9415b948321d}{Disp\+State}} = Main\+Disp
+\begin{DoxyCompactList}\small\item\em Current state of the display. \end{DoxyCompactList}\item 
+menu\+State \mbox{\hyperlink{main_8c_a5a66ed3543387ed08e78799f79172a41}{Menu\+State}} = Main\+Menu
+\begin{DoxyCompactList}\small\item\em Current state of the menu. \end{DoxyCompactList}\item 
+uint8\+\_\+t \mbox{\hyperlink{main_8c_ad6c60ee759f0a5b77ac6fe85896c8161}{Mem\+Indx}}
+\begin{DoxyCompactList}\small\item\em Index for memory management. \end{DoxyCompactList}\item 
+uint8\+\_\+t \mbox{\hyperlink{main_8c_a519e6532831d2ef66157deda6761a957}{Main\+Menu\+Indx}}
+\begin{DoxyCompactList}\small\item\em Index for the main menu. \end{DoxyCompactList}\item 
+uint8\+\_\+t \mbox{\hyperlink{main_8c_af861046828310f8013aeb78bba1e2739}{Sub\+Menu\+Indx}}
+\begin{DoxyCompactList}\small\item\em Index for the submenu. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+This file contains the main function to control the display state and handle the configuration menu system. 
+
+It initializes various peripherals such as EEPROM, LCD, and the Touch\+Pad and displays either the main screen or the menu based on the display state. 
+
+\doxysubsection{Function Documentation}
+\Hypertarget{main_8c_a6288eba0f8e8ad3ab1544ad731eb7667}\index{main.c@{main.c}!main@{main}}
+\index{main@{main}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily \label{main_8c_a6288eba0f8e8ad3ab1544ad731eb7667} 
+void main (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+The main function of the system. 
+
+This function is responsible for initializing the EEPROM, LCD, and Touch\+Pad. It then continuously checks the current display state and updates the screen accordingly. 
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{main_8c_a2ac56afed076af830edf9415b948321d}\index{main.c@{main.c}!DispState@{DispState}}
+\index{DispState@{DispState}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{DispState}{DispState}}
+{\footnotesize\ttfamily \label{main_8c_a2ac56afed076af830edf9415b948321d} 
+Display\+State Disp\+State = Main\+Disp}
+
+
+
+Current state of the display. 
+
+This variable indicates the current display state (Main\+Disp or Menu\+Disp). \Hypertarget{main_8c_a519e6532831d2ef66157deda6761a957}\index{main.c@{main.c}!MainMenuIndx@{MainMenuIndx}}
+\index{MainMenuIndx@{MainMenuIndx}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{MainMenuIndx}{MainMenuIndx}}
+{\footnotesize\ttfamily \label{main_8c_a519e6532831d2ef66157deda6761a957} 
+uint8\+\_\+t Main\+Menu\+Indx}
+
+
+
+Index for the main menu. 
+
+This variable holds the index for the main menu. \Hypertarget{main_8c_ad6c60ee759f0a5b77ac6fe85896c8161}\index{main.c@{main.c}!MemIndx@{MemIndx}}
+\index{MemIndx@{MemIndx}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{MemIndx}{MemIndx}}
+{\footnotesize\ttfamily \label{main_8c_ad6c60ee759f0a5b77ac6fe85896c8161} 
+uint8\+\_\+t Mem\+Indx}
+
+
+
+Index for memory management. 
+
+This variable holds the memory index used in the menu system. \Hypertarget{main_8c_a5a66ed3543387ed08e78799f79172a41}\index{main.c@{main.c}!MenuState@{MenuState}}
+\index{MenuState@{MenuState}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{MenuState}{MenuState}}
+{\footnotesize\ttfamily \label{main_8c_a5a66ed3543387ed08e78799f79172a41} 
+menu\+State Menu\+State = Main\+Menu}
+
+
+
+Current state of the menu. 
+
+This variable indicates the current menu state (Main\+Menu or Sub\+Menu). \Hypertarget{main_8c_af861046828310f8013aeb78bba1e2739}\index{main.c@{main.c}!SubMenuIndx@{SubMenuIndx}}
+\index{SubMenuIndx@{SubMenuIndx}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{SubMenuIndx}{SubMenuIndx}}
+{\footnotesize\ttfamily \label{main_8c_af861046828310f8013aeb78bba1e2739} 
+uint8\+\_\+t Sub\+Menu\+Indx}
+
+
+
+Index for the submenu. 
+
+This variable holds the index for the submenu. 

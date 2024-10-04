@@ -1,0 +1,292 @@
+\doxysection{Custom\+Config/\+Config.c File Reference}
+\hypertarget{_config_8c}{}\label{_config_8c}\index{CustomConfig/Config.c@{CustomConfig/Config.c}}
+
+
+LCD control and GPIO management for TM4\+C123 microcontroller.  
+
+
+{\ttfamily \#include "{}GPIO.\+h"{}}\newline
+{\ttfamily \#include "{}Config.\+h"{}}\newline
+{\ttfamily \#include "{}inc/tm4c123gh6pm.\+h"{}}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{_config_8c_aa0067d4a36b856b347350641169ef26d}\label{_config_8c_aa0067d4a36b856b347350641169ef26d} 
+\#define {\bfseries CS123\+\_\+H}~(GPIO\+\_\+\+PORTA\+\_\+\+DATA\+\_\+R \texorpdfstring{$\vert$}{|}=   0x1C)
+\item 
+\Hypertarget{_config_8c_affe0bd7c8ce8a3e827826eb2a562e7cf}\label{_config_8c_affe0bd7c8ce8a3e827826eb2a562e7cf} 
+\#define {\bfseries CS123\+\_\+L}~GPIO\+\_\+\+PORTA\+\_\+\+DATA\+\_\+R  \&= \texorpdfstring{$\sim$}{\string~}(0x1C)
+\item 
+\Hypertarget{_config_8c_a6f765a505d9179d2bbbde544ca91cd95}\label{_config_8c_a6f765a505d9179d2bbbde544ca91cd95} 
+\#define {\bfseries CS1\+\_\+\+Port}~Port\+\_\+A
+\item 
+\Hypertarget{_config_8c_aed25018a81245a86545a76838b8b8a9b}\label{_config_8c_aed25018a81245a86545a76838b8b8a9b} 
+\#define {\bfseries CS1\+\_\+\+Pin}~GPIO\+\_\+\+PIN\+\_\+2
+\item 
+\Hypertarget{_config_8c_ae8e796ad97bbad66cf76e409870e70b4}\label{_config_8c_ae8e796ad97bbad66cf76e409870e70b4} 
+\#define {\bfseries CS1\+\_\+H}~(GPIO\+\_\+\+PORTA\+\_\+\+DATA\+\_\+R \texorpdfstring{$\vert$}{|}= (1$<$$<$CS1\+\_\+\+Pin))
+\item 
+\Hypertarget{_config_8c_a766cf5a1a46093fa85dcdae310079665}\label{_config_8c_a766cf5a1a46093fa85dcdae310079665} 
+\#define {\bfseries CS1\+\_\+L}~GPIO\+\_\+\+PORTA\+\_\+\+DATA\+\_\+R \&= \texorpdfstring{$\sim$}{\string~}(1$<$$<$CS1\+\_\+\+Pin)
+\item 
+\Hypertarget{_config_8c_a01aa8abd8a345a0b54f9e37d3c386f80}\label{_config_8c_a01aa8abd8a345a0b54f9e37d3c386f80} 
+\#define {\bfseries CS2\+\_\+\+Port}~Port\+\_\+A
+\item 
+\Hypertarget{_config_8c_ac5d897b5a1de3f51ea4c61bf60a09aa9}\label{_config_8c_ac5d897b5a1de3f51ea4c61bf60a09aa9} 
+\#define {\bfseries CS2\+\_\+\+Pin}~GPIO\+\_\+\+PIN\+\_\+3
+\item 
+\Hypertarget{_config_8c_a1a4c7ad0d14b41e8a1f367bd640d6c8e}\label{_config_8c_a1a4c7ad0d14b41e8a1f367bd640d6c8e} 
+\#define {\bfseries CS2\+\_\+H}~(GPIO\+\_\+\+PORTA\+\_\+\+DATA\+\_\+R \texorpdfstring{$\vert$}{|}= (1$<$$<$CS2\+\_\+\+Pin))
+\item 
+\Hypertarget{_config_8c_a5fd8de5010a9d781d8129bfc7a34b722}\label{_config_8c_a5fd8de5010a9d781d8129bfc7a34b722} 
+\#define {\bfseries CS2\+\_\+L}~GPIO\+\_\+\+PORTA\+\_\+\+DATA\+\_\+R \&= \texorpdfstring{$\sim$}{\string~}(1$<$$<$CS2\+\_\+\+Pin)
+\item 
+\Hypertarget{_config_8c_abf152045ae4950df668293c78cf92894}\label{_config_8c_abf152045ae4950df668293c78cf92894} 
+\#define {\bfseries CS3\+\_\+\+Port}~Port\+\_\+A
+\item 
+\Hypertarget{_config_8c_aa320dd7619cc86edefaf389faea7f630}\label{_config_8c_aa320dd7619cc86edefaf389faea7f630} 
+\#define {\bfseries CS3\+\_\+\+Pin}~GPIO\+\_\+\+PIN\+\_\+4
+\item 
+\Hypertarget{_config_8c_ae587b2ce68ba213002176092ae8d43b1}\label{_config_8c_ae587b2ce68ba213002176092ae8d43b1} 
+\#define {\bfseries CS3\+\_\+H}~(GPIO\+\_\+\+PORTA\+\_\+\+DATA\+\_\+R \texorpdfstring{$\vert$}{|}= (1$<$$<$CS3\+\_\+\+Pin))
+\item 
+\Hypertarget{_config_8c_a6f1face59567c5775d9da3b1a7d3f10f}\label{_config_8c_a6f1face59567c5775d9da3b1a7d3f10f} 
+\#define {\bfseries CS3\+\_\+L}~GPIO\+\_\+\+PORTA\+\_\+\+DATA\+\_\+R \&= \texorpdfstring{$\sim$}{\string~}(1$<$$<$CS3\+\_\+\+Pin)
+\item 
+\Hypertarget{_config_8c_afffba0150f7b20258b6b0e7f8ea23917}\label{_config_8c_afffba0150f7b20258b6b0e7f8ea23917} 
+\#define {\bfseries WR\+\_\+\+Port}~Port\+\_\+F
+\item 
+\Hypertarget{_config_8c_a5d7087c95cc9342928693a5ef3ebd694}\label{_config_8c_a5d7087c95cc9342928693a5ef3ebd694} 
+\#define {\bfseries WR\+\_\+\+Pin}~GPIO\+\_\+\+PIN\+\_\+4
+\item 
+\Hypertarget{_config_8c_a8f4df8c8872416fd4fd2499e750d9944}\label{_config_8c_a8f4df8c8872416fd4fd2499e750d9944} 
+\#define {\bfseries WR\+\_\+H}~(GPIO\+\_\+\+PORTF\+\_\+\+DATA\+\_\+R \texorpdfstring{$\vert$}{|}= (1$<$$<$WR\+\_\+\+Pin))
+\item 
+\Hypertarget{_config_8c_a0369d3654ae5b74e04ac262d77166495}\label{_config_8c_a0369d3654ae5b74e04ac262d77166495} 
+\#define {\bfseries WR\+\_\+L}~GPIO\+\_\+\+PORTF\+\_\+\+DATA\+\_\+R \&= \texorpdfstring{$\sim$}{\string~}(1$<$$<$WR\+\_\+\+Pin)
+\item 
+\Hypertarget{_config_8c_a84e3dd8ebcf9013f6f090c2c0579bff0}\label{_config_8c_a84e3dd8ebcf9013f6f090c2c0579bff0} 
+\#define {\bfseries Data\+\_\+\+Port}~Port\+\_\+C
+\item 
+\Hypertarget{_config_8c_ac663157b96542edda4b9fbf1a4c76024}\label{_config_8c_ac663157b96542edda4b9fbf1a4c76024} 
+\#define {\bfseries Data\+\_\+\+Pin}~GPIO\+\_\+\+PIN\+\_\+7
+\item 
+\Hypertarget{_config_8c_ac24c04a90d98a1baa15580d238b1cada}\label{_config_8c_ac24c04a90d98a1baa15580d238b1cada} 
+\#define {\bfseries Data\+\_\+H}~GPIO\+\_\+\+PORTC\+\_\+\+DATA\+\_\+R \texorpdfstring{$\vert$}{|}= (1$<$$<$Data\+\_\+\+Pin)
+\item 
+\Hypertarget{_config_8c_a747cd6e874c3078d864dfe52d8af7e9c}\label{_config_8c_a747cd6e874c3078d864dfe52d8af7e9c} 
+\#define {\bfseries Data\+\_\+L}~GPIO\+\_\+\+PORTC\+\_\+\+DATA\+\_\+R \&= \texorpdfstring{$\sim$}{\string~}(1$<$$<$Data\+\_\+\+Pin)
+\item 
+\Hypertarget{_config_8c_a3eda675d9a10e9c24c633db1ca8d3ed0}\label{_config_8c_a3eda675d9a10e9c24c633db1ca8d3ed0} 
+\#define {\bfseries LCD\+\_\+\+BACKLIGHT\+\_\+\+PORT}~Port\+\_\+B
+\item 
+\Hypertarget{_config_8c_a049837cd9573bd0f25cf2134c9590b85}\label{_config_8c_a049837cd9573bd0f25cf2134c9590b85} 
+\#define {\bfseries LCD\+\_\+\+BACKLIGHT\+\_\+\+Pin}~GPIO\+\_\+\+PIN\+\_\+6
+\item 
+\Hypertarget{_config_8c_a8cae23bcbc314b80746ee3501b4e734e}\label{_config_8c_a8cae23bcbc314b80746ee3501b4e734e} 
+\#define {\bfseries LCD\+\_\+\+BACKLIGHT\+\_\+H}~GPIO\+\_\+\+PORTB\+\_\+\+DATA\+\_\+R \texorpdfstring{$\vert$}{|}= (1$<$$<$LCD\+\_\+\+BACKLIGHT\+\_\+\+Pin)
+\item 
+\Hypertarget{_config_8c_a5dff3277762ede911479101c4d7aadd0}\label{_config_8c_a5dff3277762ede911479101c4d7aadd0} 
+\#define {\bfseries LCD\+\_\+\+BACKLIGHT\+\_\+L}~GPIO\+\_\+\+PORTB\+\_\+\+DATA\+\_\+R \&= \texorpdfstring{$\sim$}{\string~}(1$<$$<$LCD\+\_\+\+BACKLIGHT\+\_\+\+Pin)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{_config_8c_a884424651dc09b6a2ab852be013e4365}\label{_config_8c_a884424651dc09b6a2ab852be013e4365} 
+void {\bfseries delay} (int n)
+\item 
+void \mbox{\hyperlink{_config_8c_ab1e220270780ebd5a3d08312c871218d}{Delayms}} (unsigned int ms)
+\begin{DoxyCompactList}\small\item\em Delays execution for a specified number of milliseconds. \end{DoxyCompactList}\item 
+\Hypertarget{_config_8c_aa0719524621323e96c4763f15846298d}\label{_config_8c_aa0719524621323e96c4763f15846298d} 
+void {\bfseries Send\+Bit\+To\+HT1621} (unsigned char nbit, unsigned char n)
+\item 
+\Hypertarget{_config_8c_a0f713dcbcb77fca96b230c2dec65380a}\label{_config_8c_a0f713dcbcb77fca96b230c2dec65380a} 
+void {\bfseries Update\+\_\+\+LCD} (unsigned char data, unsigned char address)
+\item 
+\Hypertarget{_config_8c_acbe0b84f31cf18df2b70d509e826db3e}\label{_config_8c_acbe0b84f31cf18df2b70d509e826db3e} 
+void {\bfseries LCDSend\+Data} (unsigned char data)
+\item 
+\Hypertarget{_config_8c_a10f81416f2066dd5df946b9a11ca50a4}\label{_config_8c_a10f81416f2066dd5df946b9a11ca50a4} 
+void {\bfseries Write\+\_\+1621} (uint8\+\_\+t addr, uint8\+\_\+t sdata)
+\item 
+\Hypertarget{_config_8c_a8e80c47c060dd0d9c8dfa79c716fdb23}\label{_config_8c_a8e80c47c060dd0d9c8dfa79c716fdb23} 
+void {\bfseries HT1621\+\_\+all\+\_\+off} (uint8\+\_\+t num)
+\item 
+\Hypertarget{_config_8c_ae1ea40ba7eb4d9eea7dfa1e635137798}\label{_config_8c_ae1ea40ba7eb4d9eea7dfa1e635137798} 
+void {\bfseries HT1621\+\_\+all\+\_\+on} (uint8\+\_\+t num)
+\item 
+\Hypertarget{_config_8c_a5632f34a4261e5b11acc1d755dc21156}\label{_config_8c_a5632f34a4261e5b11acc1d755dc21156} 
+void {\bfseries Checking\+Pattern} (uint16\+\_\+t Pinstate)
+\item 
+\Hypertarget{_config_8c_afe5968684b743c8122d25f07538ccb6d}\label{_config_8c_afe5968684b743c8122d25f07538ccb6d} 
+void {\bfseries twobit\+\_\+\+Transmit\+\_\+\+CS1} (uint8\+\_\+t Pinstate)
+\item 
+\Hypertarget{_config_8c_a09048ebebdb5f56d01b1d70e09c8856f}\label{_config_8c_a09048ebebdb5f56d01b1d70e09c8856f} 
+void {\bfseries twobit\+\_\+\+Transmit\+\_\+\+CS2} (uint8\+\_\+t Pinstate)
+\item 
+\Hypertarget{_config_8c_a871252109b682c5c4b07452c69bc43d8}\label{_config_8c_a871252109b682c5c4b07452c69bc43d8} 
+void {\bfseries twobit\+\_\+\+Transmit\+\_\+\+CS3} (uint8\+\_\+t Pinstate)
+\item 
+\Hypertarget{_config_8c_a8db7776c244df188eb6c0eff74060a70}\label{_config_8c_a8db7776c244df188eb6c0eff74060a70} 
+void {\bfseries CS1\+\_\+\+Data\+Pattern\+\_\+4bit} (uint8\+\_\+t Pinstate)
+\item 
+\Hypertarget{_config_8c_a0059c36351130da265c46919dbe6af27}\label{_config_8c_a0059c36351130da265c46919dbe6af27} 
+void {\bfseries CS2\+\_\+\+Data\+Pattern\+\_\+4bit} (uint8\+\_\+t Pinstate)
+\item 
+\Hypertarget{_config_8c_add33c1a4038c4e29b7c91023da353ff6}\label{_config_8c_add33c1a4038c4e29b7c91023da353ff6} 
+void {\bfseries CS3\+\_\+\+Data\+Pattern\+\_\+4bit} (uint8\+\_\+t Pinstate)
+\item 
+\Hypertarget{_config_8c_a975718305e9fbdc265357603e03c145c}\label{_config_8c_a975718305e9fbdc265357603e03c145c} 
+void {\bfseries Dummy} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{_config_8c_a09297aa3fc41559ce92db1ef82d783b2}\label{_config_8c_a09297aa3fc41559ce92db1ef82d783b2} 
+uint8\+\_\+t {\bfseries Data\+Array1} \mbox{[}$\,$\mbox{]} = \{0xF,0x7,0xF,0xF,0xF,0xF,0xF,0xF,0x7,0xF,0x7,0xF,0x7,0xF,0xF,0xF,0xF,0x7,0x7,0xF,0x7,0x7,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0x1,0x2,0x4,0x8,0xB,0xB,0xF,0xF,0xF,0xF,0xE,0xF,0xF,0xE,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xE,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0x0,0x8,0x4,0x2,0x1,0x8,0x4,0x2,0x1,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF\}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{_config_8c_a0351c9e2759e6bc0f852e0fd394c29fb}{LCD\+\_\+\+Data}} \mbox{[}$\,$\mbox{]}
+\item 
+\Hypertarget{_config_8c_adb5f8a34f7d9abbd50f7812194d9ef8b}\label{_config_8c_adb5f8a34f7d9abbd50f7812194d9ef8b} 
+uint16\+\_\+t {\bfseries Data1} \mbox{[}$\,$\mbox{]} = \{0x0852,0x0830,0x080A,0x08\+FF,0x08\+FF,0x08\+FF\}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{_config_8c_adacf7ae3ec00cb7b20352e84e613301b}{Data2}} \mbox{[}$\,$\mbox{]}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{_config_8c_a7771f93114eefd78cf73c25403eba72e}{Data3}} \mbox{[}$\,$\mbox{]}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{_config_8c_a7ddb758c61da1ac53bb7613bd898359b}{Data4}} \mbox{[}$\,$\mbox{]}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{_config_8c_afcd1979f299c5ae39060fc2021bd916e}{Data5}} \mbox{[}$\,$\mbox{]}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+LCD control and GPIO management for TM4\+C123 microcontroller. 
+
+This file contains functions for controlling the HT1621 LCD and GPIO pins. It includes delay functions, LCD data sending, and pin manipulations using macros.
+
+\begin{DoxyDate}{Date}
+August 30, 2024 
+\end{DoxyDate}
+\begin{DoxyAuthor}{Author}
+Danish 
+\end{DoxyAuthor}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{_config_8c_ab1e220270780ebd5a3d08312c871218d}\index{Config.c@{Config.c}!Delayms@{Delayms}}
+\index{Delayms@{Delayms}!Config.c@{Config.c}}
+\doxysubsubsection{\texorpdfstring{Delayms()}{Delayms()}}
+{\footnotesize\ttfamily \label{_config_8c_ab1e220270780ebd5a3d08312c871218d} 
+void Delayms (\begin{DoxyParamCaption}\item[{unsigned int}]{ms}{}\end{DoxyParamCaption})}
+
+
+
+Delays execution for a specified number of milliseconds. 
+
+This function will block execution for the specified duration.
+
+
+\begin{DoxyParams}{Parameters}
+{\em ms} & The number of milliseconds to delay. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{_config_8c_adacf7ae3ec00cb7b20352e84e613301b}\index{Config.c@{Config.c}!Data2@{Data2}}
+\index{Data2@{Data2}!Config.c@{Config.c}}
+\doxysubsubsection{\texorpdfstring{Data2}{Data2}}
+{\footnotesize\ttfamily \label{_config_8c_adacf7ae3ec00cb7b20352e84e613301b} 
+uint8\+\_\+t Data2\mbox{[}$\,$\mbox{]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=\ \{0x2,0x8,0x1,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0xF,0xF\}}
+
+\end{DoxyCode}
+\Hypertarget{_config_8c_a7771f93114eefd78cf73c25403eba72e}\index{Config.c@{Config.c}!Data3@{Data3}}
+\index{Data3@{Data3}!Config.c@{Config.c}}
+\doxysubsubsection{\texorpdfstring{Data3}{Data3}}
+{\footnotesize\ttfamily \label{_config_8c_a7771f93114eefd78cf73c25403eba72e} 
+uint8\+\_\+t Data3\mbox{[}$\,$\mbox{]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=\ \{0x5,0xf,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0x7,0xF,0xF,0xF,0xF,0xF,0xF,0x7,0xF,0x7,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0xF,0x7,0xF,0xF,0xF,0xF,0x7,0x7,0xF,0x7,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0x7,0xF,0xF,0xF,0xF,0xF,0xf,0xf,0xf,0xf,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0xf,0x1,0x2,0x4,0x8\}}
+
+\end{DoxyCode}
+\Hypertarget{_config_8c_a7ddb758c61da1ac53bb7613bd898359b}\index{Config.c@{Config.c}!Data4@{Data4}}
+\index{Data4@{Data4}!Config.c@{Config.c}}
+\doxysubsubsection{\texorpdfstring{Data4}{Data4}}
+{\footnotesize\ttfamily \label{_config_8c_a7ddb758c61da1ac53bb7613bd898359b} 
+uint8\+\_\+t Data4\mbox{[}$\,$\mbox{]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=\ \{0x5,0xB,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0xB,0xF,0xF,0xF,0xF,0xE,0xF,0xF,0xE,0xF,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0xF,0xE,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0x0,0x8,0x4,0x2,0x1\}}
+
+\end{DoxyCode}
+\Hypertarget{_config_8c_afcd1979f299c5ae39060fc2021bd916e}\index{Config.c@{Config.c}!Data5@{Data5}}
+\index{Data5@{Data5}!Config.c@{Config.c}}
+\doxysubsubsection{\texorpdfstring{Data5}{Data5}}
+{\footnotesize\ttfamily \label{_config_8c_afcd1979f299c5ae39060fc2021bd916e} 
+uint8\+\_\+t Data5\mbox{[}$\,$\mbox{]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=\ \{0x5,0x8,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0x4,0x2,0x1,0xF,0xF,0xF,0xF,0xF,0xF,0xF,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,0xF,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0xf,0xF,0xF,0xF,0xF\}}
+
+\end{DoxyCode}
+\Hypertarget{_config_8c_a0351c9e2759e6bc0f852e0fd394c29fb}\index{Config.c@{Config.c}!LCD\_Data@{LCD\_Data}}
+\index{LCD\_Data@{LCD\_Data}!Config.c@{Config.c}}
+\doxysubsubsection{\texorpdfstring{LCD\_Data}{LCD\_Data}}
+{\footnotesize\ttfamily \label{_config_8c_a0351c9e2759e6bc0f852e0fd394c29fb} 
+uint8\+\_\+t LCD\+\_\+\+Data\mbox{[}$\,$\mbox{]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=\ \{0xF7,0xFF,0xFF,0xFF,0xFF,0xFF,0xEF,0xFF,0xFF,0xFF,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0xFF,0xFF,0xFE,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFD,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0xFF,0xFF,0xFF,0x7F,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0xFF,0xFF,0xFB,0xFF,0xFF,0xFF,0xDF,0xFF,0x7F,0xFF,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0xFF,0xFD,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0xF7,0xFB,0xFF,0xFD,0xFF,0xF3,0xFF,0xFE,0xFF,0xFF,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0xFF,0xFF,0xEF,0xFF,0xFF,0xFF,0xF7,0xFF,0xFF,0xFF,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0xFF,0xFF,0xDF,0x7F,0xF7,0xFF,0xFF,0xBF,0xFF,0xEF,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0xBF,0xFF,0xFD,0xFF,0xFF,0xFE,0xF7,0x7F,0xFF,0xEF,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0xFF,0xFB,0xFE,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0x6F,0xBF,0xDF,0xFF,0xFF,0xBF\}}
+
+\end{DoxyCode}

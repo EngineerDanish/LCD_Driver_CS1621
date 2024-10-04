@@ -1,0 +1,141 @@
+\doxysection{LCD\+\_\+\+Driver.\+h}
+\hypertarget{_l_c_d___driver_8h_source}{}\label{_l_c_d___driver_8h_source}\index{LCDDriver/LCD\_Driver.h@{LCDDriver/LCD\_Driver.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ *\ LCD\_Driver.h}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ *\ \ Created\ on:\ Sep\ 3,\ 2024}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ \ \ \ \ \ Author:\ Danish}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ *\ \ @brief\ Header\ file\ for\ LCD\ driver\ functionality.}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ *\ \ \ \ \ \ \ \ \ This\ file\ contains\ the\ necessary\ includes,}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ *\ \ \ \ \ \ \ \ \ enumerations,\ external\ variable\ declarations,}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ *\ \ \ \ \ \ \ \ \ and\ function\ prototypes\ for\ LCD\ operations.}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#ifndef\ LCDDRIVER\_LCD\_DRIVER\_H\_}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#define\ LCDDRIVER\_LCD\_DRIVER\_H\_}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ "{}stdbool.h"{}}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ "{}stdint.h"{}}}
+\DoxyCodeLine{00021\ \textcolor{keyword}{enum}\ state\{}
+\DoxyCodeLine{00022\ \ \ \ \ Disable\ =\ 0,}
+\DoxyCodeLine{00023\ \ \ \ \ Enable}
+\DoxyCodeLine{00024\ \};}
+\DoxyCodeLine{00029\ \textcolor{keyword}{enum}\ UnitType\{}
+\DoxyCodeLine{00030\ \ Nothing\ =0,}
+\DoxyCodeLine{00031\ \ Voltage,}
+\DoxyCodeLine{00032\ \ Ampere,}
+\DoxyCodeLine{00033\ \ Watt,}
+\DoxyCodeLine{00034\ \ KWatt}
+\DoxyCodeLine{00035\ \};}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00041\ \textcolor{keyword}{enum}\ pointType\{}
+\DoxyCodeLine{00042\ \ \ \ \ fPoint\ =\ 0,}
+\DoxyCodeLine{00043\ \ \ \ \ hypen,}
+\DoxyCodeLine{00044\ \ \ \ \ colon}
+\DoxyCodeLine{00045\ \};}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \textcolor{comment}{//\ External\ boolean\ variables\ for\ various\ indicators\ and\ states.}}
+\DoxyCodeLine{00048\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ LoadOutline;\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00049\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ SolartoBattery;\ \ \ \ \ \ \ }
+\DoxyCodeLine{00050\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ Bluetooth;\ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00051\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ Wifi;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00052\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ USB;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00053\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ Mute;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00054\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ SolarBorderLine;\ \ \ \ \ \ }
+\DoxyCodeLine{00055\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ LoadIcon;\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_ac364e97461c7f8d020bce270c9c30183}{Battery100}};\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00058\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_aa0e70aeb2361f6744c748860d664b433}{Battery75}};\ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00059\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_af792336136cae6cd23cb59178b78c3a3}{Battery50}};\ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00060\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_a113e8d7a5f6eefa090bb210f5291ca5e}{Battery25}};\ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_a38de2de9b16c91bec0fd4dab4a78d33d}{Load25}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00063\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_a558cb0f1a7f02d537cd9d3fe2745a874}{Load50}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00064\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_a2b840ff2991275e8b65f0dc3617710d0}{Load75}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00065\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_af7dfe4da01dafeafcf8fdc4508087fa7}{Load100}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_aec38b543c4642e60b67d9968bbe4ccce}{SolartoACOutput1}};\ \ \ \ \ }
+\DoxyCodeLine{00068\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_afcc5f0e64581a019b7f350765429b72c}{SolartoACOutput2}};\ \ \ \ \ }
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_a21dddc97ed8da768056e8dd2f516ac7b}{ACOutputGrid1}};\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00071\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_a879c02528db8cd75bb9567b68041a8db}{ACOutputGrid2}};\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00073\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_a5b77d0e9cb6e4c34c437b7df559bbfdd}{GridtoACOutput1}};\ \ \ \ \ \ }
+\DoxyCodeLine{00074\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_a9554175968bd1ee8b9ec8cc944ab10e4}{GridtoACOutput2}};\ \ \ \ \ \ }
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00076\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ DCA\_Disp;\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00077\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ DCtoACO\_Disp;\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00078\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_a23963dd7a76de2db95457e26bb8f89e2}{DCVMdp1\_Disp}};\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00079\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_af325255c79beaae7e1e483b21a8192e2}{DCVMdp2\_Disp}};\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00080\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_a2c2ac2139cf08854fb0fdedf1dd96993}{DCVdp1\_Disp}};\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00081\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_a05b3e1e7332ebb0d72dd638a059abf85}{DCAdp1\_Disp}};\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00082\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_af7f70767294cacc7cf72686411d47f4e}{DCMV\_Disp}};\ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00083\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_abbd38c4c4eeaad12ccf5e005ef997e5a}{DCV\_Disp}};\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00085\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_ad0086ffb9c7e9d84541f30889d38b7fb}{SolarV\_Disp}};\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00086\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_a0673163e7d90fb0cca8a6b43aaf63886}{SolarP1\_Disp}};\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00087\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_a4e84ffc45e841b11daeb9d57d240b26a}{SolarP2\_Disp}};\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00088\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_ad681ce7059a6c586b06b44363dae4918}{SolarAdp1\_Disp}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00089\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_a7534fa64b501a494f05f44cdfa64e923}{SolarAIcon\_Disp}};\ \ \ \ \ \ }
+\DoxyCodeLine{00090\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_a881b4cdda398d7bce340ab1e2ff2810b}{SolarPowerW\_Disp}};\ \ \ \ \ }
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_aa47fb650daab1c28d647639b76ad1a13}{ACOVdp1\_Disp}};\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00093\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_a16993a7e71b9b96f94e5801b86a1f540}{ACOVdp2\_Disp}};\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00094\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_ab8639ba7f88111849615e20d836f1a22}{ACOfdp1\_Disp}};\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00095\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_acaab3dd44fd9a99b98b820e4d4fd0d20}{ACOfHz\_Disp}};\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00097\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_aa81c8c8115a736e93a0fcbe4bb2b13bf}{UtilityV\_Disp}};\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00098\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_a019228ca9f2485147365241563d06cd1}{APL\_Disp}};\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00099\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_ac90af32a832035a82d53b9ed79be3425}{UPS\_Disp}};\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00100\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_a6c58d95e228ed8e8cd7453a4befa4a94}{Utilityfdp1\_Disp}};\ \ \ \ \ }
+\DoxyCodeLine{00101\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_a5e2b9026dc54e019f8707337a946b0f8}{UtilityfHz\_Disp}};\ \ \ \ \ \ }
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00103\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_ab9864ce2251e1f346598fe58dc79fcf9}{Fault\_Disp}};\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00104\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_a53a339ea2ed4b58275dc450d659e8bb8}{FaultBorder\_Disp}};\ \ \ \ \ }
+\DoxyCodeLine{00105\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_ad1d2978e971838724f0d5a2f21941247}{Day\_Disp}};\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00106\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_ad64190cd288eff94c8d17da6a3fbb09d}{Year\_Disp}};\ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00108\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_ad8c9df8a19b6a899f1f95023c749e7ed}{SettingSign}};\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00109\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_a5cd6b4c044ddab04d890cff9d4ec32d8}{Setting}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00110\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_l_c_d___driver_8c_ab94b63ea75eac2d3b4c2f3531182c2d6}{Month}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00112\ \textcolor{comment}{//\ Function\ prototypes\ for\ LCD\ and\ TouchPad\ initialization\ and\ operations.}}
+\DoxyCodeLine{00113\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{_l_c_d___driver_8c_a182a54305d5aab1df13015a69aef5e3c}{initLCD}}(\textcolor{keywordtype}{void});\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00114\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{_l_c_d___driver_8c_a85225bec463089377e19e1604bb9d46a}{initTouchPad}}(\textcolor{keywordtype}{void});\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00115\ }
+\DoxyCodeLine{00116\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{_l_c_d___driver_8c_a95cd21b0c63d706834a48705486462aa}{Write0}}(uint8\_t\ SegNo);\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00117\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{_l_c_d___driver_8c_adb8e99472a68087097fc438f40e125f1}{Write1}}(uint8\_t\ SegNo);\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00118\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{_l_c_d___driver_8c_ae93e5e5662d7d48033633f9374aeedcd}{Write2}}(uint8\_t\ SegNo);\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00119\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{_l_c_d___driver_8c_adac43766a7224720b84fc1adf9d7a22a}{Write3}}(uint8\_t\ SegNo);\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00120\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{_l_c_d___driver_8c_a674980fb2b2f378dfc357cd821cc1007}{Write4}}(uint8\_t\ SegNo);\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00121\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{_l_c_d___driver_8c_a3a9e4d0339a17094e8e4266a0349826a}{Write5}}(uint8\_t\ SegNo);\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00122\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{_l_c_d___driver_8c_a5c1c88d000c4e0a00cabbf72b864d5d4}{Write6}}(uint8\_t\ SegNo);\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00123\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{_l_c_d___driver_8c_a702433a555875437037c1170bea8ab43}{Write7}}(uint8\_t\ SegNo);\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00124\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{_l_c_d___driver_8c_aeb21873069ddab32cd4fd9ae5282acc1}{Write8}}(uint8\_t\ SegNo);\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00125\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{_l_c_d___driver_8c_a25baf4d13b66e5751e8bff5e31e0bde4}{Write9}}(uint8\_t\ SegNo);\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00126\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{_l_c_d___driver_8c_ace712f00f9bf52afce5738cb52f78b35}{DispfloatingPoint}}(uint8\_t\ pos,\ uint8\_t\ point);\ \ }
+\DoxyCodeLine{00127\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{_l_c_d___driver_8c_a3ed81c9f6fb3c6bef933df1a01525d8f}{DispCount}}(uint8\_t\ cnt,\ uint8\_t\ SegNo);\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00128\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{_l_c_d___driver_8c_a881bf74d56c8029aeb7ed42c97420f7b}{DispAlphabet}}(\textcolor{keywordtype}{char}\ c,\ uint8\_t\ SegNo);\ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00129\ }
+\DoxyCodeLine{00130\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{_l_c_d___driver_8c_a3a4f54d82b31e8cdf5620270862d72af}{ClearSeg}}(uint8\_t\ SegNo);\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00131\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{_l_c_d___driver_8c_af0778ae015a54f9536e3476f522366fc}{DispIcons}}(\textcolor{keywordtype}{void});\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00132\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{_l_c_d___driver_8c_abf373cf99d1c141c4c354d185473f3af}{DCMainVoltageDisp}}(\textcolor{keywordtype}{float}\ Val);\ \ \ \ }
+\DoxyCodeLine{00133\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{_l_c_d___driver_8c_a9bff863d30f93b3259b2c0746f322be7}{DCVoltageDisp}}(\textcolor{keywordtype}{float}\ Val);\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00134\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{_l_c_d___driver_8c_ad75510e6f080eb9122ecf8f6f93f148b}{DCAmpereDisp}}(\textcolor{keywordtype}{float}\ Val);\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00135\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{_l_c_d___driver_8c_a5c5988743d54b09a31f72470881f272f}{SolarVoltageDisp}}(\textcolor{keywordtype}{float}\ Val);\ \ \ \ \ \ }
+\DoxyCodeLine{00136\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{_l_c_d___driver_8c_a98012e1799a56a85a8b7787fa02ae9e9}{ACOVoltageDisp}}(\textcolor{keywordtype}{float}\ Val,\ uint8\_t\ DType);\ \ \ \ \ \ }
+\DoxyCodeLine{00137\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{_l_c_d___driver_8c_a1c329497914dae6339bf1d22a1db157b}{ACIVoltageDisp}}(\textcolor{keywordtype}{float}\ Val);\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00138\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{_l_c_d___driver_8c_af39c6134d0f080fed7099b98c57f521f}{ACIFreqDisp}}(\textcolor{keywordtype}{float}\ Val);\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00139\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{_l_c_d___driver_8c_a5bd7c6797b1eeb6c6240ef08996d0b24}{ACOFreqDisp}}(\textcolor{keywordtype}{float}\ Val);\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00140\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{_l_c_d___driver_8c_a6feb3143e8a7d40ecc733c150f972c1d}{SolarAmpereDisp}}(\textcolor{keywordtype}{float}\ Val);\ \ \ \ \ \ \ }
+\DoxyCodeLine{00141\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{_l_c_d___driver_8c_ae89ff21f486676c5d64c4d1a620cc54b}{SolarPowerDisp}}(\textcolor{keywordtype}{float}\ Val);\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00142\ }
+\DoxyCodeLine{00143\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{_l_c_d___driver_8c_af6184248dbab2b0639ad2bcb6567b690}{Led\_ON}}(\textcolor{keywordtype}{void});\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00144\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{_l_c_d___driver_8c_ae18604ad9404baf578488a0a96cb856a}{Led\_OFF}}(\textcolor{keywordtype}{void});\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00145\ }
+\DoxyCodeLine{00146\ }
+\DoxyCodeLine{00147\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ LCDDRIVER\_LCD\_DRIVER\_H\_\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

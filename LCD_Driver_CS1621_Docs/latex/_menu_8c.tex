@@ -1,0 +1,151 @@
+\doxysection{Menu/\+Menu.c File Reference}
+\hypertarget{_menu_8c}{}\label{_menu_8c}\index{Menu/Menu.c@{Menu/Menu.c}}
+
+
+Implementation of menu functionalities.  
+
+
+{\ttfamily \#include "{}Menu.\+h"{}}\newline
+{\ttfamily \#include "{}stdio.\+h"{}}\newline
+{\ttfamily \#include "{}stdbool.\+h"{}}\newline
+{\ttfamily \#include "{}Sub\+Menu\+Display/\+Menu\+Disp.\+h"{}}\newline
+{\ttfamily \#include "{}LCDDriver/\+LCD\+\_\+\+Driver.\+h"{}}\newline
+{\ttfamily \#include "{}EEPROM/\+Mem.\+h"{}}\newline
+{\ttfamily \#include "{}inc/tm4c123gh6pm.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{_menu_8c_ad87f44d37eaf450f53fa174fad89412c}{switch\+Disp}} (void)
+\begin{DoxyCompactList}\small\item\em There are two types of display screens one is for Main Display Screen while other one is Menu Display Screen So this \doxylink{_menu_8c_ad87f44d37eaf450f53fa174fad89412c}{switch\+Disp()} function is use to switch screens. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_menu_8c_a4124cd8465cc1ae133710e36a0b53fda}{settings\+Btn}} (menu\+State state)
+\begin{DoxyCompactList}\small\item\em Handle the settings button press. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_menu_8c_aaa07697e61d17f16f44ce48dc2e3ec0c}{incr\+Btn}} (void)
+\begin{DoxyCompactList}\small\item\em Increment the current menu option. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{_menu_8c_ac7c4284fab409b3c472aa54f5b26d618}{decr\+Btn}} (void)
+\begin{DoxyCompactList}\small\item\em Decrement the current menu option. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{_menu_8c_aeb4a45afa615b40afec8c54cea32ccce}{Display\+Menu}} (int main\+Indx, int sub\+Indx)
+\begin{DoxyCompactList}\small\item\em Display the menu. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{_menu_8c_aca171357cbe91745059edcfddc8ca0de}{Display}} = false
+\begin{DoxyCompactList}\small\item\em Global variable to control the display state. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_menu_item}{Menu\+Item}} \mbox{\hyperlink{_menu_8c_a63b73faa692744bbcfb3be345a5fb025}{arr}} \mbox{[}53\mbox{]}
+\begin{DoxyCompactList}\small\item\em Array of menu items. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implementation of menu functionalities. 
+
+\begin{DoxyDate}{Date}
+Created on\+: Sep 9, 2024 
+\end{DoxyDate}
+\begin{DoxyAuthor}{Author}
+Danish 
+\end{DoxyAuthor}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{_menu_8c_ac7c4284fab409b3c472aa54f5b26d618}\index{Menu.c@{Menu.c}!decrBtn@{decrBtn}}
+\index{decrBtn@{decrBtn}!Menu.c@{Menu.c}}
+\doxysubsubsection{\texorpdfstring{decrBtn()}{decrBtn()}}
+{\footnotesize\ttfamily \label{_menu_8c_ac7c4284fab409b3c472aa54f5b26d618} 
+void decr\+Btn (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Decrement the current menu option. 
+
+This function decrements the selected option in the menu, wrapping around if necessary. \Hypertarget{_menu_8c_aeb4a45afa615b40afec8c54cea32ccce}\index{Menu.c@{Menu.c}!DisplayMenu@{DisplayMenu}}
+\index{DisplayMenu@{DisplayMenu}!Menu.c@{Menu.c}}
+\doxysubsubsection{\texorpdfstring{DisplayMenu()}{DisplayMenu()}}
+{\footnotesize\ttfamily \label{_menu_8c_aeb4a45afa615b40afec8c54cea32ccce} 
+bool Display\+Menu (\begin{DoxyParamCaption}\item[{int}]{main\+Indx}{, }\item[{int}]{sub\+Indx}{}\end{DoxyParamCaption})}
+
+
+
+Display the menu. 
+
+This function displays the menu based on the provided main and submenu indices.
+
+
+\begin{DoxyParams}{Parameters}
+{\em main\+Indx} & Index of the main menu to display. \\
+\hline
+{\em sub\+Indx} & Index of the submenu to display. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the menu is displayed successfully, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{_menu_8c_aaa07697e61d17f16f44ce48dc2e3ec0c}\index{Menu.c@{Menu.c}!incrBtn@{incrBtn}}
+\index{incrBtn@{incrBtn}!Menu.c@{Menu.c}}
+\doxysubsubsection{\texorpdfstring{incrBtn()}{incrBtn()}}
+{\footnotesize\ttfamily \label{_menu_8c_aaa07697e61d17f16f44ce48dc2e3ec0c} 
+void incr\+Btn (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Increment the current menu option. 
+
+This function increments the selected option in the menu, wrapping around if necessary. \Hypertarget{_menu_8c_a4124cd8465cc1ae133710e36a0b53fda}\index{Menu.c@{Menu.c}!settingsBtn@{settingsBtn}}
+\index{settingsBtn@{settingsBtn}!Menu.c@{Menu.c}}
+\doxysubsubsection{\texorpdfstring{settingsBtn()}{settingsBtn()}}
+{\footnotesize\ttfamily \label{_menu_8c_a4124cd8465cc1ae133710e36a0b53fda} 
+void settings\+Btn (\begin{DoxyParamCaption}\item[{menu\+State}]{state}{}\end{DoxyParamCaption})}
+
+
+
+Handle the settings button press. 
+
+This function is called when the settings button is pressed, updating the menu state accordingly.
+
+
+\begin{DoxyParams}{Parameters}
+{\em state} & The new state of the menu (Main\+Menu or Sub\+Menu). \\
+\hline
+\end{DoxyParams}
+\Hypertarget{_menu_8c_ad87f44d37eaf450f53fa174fad89412c}\index{Menu.c@{Menu.c}!switchDisp@{switchDisp}}
+\index{switchDisp@{switchDisp}!Menu.c@{Menu.c}}
+\doxysubsubsection{\texorpdfstring{switchDisp()}{switchDisp()}}
+{\footnotesize\ttfamily \label{_menu_8c_ad87f44d37eaf450f53fa174fad89412c} 
+void switch\+Disp (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+There are two types of display screens one is for Main Display Screen while other one is Menu Display Screen So this \doxylink{_menu_8c_ad87f44d37eaf450f53fa174fad89412c}{switch\+Disp()} function is use to switch screens. 
+
+Switch the display between different states.
+
+
+\begin{DoxyParams}{Parameters}
+{\em Null} & \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null 
+\end{DoxyReturn}
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{_menu_8c_a63b73faa692744bbcfb3be345a5fb025}\index{Menu.c@{Menu.c}!arr@{arr}}
+\index{arr@{arr}!Menu.c@{Menu.c}}
+\doxysubsubsection{\texorpdfstring{arr}{arr}}
+{\footnotesize\ttfamily \label{_menu_8c_a63b73faa692744bbcfb3be345a5fb025} 
+\mbox{\hyperlink{struct_menu_item}{Menu\+Item}} arr\mbox{[}53\mbox{]}}
+
+
+
+Array of menu items. 
+
+This array holds the menu items, with a maximum of 53 items. \Hypertarget{_menu_8c_aca171357cbe91745059edcfddc8ca0de}\index{Menu.c@{Menu.c}!Display@{Display}}
+\index{Display@{Display}!Menu.c@{Menu.c}}
+\doxysubsubsection{\texorpdfstring{Display}{Display}}
+{\footnotesize\ttfamily \label{_menu_8c_aca171357cbe91745059edcfddc8ca0de} 
+bool Display = false}
+
+
+
+Global variable to control the display state. 
+
+This boolean variable indicates whether to display the menu or not. 
