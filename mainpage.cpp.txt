@@ -1,0 +1,22 @@
+/**
+ * \mainpage Hybrid Inverter LCD Driver Documentation
+ *
+ * \section intro_sec Introduction
+ * This project implements a segmented LCD driver for a hybrid inverter system. 
+ * The LCD is used to display various system parameters and provides user interaction for configuration settings.
+ *
+ * \section features_sec Key Features
+ * - **Segmented LCD Driver**: Displays real-time inverter data, such as voltage, current, power output, and system status.
+ * - **Configuration Settings**: Allows users to configure inverter parameters directly through the LCD interface.
+ * - **Touch Control Buttons**: Integrated touch buttons enable easy navigation and modification of system settings.
+ *
+ * \section usage_sec Usage
+ * The driver is designed to work with the inverter's control system, providing both display functionality and user interaction capabilities.
+ *
+ * \section future_sec Future Improvements
+ * - Optimization of power consumption.
+ * - Expansion of the display to support additional inverter modes.
+ *
+ * \section contact_sec Contact
+ * For any questions or contributions, feel free to contact the development team.
+ */

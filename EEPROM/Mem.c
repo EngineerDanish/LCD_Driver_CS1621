@@ -2,8 +2,15 @@
  * Mem.c
  *
  *  Created on: Sep 23, 2024
- *      Author: lenovo
+ *      Author: Danish
+ *
+ *  @brief Contains functions for EEPROM memory management.
+ *
+ *  This file includes functions for initializing, reading from, writing to,
+ *  and modifying data in EEPROM. It handles the default configurations
+ *  for menu display and data management.
  */
+
 #include "stdio.h"
 #include "stdint.h"
 #include "Mem.h"

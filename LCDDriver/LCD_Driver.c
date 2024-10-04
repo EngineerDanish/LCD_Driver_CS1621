@@ -1,8 +1,11 @@
-/*
- * LCD_Driver.c
+/**
+ * @file LCD_Driver.c
+ * @brief LCD Driver implementation.
  *
- *  Created on: Sep 3, 2024
- *      Author: lenovo
+ * This file contains the implementation of the LCD driver.
+ *
+ * @date Created on: Sep 3, 2024
+ * @author Danish
  */
 
 #include "LCDDriver/LCD_Driver.h"
@@ -15,127 +18,507 @@
 #include "GPIO.h"
 #include "Menu/Menu.h"
 
-bool isParallelOpsEnabled           = Enable;       //  S1, S2, S3
-bool isOnlySolarEnabled             = Enable;       //  S4
-bool isMainToBattEnabled            = Enable;       //  S5
-bool isCharPriUtilityEnabled        = Enable;       //  S6
-bool isCharPriSolarEnabled          = Enable;       //  S7
-bool isBatteryIconEnabled           = Enable;       //  S8
-bool isBattTypeAGMEnabled           = Enable;       //  S9
-bool isBattTypeFLDEnabled           = Enable;       //  S10
-bool isBattTypeUSEREnabled          = Enable;       //  S11
-bool isBattTypeLIONEnabled          = Enable;       //  S12
-bool isConsCurrModeEnabled          = Enable;       //  S13
-bool isConsVolModeEnabled           = Enable;       //  S14
-bool isFloatModeEnabled             = Enable;       //  S15
+/**
+ * @brief Enables parallel operations for S1, S2, and S3.
+ */
+bool isParallelOpsEnabled = Enable;       ///< S1, S2, S3
 
-bool isThVolConsCurrModeEnabled     = Enable;       //  S17
-bool isThVolFloatModeEnabled        = Enable;       //  S18
-bool isThVolEndModeEnabled          = Enable;       //  S19
-bool isCurrDrawMaxEnabled           = Enable;       //  S20
-bool isCurrDrawACEnabled            = Enable;       //  S21
-bool isDischargingEnabled           = Enable;       //  S22
-bool isChargingEnabled              = Enable;       //  S23
-bool isDCAEnabled                   = Enable;       //  S24
+/**
+ * @brief Enables solar only mode for S4.
+ */
+bool isOnlySolarEnabled = Enable;         ///< S4
 
-bool isMuteEnabled                  = Enable;       //  S26
-bool isBluetoothEnabled             = Enable;       //  S27
-bool isWifiEnabled                  = Enable;       //  S28
-bool isUSBEnabled                   = Enable;       //  S29
-bool isSolarToBatteryEnabled        = Enable;       //  S30
-bool isOverLoadIconEnabled          = Enable;       //  S31
-bool isLoadOutlineEnabled           = Enable;       //  S32
+/**
+ * @brief Enables main to battery transfer for S5.
+ */
+bool isMainToBattEnabled = Enable;        ///< S5
 
-bool isDCtoACOEnabled               = Enable;       //  S33, S34, S35
+/**
+ * @brief Enables character primary utility mode for S6.
+ */
+bool isCharPriUtilityEnabled = Enable;    ///< S6
 
-bool isBattOutlineEnabled           = Enable;       //  S36
-bool isSolarBorderLineEnabled       = Enable;       //  S45
+/**
+ * @brief Enables character primary solar mode for S7.
+ */
+bool isCharPriSolarEnabled = Enable;      ///< S7
 
-bool SolartoACO_Disp                =   Enable;     //  S51, S52
-bool Load25                         =   Enable;     //  S41
-bool Load50                         =   Enable;     //  S42
-bool Load75                         =   Enable;     //  S43
-bool Load100                        =   Enable;     //  S44
+/**
+ * @brief Enables battery icon display for S8.
+ */
+bool isBatteryIconEnabled = Enable;       ///< S8
 
-bool ACOutputL3                     =   Enable;     //  S59
-bool ACOutputL2                     =   Enable;     //  S58
-bool ACOutputL1                     =   Enable;     //  S57
-bool ACOutputOutline                =   Enable;     //  S53
+/**
+ * @brief Enables AGM battery type for S9.
+ */
+bool isBattTypeAGMEnabled = Enable;       ///< S9
 
-bool UtilitytoOutputArrow           =   Enable;     //  S60, S61
-bool SolartoUtilityArrow            =   Enable;     //  S62, S63
-bool Battery100                     =   Enable;     //  S37
-bool Battery75                      =   Enable;     //  S38
-bool Battery50                      =   Enable;     //  S39
-bool Battery25                      =   Enable;     //  S40
-bool UtilityInputL1                 =   Enable;     //  S66
-bool UtilityInputL2                 =   Enable;     //  S67
-bool UtilityInputL3                 =   Enable;     //  S68
-bool UtilityConected                =   Enable;     //  S65
+/**
+ * @brief Enables flooded battery type for S10.
+ */
+bool isBattTypeFLDEnabled = Enable;       ///< S10
 
-bool Dot1                           =   Enable;     //  P10
-bool Dash1                          =   Enable;     //  P19
-bool Col1                           =   Enable;     //  COL1
+/**
+ * @brief Enables user-defined battery type for S11.
+ */
+bool isBattTypeUSEREnabled = Enable;      ///< S11
 
-bool Dot2                           =   Enable;     //  P11
-bool Dash2                          =   Enable;     //  P18
-bool Col2                           =   Enable;     //  COL2
+/**
+ * @brief Enables lithium-ion battery type for S12.
+ */
+bool isBattTypeLIONEnabled = Enable;      ///< S12
 
-bool Dot3                           =   Enable;     //  P12
-bool Dash3                          =   Enable;     //  P17
-bool Col3                           =   Enable;     //  COL3
+/**
+ * @brief Enables constant current mode for S13.
+ */
+bool isConsCurrModeEnabled = Enable;      ///< S13
 
-bool Dot4                           =   Enable;     //  P13
-bool Dash4                          =   Enable;     //  P16
-bool Col4                           =   Enable;     //  COL4
+/**
+ * @brief Enables constant voltage mode for S14.
+ */
+bool isConsVolModeEnabled = Enable;       ///< S14
 
-bool Dot5                           =   Enable;     //  P14
-bool Dash5                          =   Enable;     //  P15
-bool Col5                           =   Enable;     //  COL5
+/**
+ * @brief Enables float mode for S15.
+ */
+bool isFloatModeEnabled = Enable;         ///< S15
 
-bool SettingSign                    =   Enable;     //  S72
-bool Setting                        =   Enable;     //  S73
-bool Month                          =   Enable;     //  S75
+/**
+ * @brief Enables threshold voltage constant current mode for S17.
+ */
+bool isThVolConsCurrModeEnabled = Enable; ///< S17
 
-bool SolartoACOutput1               =   Enable;     //  S51
-bool SolartoACOutput2               =   Enable;     //  S52
-bool ACOutputGrid1                  =   Enable;     //  S62
-bool ACOutputGrid2                  =   Enable;     //  S63
-bool GridtoACOutput1                =   Enable;     //  S61
-bool GridtoACOutput2                =   Enable;     //  S60
+/**
+ * @brief Enables threshold voltage float mode for S18.
+ */
+bool isThVolFloatModeEnabled = Enable;    ///< S18
 
-bool DCVMdp1_Disp                   =   Enable;     //  P2
-bool DCVMdp2_Disp                   =   Enable;     //  P1
-bool DCVdp1_Disp                    =   Enable;     //  P3
-bool DCAdp1_Disp                    =   Enable;     //  P4
-bool DCMV_Disp                      =   Enable;     //  S16
-bool DCV_Disp                       =   Enable;     //  S25
+/**
+ * @brief Enables threshold voltage end mode for S19.
+ */
+bool isThVolEndModeEnabled = Enable;      ///< S19
 
-bool SolarV_Disp                    =   Enable;     //  S48
-bool SolarP1_Disp                   =   Enable;     //  S46
-bool SolarP2_Disp                   =   Enable;     //  S47
-bool SolarAdp1_Disp                 =   Enable;     //  P9
-bool SolarAIcon_Disp                =   Enable;     //  S49
-bool SolarPowerW_Disp               =   Enable;     //  S50
+/**
+ * @brief Enables maximum current draw mode for S20.
+ */
+bool isCurrDrawMaxEnabled = Enable;       ///< S20
 
-bool ACOVdp1_Disp                   =   Disable;    //  P5
-bool ACOVdp2_Disp                   =   Disable;    //  P6
-bool ACOfdp1_Disp                   =   Enable;     //  P8
-bool ACOfHz_Disp                    =   Enable;     //  S70
+/**
+ * @brief Enables alternating current draw mode for S21.
+ */
+bool isCurrDrawACEnabled = Enable;        ///< S21
 
-bool UtilityV_Disp                  =   Enable;     //  S65
-bool APL_Disp                       =   Enable;     //  S83
-bool UPS_Disp                       =   Enable;     //  S82
-bool Utilityfdp1_Disp               =   Enable;     //  P7
-bool UtilityfHz_Disp                =   Enable;     //  S69
+/**
+ * @brief Enables discharging mode for S22.
+ */
+bool isDischargingEnabled = Enable;       ///< S22
 
-bool Fault_Disp                     =   Enable;     //  S77
-bool FaultBorder_Disp               =   Enable;     //  S71
-bool Day_Disp                       =   Enable;     //  S74
-bool Year_Disp                      =   Enable;     //  S76
+/**
+ * @brief Enables charging mode for S23.
+ */
+bool isChargingEnabled = Enable;          ///< S23
 
+/**
+ * @brief Enables direct current output mode for S24.
+ */
+bool isDCAEnabled = Enable;               ///< S24
 
+/**
+ * @brief Enables mute mode for S26.
+ */
+bool isMuteEnabled = Enable;              ///< S26
 
+/**
+ * @brief Enables Bluetooth connectivity for S27.
+ */
+bool isBluetoothEnabled = Enable;         ///< S27
+
+/**
+ * @brief Enables Wi-Fi connectivity for S28.
+ */
+bool isWifiEnabled = Enable;              ///< S28
+
+/**
+ * @brief Enables USB connectivity for S29.
+ */
+bool isUSBEnabled = Enable;               ///< S29
+
+/**
+ * @brief Enables solar to battery transfer mode for S30.
+ */
+bool isSolarToBatteryEnabled = Enable;    ///< S30
+
+/**
+ * @brief Enables overload icon display for S31.
+ */
+bool isOverLoadIconEnabled = Enable;      ///< S31
+
+/**
+ * @brief Enables load outline display for S32.
+ */
+bool isLoadOutlineEnabled = Enable;       ///< S32
+
+/**
+ * @brief Enables direct current to alternating current output for S33, S34, S35.
+ */
+bool isDCtoACOEnabled = Enable;           ///< S33, S34, S35
+
+/**
+ * @brief Enables battery outline display for S36.
+ */
+bool isBattOutlineEnabled = Enable;       ///< S36
+
+/**
+ * @brief Enables solar border line display for S45.
+ */
+bool isSolarBorderLineEnabled = Enable;   ///< S45
+
+/**
+ * @brief Enables solar to alternating current output display for S51, S52.
+ */
+bool SolartoACO_Disp = Enable;            ///< S51, S52
+
+/**
+ * @brief Enables load display for 25% for S41.
+ */
+bool Load25 = Enable;                     ///< S41
+
+/**
+ * @brief Enables load display for 50% for S42.
+ */
+bool Load50 = Enable;                     ///< S42
+
+/**
+ * @brief Enables load display for 75% for S43.
+ */
+bool Load75 = Enable;                     ///< S43
+
+/**
+ * @brief Enables load display for 100% for S44.
+ */
+bool Load100 = Enable;                    ///< S44
+
+/**
+ * @brief Enables alternating current output for L3 for S59.
+ */
+bool ACOutputL3 = Enable;                 ///< S59
+
+/**
+ * @brief Enables alternating current output for L2 for S58.
+ */
+bool ACOutputL2 = Enable;                 ///< S58
+
+/**
+ * @brief Enables alternating current output for L1 for S57.
+ */
+bool ACOutputL1 = Enable;                 ///< S57
+
+/**
+ * @brief Enables outline display for alternating current output for S53.
+ */
+bool ACOutputOutline = Enable;            ///< S53
+
+/**
+ * @brief Enables arrow display from utility to output for S60, S61.
+ */
+bool UtilitytoOutputArrow = Enable;       ///< S60, S61
+
+/**
+ * @brief Enables arrow display from solar to utility for S62, S63.
+ */
+bool SolartoUtilityArrow = Enable;        ///< S62, S63
+
+/**
+ * @brief Enables battery display for 100% for S37.
+ */
+bool Battery100 = Enable;                 ///< S37
+
+/**
+ * @brief Enables battery display for 75% for S38.
+ */
+bool Battery75 = Enable;                  ///< S38
+
+/**
+ * @brief Enables battery display for 50% for S39.
+ */
+bool Battery50 = Enable;                  ///< S39
+
+/**
+ * @brief Enables battery display for 25% for S40.
+ */
+bool Battery25 = Enable;                  ///< S40
+
+/**
+ * @brief Enables utility input display for L1 for S66.
+ */
+bool UtilityInputL1 = Enable;             ///< S66
+
+/**
+ * @brief Enables utility input display for L2 for S67.
+ */
+bool UtilityInputL2 = Enable;             ///< S67
+
+/**
+ * @brief Enables utility input display for L3 for S68.
+ */
+bool UtilityInputL3 = Enable;             ///< S68
+
+/**
+ * @brief Enables utility connection display for S65.
+ */
+bool UtilityConected = Enable;            ///< S65
+
+/**
+ * @brief Enables dot display for P10.
+ */
+bool Dot1 = Enable;                       ///< P10
+
+/**
+ * @brief Enables dash display for P19.
+ */
+bool Dash1 = Enable;                      ///< P19
+
+/**
+ * @brief Enables column display for COL1.
+ */
+bool Col1 = Enable;                       ///< COL1
+
+/**
+ * @brief Enables dot display for P11.
+ */
+bool Dot2 = Enable;                       ///< P11
+
+/**
+ * @brief Enables dash display for P18.
+ */
+bool Dash2 = Enable;                      ///< P18
+
+/**
+ * @brief Enables column display for COL2.
+ */
+bool Col2 = Enable;                       ///< COL2
+
+/**
+ * @brief Enables dot display for P12.
+ */
+bool Dot3 = Enable;                       ///< P12
+
+/**
+ * @brief Enables dash display for P17.
+ */
+bool Dash3 = Enable;                      ///< P17
+
+/**
+ * @brief Enables column display for COL3.
+ */
+bool Col3 = Enable;                       ///< COL3
+
+/**
+ * @brief Enables dot display for P13.
+ */
+bool Dot4 = Enable;                       ///< P13
+
+/**
+ * @brief Enables dash display for P16.
+ */
+bool Dash4 = Enable;                      ///< P16
+
+/**
+ * @brief Enables column display for COL4.
+ */
+bool Col4 = Enable;                       ///< COL4
+
+/**
+ * @brief Enables dot display for P14.
+ */
+bool Dot5 = Enable;                       ///< P14
+
+/**
+ * @brief Enables dash display for P15.
+ */
+bool Dash5 = Enable;                      ///< P15
+
+/**
+ * @brief Enables column display for COL5.
+ */
+bool Col5 = Enable;                       ///< COL5
+
+/**
+ * @brief Enables setting sign display for S72.
+ */
+bool SettingSign = Enable;                ///< S72
+
+/**
+ * @brief Enables setting display for S73.
+ */
+bool Setting = Enable;                    ///< S73
+
+/**
+ * @brief Enables month display for S75.
+ */
+bool Month = Enable;                      ///< S75
+
+/**
+ * @brief Enables solar to alternating current output 1 display for S51.
+ */
+bool SolartoACOutput1 = Enable;           ///< S51
+
+/**
+ * @brief Enables solar to alternating current output 2 display for S52.
+ */
+bool SolartoACOutput2 = Enable;           ///< S52
+
+/**
+ * @brief Enables alternating current output grid 1 display for S62.
+ */
+bool ACOutputGrid1 = Enable;              ///< S62
+
+/**
+ * @brief Enables alternating current output grid 2 display for S63.
+ */
+bool ACOutputGrid2 = Enable;              ///< S63
+
+/**
+ * @brief Enables arrow display from grid to alternating current output 1 for S61.
+ */
+bool GridtoACOutput1 = Enable;            ///< S61
+
+/**
+ * @brief Enables arrow display from grid to alternating current output 2 for S60.
+ */
+bool GridtoACOutput2 = Enable;            ///< S60
+/**
+ * @brief Enables display for DC Voltage Meter Data Point 1.
+ */
+bool DCVMdp1_Disp = Enable;             ///< P2
+
+/**
+ * @brief Enables display for DC Voltage Meter Data Point 2.
+ */
+bool DCVMdp2_Disp = Enable;             ///< P1
+
+/**
+ * @brief Enables display for DC Voltage Data Point 1.
+ */
+bool DCVdp1_Disp = Enable;              ///< P3
+
+/**
+ * @brief Enables display for DC Adapter Data Point 1.
+ */
+bool DCAdp1_Disp = Enable;              ///< P4
+
+/**
+ * @brief Enables display for DC Meter Voltage.
+ */
+bool DCMV_Disp = Enable;                ///< S16
+
+/**
+ * @brief Enables display for DC Voltage.
+ */
+bool DCV_Disp = Enable;                 ///< S25
+
+/**
+ * @brief Enables display for Solar Voltage.
+ */
+bool SolarV_Disp = Enable;              ///< S48
+
+/**
+ * @brief Enables display for Solar Power Data Point 1.
+ */
+bool SolarP1_Disp = Enable;             ///< S46
+
+/**
+ * @brief Enables display for Solar Power Data Point 2.
+ */
+bool SolarP2_Disp = Enable;             ///< S47
+
+/**
+ * @brief Enables display for Solar Adapter Data Point 1.
+ */
+bool SolarAdp1_Disp = Enable;           ///< P9
+
+/**
+ * @brief Enables display for Solar AC Icon.
+ */
+bool SolarAIcon_Disp = Enable;          ///< S49
+
+/**
+ * @brief Enables display for Solar Power in Watts.
+ */
+bool SolarPowerW_Disp = Enable;         ///< S50
+
+/**
+ * @brief Disables display for AC Output Voltage Data Point 1.
+ */
+bool ACOVdp1_Disp = Disable;            ///< P5
+
+/**
+ * @brief Disables display for AC Output Voltage Data Point 2.
+ */
+bool ACOVdp2_Disp = Disable;            ///< P6
+
+/**
+ * @brief Enables display for AC Output Frequency Data Point 1.
+ */
+bool ACOfdp1_Disp = Enable;             ///< P8
+
+/**
+ * @brief Enables display for AC Output Frequency.
+ */
+bool ACOfHz_Disp = Enable;              ///< S70
+
+/**
+ * @brief Enables display for Utility Voltage.
+ */
+bool UtilityV_Disp = Enable;            ///< S65
+
+/**
+ * @brief Enables display for AC Power Loss Data.
+ */
+bool APL_Disp = Enable;                 ///< S83
+
+/**
+ * @brief Enables display for Uninterruptible Power Supply (UPS).
+ */
+bool UPS_Disp = Enable;                 ///< S82
+
+/**
+ * @brief Enables display for Utility Frequency Data Point 1.
+ */
+bool Utilityfdp1_Disp = Enable;         ///< P7
+
+/**
+ * @brief Enables display for Utility Frequency.
+ */
+bool UtilityfHz_Disp = Enable;          ///< S69
+
+/**
+ * @brief Enables display for Fault indication.
+ */
+bool Fault_Disp = Enable;               ///< S77
+
+/**
+ * @brief Enables display for Fault Border indication.
+ */
+bool FaultBorder_Disp = Enable;         ///< S71
+
+/**
+ * @brief Enables display for Day indication.
+ */
+bool Day_Disp = Enable;                 ///< S74
+
+/**
+ * @brief Enables display for Year indication.
+ */
+bool Year_Disp = Enable;                ///< S76
+
+/**
+ * @enum MenuMode
+ * @brief Defines the various configuration menu modes.
+ *
+ * This enum contains a list of all possible modes that can be selected in the configuration menu system.
+ * Each mode is associated with a different setting, such as voltage range, charge current, or timer settings.
+ */
 
 enum MenuMode {
     /*0*/    ExitSettingMode = 0,
@@ -670,7 +1053,7 @@ void Write2(uint8_t SegNo){
     }
 }
 /**
- * @brief Write 4 at the specific segment
+ * @brief Write 3 at the specific segment
  * @param[in] SegNo: there are 37 segments that can show decimal number (0-9)
  * @return Null
  */
@@ -2860,6 +3243,16 @@ void DispfloatingPoint(uint8_t pos, uint8_t point){
         break;
     }
 }
+/**
+ * @brief Displays a number on the specified segment.
+ *
+ * This function takes a digit (0-9) and displays it on a specific segment of the display.
+ * The digit is written to the segment using the corresponding Write function for each number.
+ *
+ * @param cnt   The digit (0-9) to display.
+ * @param SegNo The segment number where the digit will be displayed.
+ */
+
 void DispCount(uint8_t cnt, uint8_t SegNo){
     switch(cnt){
     case 0:

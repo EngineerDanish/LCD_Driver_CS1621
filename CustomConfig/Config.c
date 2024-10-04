@@ -1,10 +1,13 @@
-/*
- * Config.c
+/**
+ * @file Config.c
+ * @brief LCD control and GPIO management for TM4C123 microcontroller.
  *
- *  Created on: Aug 30, 2024
- *      Author: Danish
+ * This file contains functions for controlling the HT1621 LCD and GPIO pins.
+ * It includes delay functions, LCD data sending, and pin manipulations using macros.
+ *
+ * @date August 30, 2024
+ * @author Danish
  */
-
 
 #include "GPIO.h"
 #include "Config.h"

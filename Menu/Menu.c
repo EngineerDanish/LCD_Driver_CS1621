@@ -1,8 +1,8 @@
-/*
- * Menu.c
- *
- *  Created on: Sep 9, 2024
- *      Author: lenovo
+/**
+ * @file Menu.c
+ * @brief Implementation of menu functionalities.
+ * @date Created on: Sep 9, 2024
+ * @author Danish
  */
 
 #include "Menu.h"

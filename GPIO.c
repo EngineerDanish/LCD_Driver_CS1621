@@ -1,8 +1,13 @@
-/*
- * GPIO.c
+/**
+ * @file GPIO.c
+ * @brief GPIO configuration and control for TM4C123 microcontroller.
  *
- *  Created on: Aug 20, 2024
- *      Author: Danish
+ * This file provides functions to manage GPIO operations including enabling
+ * external interrupts, configuring digital input/output pins, and handling
+ * interrupts for specific GPIO ports. It supports operations for ports A to F.
+ *
+ * @date Created on: Aug 20, 2024
+ * @author Danish
  */
 
 #ifndef GPIO_C_
@@ -15,7 +20,12 @@
 #include "Menu/Menu.h"
 
 
-
+/*
+ * @brief EXTI_GPIO() is used for enabling external interrupt at a specific port and pin
+ * @param  GPIO_PORT    : Port Number (A-F)
+ * @param  GPIO_Pin     : Pin Number  (0-8)
+ * @return Null
+*/
 void EXTI_GPIO(uint8_t GPIO_Port, uint8_t GPIO_Pin){
     switch(GPIO_Port){
         case Port_A:
@@ -52,7 +62,13 @@ void EXTI_GPIO(uint8_t GPIO_Port, uint8_t GPIO_Pin){
             break;
     }
 }
-
+/*
+ * @brief EnableDigitalGPIO() is used for enabling specific pin and port as Digital Input or output depending upon the direction selected
+ * @param  GPIO_PORT    : Port Number (A-F)
+ * @param  GPIO_Pin     : Pin Number  (0-8)
+ * @param  Direction    : status      (0: Input - 1: Output)
+ * @return Null
+*/
 void EnableDigitalGPIO(uint8_t GPIO_Port, uint8_t GPIO_Pin, uint8_t Direction){
 
     switch(GPIO_Port){
@@ -133,6 +149,15 @@ void EnableDigitalGPIO(uint8_t GPIO_Port, uint8_t GPIO_Pin, uint8_t Direction){
     }
 }
 
+
+
+/*
+ * @brief GPIO_Write() is used for combining displayed and selected data of menu and store that in EEPROM at indx offset
+ * @param  GPIO_PORT: Port Number (A-F)
+ * @param  GPIO_PORT: Pin Number  (0-8)
+ * @param  GPIO_PORT: State       (High - Low)
+ * @return Null
+*/
 void GPIO_Write(uint8_t GPIO_PORT, uint8_t GPIO_Pin, uint8_t State){
 
 
@@ -204,6 +229,12 @@ void GPIO_Write(uint8_t GPIO_PORT, uint8_t GPIO_Pin, uint8_t State){
         break;
     }
 }
+
+/*
+ * @brief EnableInterrupt() is used for enabling interrupt at specific port (D and E) used after GPIOInit()
+ * @param  Null
+ * @return Null
+*/
 void EnableInterrupt(void){
 
     GPIO_PORTD_AFSEL_R  &=  ~(1 << 1);
@@ -238,7 +269,11 @@ void EnableInterrupt(void){
     NVIC_EN0_R |= (1 << 4);                // IRQ4 for Port D
 
 }
-
+/*
+ * @brief EXTI_GPIOD_Handler() is used for handling interrupt of port D
+ * handling three Buttons of Touch panel one is use to handle settingBtn other two are use for increment and decrement handling
+ * @return Null
+*/
 void EXTI_GPIOD_Handler(){
     if(GPIO_PORTD_RIS_R & (1<<1)){
         GPIO_PORTD_ICR_R = (1<<1);
@@ -267,6 +302,11 @@ void EXTI_GPIOD_Handler(){
         }
     }
 }
+/*
+ * @brief EXTI_GPIOE_Handler() is used for handling interrupt of port E
+ * handling one Button of Touch panel which is use to handle Display switch like from main menu to sub menu and vice versa
+ * @return Null
+*/
 void EXTI_GPIOE_Handler(){
     if(GPIO_PORTE_RIS_R & (1<<1)){
         GPIO_PORTE_ICR_R = (1<<1);

@@ -2,7 +2,19 @@
  * MenuDisp.c
  *
  *  Created on: Sep 12, 2024
- *      Author: lenovo
+ *      Author: Danish
+ *
+ *  @brief This file contains the implementation of the display functions
+ *         for the menu system on the LCD. It includes functions to clear
+ *         segments, display strings, and show numeric values on the LCD
+ *         for both main and submenus.
+ *
+ *  @details The display functions manage the segments of the LCD to show
+ *           the current menu options and values. Functions include:
+ *           - Clearing lower segments of the LCD.
+ *           - Displaying a string or number on specified segments.
+ *           - Handling overflow conditions for values exceeding
+ *             display capabilities.
  */
 
 #include "MenuDisp.h"
