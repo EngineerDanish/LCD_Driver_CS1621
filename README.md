@@ -4,9 +4,9 @@ Bare-metal C firmware for the front panel of a hybrid solar inverter, running on
 
 This is **v1.0**: the original code from the project, unchanged. A refactored v2 is planned, see [Roadmap](#roadmap-v20).
 
-![Segment LCD with all segments and icons lit](docs/panel-all-segments.jpg)
+![Segment LCD with all segments and icons lit](panel-all-segments.jpg)
 
-*All segments and icons driven on at once, across the three controllers.* A short [display test video](docs/display-test.mp4) shows every digit field and icon updating together.
+*All segments and icons driven on at once, across the three controllers.* A short [display test video](display-test.mp4) shows every digit field and icon updating together.
 
 ## What it does
 
