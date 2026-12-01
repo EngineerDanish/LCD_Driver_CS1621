@@ -1,1 +1,7 @@
+# CCS build output
 /Debug/
+/Release/
+.launches/
+
+# Generated documentation (run doxygen to rebuild)
+/LCD_Driver_CS1621_Docs/
