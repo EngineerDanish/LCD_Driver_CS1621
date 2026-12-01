@@ -6,7 +6,10 @@ This is **v1.0**: the original code from the project, unchanged. A refactored v2
 
 ![Segment LCD with all segments and icons lit](panel-all-segments.jpg)
 
-*All segments and icons driven on at once, across the three controllers.* A short [display test video](display-test.mp4) shows every digit field and icon updating together.
+*All segments and icons driven on at once, then every digit field and icon counting up together across the three controllers.*
+
+https://github.com/user-attachments/assets/1fcffa4a-3293-4480-a20c-4925a1e85b63
+
 
 ## What it does
 
